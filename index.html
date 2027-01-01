@@ -137,194 +137,24 @@
     <div class="flex flex-wrap items-end justify-between gap-6">
       <div><p class="eyebrow text-ink/70" data-n="04"><span class="rule"></span>The shop</p>
         <h2 class="mt-5 font-display text-[clamp(36px,4.2vw,58px)] leading-[1]">Chosen by <span class="serif-it">Malaysian brands.</span></h2></div>
-      <div class="flex items-center gap-1 rounded-full bg-white p-1" role="tablist" aria-label="Product list">
-        <button type="button" role="tab" :aria-selected="shopTab==='best'" class="min-h-[44px] rounded-full px-5 text-[13px] font-bold uppercase tracking-[.12em]" :class="shopTab==='best' ? 'bg-navy text-cream' : 'text-ink/60'" @click="shopTab='best'">Core picks</button>
-        <button type="button" role="tab" :aria-selected="shopTab==='new'" class="min-h-[44px] rounded-full px-5 text-[13px] font-bold uppercase tracking-[.12em]" :class="shopTab==='new' ? 'bg-navy text-cream' : 'text-ink/60'" @click="shopTab='new'">New arrivals</button>
-      </div>
-    </div>
-    <div class="mt-8 grid grid-cols-2 gap-4 lg:grid-cols-4">
-      <template x-for="p in shopList" :key="p.sku">
-        <article class="group relative flex flex-col">
-          <a :href="'products.html#' + p.sku.toLowerCase()" class="img-well relative block aspect-[4/5] overflow-hidden rounded-[24px]">
-            <span class="block h-full transition-transform duration-500 group-hover:scale-[1.04]" x-html="KK.productPic(p, null)"></span>
-            <span class="absolute left-3 top-3 rounded-full bg-navy/90 px-3 py-1 text-[11px] font-bold uppercase tracking-[.12em] text-cream" x-text="KK.typeLabel(p)"></span>
-          </a>
-          <button type="button" class="round-btn absolute right-3 top-3 bg-white/90 shadow-sm" @click="$store.wish.toggle(p.sku)" :aria-pressed="$store.wish.has(p.sku)" :aria-label="($store.wish.has(p.sku) ? 'Remove ' : 'Save ') + p.title">
-            <svg viewBox="0 0 24 24" class="h-5 w-5" :class="$store.wish.has(p.sku) ? 'fill-kraftdk text-kraftdk' : 'fill-none'" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 20s-7.5-4.6-9.2-9.4C1.6 7.2 3.9 4 7.2 4c2 0 3.6 1.1 4.8 2.8C13.2 5.1 14.8 4 16.8 4c3.3 0 5.6 3.2 4.4 6.6C19.5 15.4 12 20 12 20z"/></svg></button>
-          <div class="card-act absolute inset-x-3 bottom-[118px] flex justify-center">
-            <button type="button" class="glass-light min-h-[44px] rounded-full px-5 text-[12px] font-bold uppercase tracking-[.14em]" @click="$store.ui.quick=p.sku">Quick view</button>
-          </div>
-          <div class="mt-4 flex items-start justify-between gap-3 px-1">
-            <div class="min-w-0"><h3 class="font-display text-[20px] leading-tight" x-text="p.title"></h3>
-              <p class="mt-1 text-[13px] text-ink/60" x-text="KK.typeLabel(p) + ' · MOQ ' + p.moq"></p></div>
-            <p class="price shrink-0 text-right text-[13px] text-ink/60">from<br><b class="text-[17px] text-ink" x-text="KK.rm(KK.fromSen(p))"></b></p>
-          </div>
-        </article>
-      </template>
-    </div>
-  </section>
-
-  <!-- 05 · PACKAGING SHOWCASE & PACKING ADD-ONS -->
-  <section id="showcase" class="mx-auto mt-24 max-w-[1320px] px-5">
-    <div class="flex flex-wrap items-end justify-between gap-6">
-      <div><p class="eyebrow text-ink/70" data-n="05"><span class="rule"></span>Packaging Showcase</p>
-        <h2 class="mt-5 font-display text-[clamp(34px,4vw,54px)] leading-[1]">Built for <span class="serif-it">every e-commerce parcel.</span></h2></div>
       <a href="products.html#catalog" class="link-line">Browse all products →</a>
     </div>
-    <div class="mt-8 grid grid-cols-2 gap-4 md:grid-cols-4">
-      <template x-for="g in GALLERY.slice(0, 8)" :key="g.sku + '-' + g.logo">
-        <a :href="'products.html?logo=' + g.logo + '#' + g.sku.toLowerCase()" class="card lift group flex flex-col overflow-hidden p-3">
-          <span class="img-well block aspect-[4/3] overflow-hidden rounded-xl" x-html="KK.productPic(KK.product(g.sku), g.logo)"></span>
-          <span class="mt-3 text-[11px] font-bold uppercase tracking-[.14em] text-stamp" x-text="KK.typeLabel(KK.product(g.sku))"></span>
-          <span class="mt-0.5 font-display text-[17px] leading-snug text-ink" x-text="g.label"></span>
-        </a>
-      </template>
-    </div>
-
-    <!-- SIZE MATCHER CALCULATOR -->
-    <div class="mt-8 grid gap-6 rounded-[28px] bg-[#eaf3f4] p-6 text-[#15465b] md:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] md:items-center md:p-8">
-      <div>
-        <p class="text-[11px] font-bold uppercase tracking-[.22em] text-[#247396]">Size Finder</p>
-        <h3 class="mt-1 font-display text-[28px] leading-tight">Will my product fit?</h3>
-        <p class="mt-1 text-[14.5px] text-[#15465b]/75">Enter your item dimensions in millimetres and we'll recommend the closest ready-stock box or rain-safe mailer.</p>
-      </div>
-      <div class="space-y-3">
-        <div class="flex flex-wrap items-center gap-1.5">
-          <span class="mr-1 text-[12px] font-bold uppercase tracking-[.12em] text-[#15465b]/70">Quick presets:</span>
-          <template x-for="pr in presets" :key="pr.id">
-            <button type="button" class="rounded-full border border-[#15465b]/20 bg-white px-3 py-1 text-[12.5px] font-semibold text-[#15465b] hover:bg-navy hover:text-cream" @click="applyPreset(pr)" x-text="pr.label"></button>
-          </template>
-        </div>
-        <div class="grid grid-cols-3 gap-2">
-          <label class="text-[12px] font-bold">Length (mm)<input type="number" min="1" x-model="sz.l" @input="sz.soft=false" placeholder="180" class="mt-1 h-11 w-full rounded-xl border border-[#15465b]/20 bg-white px-3 text-[15px] text-ink"></label>
-          <label class="text-[12px] font-bold">Width (mm)<input type="number" min="1" x-model="sz.w" @input="sz.soft=false" placeholder="120" class="mt-1 h-11 w-full rounded-xl border border-[#15465b]/20 bg-white px-3 text-[15px] text-ink"></label>
-          <label class="text-[12px] font-bold">Height (mm)<input type="number" min="0" x-model="sz.h" @input="sz.soft=false" placeholder="55" class="mt-1 h-11 w-full rounded-xl border border-[#15465b]/20 bg-white px-3 text-[15px] text-ink"></label>
-        </div>
-        <template x-if="sizeMatch">
-          <div class="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-white p-3.5 text-[14px] text-ink shadow-sm">
-            <div class="min-w-0 flex-1">
-              <p class="font-bold" x-text="sizeMatch.p ? 'Best match: ' + sizeMatch.p.title + ' (' + sizeMatch.p.inner_dimensions_mm.replace(/x/g,' × ') + ')' : 'Custom size recommended'"></p>
-              <p class="text-[13px] text-ink/65" x-text="sizeMatch.note"></p>
-              <p class="mt-1 text-[12.5px] font-semibold text-[#15465b]" x-show="sizeMatch.volNote" x-text="sizeMatch.volNote"></p>
-            </div>
-            <a :href="sizeMatch.sku ? 'products.html#' + sizeMatch.sku.toLowerCase() : 'custom.html'" class="shrink-0 rounded-full bg-navy px-4 py-2 text-[12.5px] font-bold text-cream" x-text="sizeMatch.sku ? 'Preview in 3D →' : 'Request Quote →'"></a>
+    <div class="mt-8 grid grid-cols-2 gap-4 lg:grid-cols-4">
+      <template x-for="item in shopList" :key="item.sku">
+        <article class="group relative flex flex-col">
+          <a :href="item.href" class="img-well relative block aspect-[4/5] overflow-hidden rounded-[24px]">
+            <span class="block h-full transition-transform duration-500 group-hover:scale-[1.04]" x-html="KK.productPic(item.p, null)"></span>
+            <span class="absolute left-3 top-3 rounded-full bg-navy/90 px-3 py-1 text-[11px] font-bold uppercase tracking-[.12em] text-cream" x-text="'MOQ ' + item.moq"></span>
+          </a>
+          <div class="card-act absolute inset-x-3 bottom-[118px] flex justify-center">
+            <a :href="item.href" class="glass-light inline-flex min-h-[44px] items-center rounded-full px-5 text-[12px] font-bold uppercase tracking-[.14em]">Open in 3D Studio</a>
           </div>
-        </template>
-      </div>
-    </div>
-
-    <div class="mt-6 flex flex-wrap items-center justify-between gap-4 rounded-[28px] bg-navy p-6 text-cream md:p-8">
-      <div>
-        <p class="text-[11px] font-bold uppercase tracking-[.22em] text-gold">Ready-Stock Essentials · Complete Your Parcel</p>
-        <h3 class="mt-1 font-display text-[28px] leading-tight">One-Stop <span class="serif-it">Packing Bundles &amp; Supplies</span></h3>
-        <p class="mt-1 max-w-xl text-[15px] text-cream/80">Pair your boxes with kraft paper tape, honeycomb cushioning, BPA-free thermal waybill labels, eco stickers &amp; thank-you cards in one delivery.</p>
-      </div>
-      <a href="products.html#bundles" class="pill pill-light">View Bundles &amp; Samples <span class="chip"><svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
-    </div>
-  </section>
-
-  <!-- 06 · PRACTICAL PACKAGING STRATEGY -->
-  <section class="mx-auto mt-24 max-w-[1320px] px-5">
-    <div class="flex flex-wrap items-end justify-between gap-6">
-      <div><p class="eyebrow text-ink/70" data-n="06"><span class="rule"></span>Why Tellus</p>
-        <h2 class="mt-5 font-display text-[clamp(34px,4vw,54px)] leading-[1]">Everything your parcel <span class="serif-it">needs to arrive right.</span></h2></div>
-      <a href="custom.html" class="link-line">Request custom quote</a>
-    </div>
-    <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-      <template x-for="b in BENCHMARKS" :key="b.brand">
-        <article class="card p-5">
-          <p class="text-[11px] font-bold uppercase tracking-[.18em] text-stamp" x-text="b.brand"></p>
-          <h3 class="mt-1 font-display text-[22px] leading-snug" x-text="b.format"></h3>
-          <p class="mt-1 text-[13px] font-semibold text-leaf" x-text="b.material"></p>
-          <p class="mt-2 text-[14px] leading-relaxed text-ink/70" x-text="b.lesson"></p>
+          <div class="mt-4 flex items-start justify-between gap-3 px-1">
+            <h3 class="min-w-0 font-display text-[20px] leading-tight"><a :href="item.href" class="hover:text-[#247396]" x-text="item.name"></a></h3>
+            <p class="price shrink-0 text-right text-[13px] text-ink/60"><span>from</span><br><b class="text-[17px] text-ink" x-text="KK.rm(item.fromSen)"></b></p>
+          </div>
         </article>
       </template>
-    </div>
-  </section>
-
-  <!-- 07 · ABOUT TELLUS -->
-  <section id="about" class="mx-auto mt-24 max-w-[1320px] px-5">
-    <div class="grid gap-10 lg:grid-cols-[minmax(0,.8fr)_minmax(0,1.6fr)] lg:items-center">
-      <div><p class="eyebrow text-ink/70" data-n="07"><span class="rule"></span>About Tellus</p>
-        <h2 class="mt-5 font-display text-[clamp(36px,4.2vw,58px)] leading-[1]">Better than <span class="serif-it">legacy print.</span></h2>
-        <p class="mt-5 max-w-sm text-[15px] leading-relaxed text-ink/65">Practical plastic-free packaging built for Malaysian e-commerce sellers — low MOQs from 50 pcs, rain-safe paper bags, FSC cartons &amp; bundled packing essentials.</p>
-        <p class="mt-4 text-[13px] leading-relaxed text-ink/60"><b>Local Fulfilment:</b> Audited corrugated, paper bag, and FSC offset printing facilities across Melaka, Shah Alam &amp; the Klang Valley.</p>
-        <div class="mt-5 flex flex-wrap gap-2">
-          <a href="docs/FSC-Spec-Summary.pdf" download class="rounded-full border border-ink/15 bg-white px-3 py-1.5 text-[12px] font-semibold hover:bg-navy hover:text-cream">FSC Spec PDF</a>
-          <a href="docs/Water-Resistant-Barrier-Spec.pdf" download class="rounded-full border border-ink/15 bg-white px-3 py-1.5 text-[12px] font-semibold hover:bg-navy hover:text-cream">Barrier Spec PDF</a>
-          <a href="about.html" class="rounded-full border border-ink/15 bg-white px-3 py-1.5 text-[12px] font-semibold text-[#247396] hover:bg-navy hover:text-cream">About Us →</a>
-        </div></div>
-      <div class="overflow-hidden rounded-[28px] bg-white">
-        <div class="grid grid-cols-[minmax(0,.85fr)_minmax(0,1fr)_minmax(0,1fr)] bg-navy text-[12px] font-bold uppercase tracking-[.14em] text-cream/70">
-          <div class="p-4"></div><div class="p-4">Conventional / Legacy</div><div class="p-4 text-gold" x-text="STORE_CONFIG.brand"></div></div>
-        <template x-for="r in compare" :key="r[0]">
-          <div class="grid grid-cols-[minmax(0,.85fr)_minmax(0,1fr)_minmax(0,1fr)] border-b border-ink/10 text-[14px] last:border-0 sm:text-[15px]">
-            <div class="p-4 font-semibold" x-text="r[0]"></div><div class="p-4 text-ink/50 line-through decoration-ink/20" x-text="r[1]"></div><div class="p-4 font-medium" x-text="r[2]"></div></div>
-        </template>
-      </div>
-    </div>
-  </section>
-
-  <!-- 07B · CUSTOMER REVIEWS -->
-  <section class="mx-auto mt-24 max-w-[1320px] px-5">
-    <div class="flex flex-wrap items-end justify-between gap-6">
-      <div><p class="eyebrow text-ink/70" data-n="08"><span class="rule"></span>Customer Feedback</p>
-        <h2 class="mt-5 font-display text-[clamp(34px,4vw,54px)] leading-[1]">Trusted by <span class="serif-it">growing MY shops.</span></h2>
-        <p class="mt-2 text-[14px] text-ink/60">Pilot &amp; sample feedback from Malaysian D2C sellers</p></div>
-      <a href="checkout.html#review" class="link-line">Leave a review →</a>
-    </div>
-    <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-      <template x-for="(r, idx) in (window.SEED_REVIEWS || []).slice(0, 6)" :key="idx">
-        <figure class="card flex flex-col justify-between p-5">
-          <div>
-            <div class="flex items-center justify-between gap-2">
-              <span x-html="KK.stars(r.rating, 15)"></span>
-              <span class="rounded-full bg-kraftlt px-2.5 py-0.5 text-[11px] font-bold text-ink" x-text="r.sku"></span>
-            </div>
-            <blockquote class="mt-3 text-[14.5px] leading-relaxed text-ink/80" x-text="'“' + r.comment + '”'"></blockquote>
-          </div>
-          <figcaption class="mt-4 border-t border-ink/10 pt-3 text-[13px] font-semibold text-ink/70" x-text="r.display_name"></figcaption>
-        </figure>
-      </template>
-    </div>
-  </section>
-
-  <!-- 08 · RECENTLY VIEWED -->
-  <section class="mx-auto mt-24 max-w-[1320px] px-5" x-show="recent.length" style="display:none">
-    <p class="eyebrow text-ink/70" data-n="08"><span class="rule"></span>Recently viewed</p>
-    <div class="mt-6 flex gap-4 overflow-x-auto pb-2">
-      <template x-for="p in recent" :key="p.sku">
-        <a :href="'products.html#' + p.sku.toLowerCase()" class="group w-[200px] shrink-0"><span class="img-well block aspect-[4/3] overflow-hidden rounded-[18px]" x-html="KK.productPic(p, null)"></span>
-          <span class="mt-2 block font-display text-[17px] leading-tight" x-text="p.title"></span></a>
-      </template>
-    </div>
-  </section>
-
-  <!-- 09 · FAQ -->
-  <section id="faq" class="mx-auto mt-24 max-w-[1320px] px-5">
-    <div class="grid gap-10 lg:grid-cols-[minmax(0,.8fr)_minmax(0,1.6fr)]">
-      <div><p class="eyebrow text-ink/70" data-n="09"><span class="rule"></span>Questions</p>
-        <h2 class="mt-5 font-display text-[clamp(36px,4.2vw,58px)] leading-[1]">Good to <span class="serif-it">know.</span></h2>
-        <a :href="KK.waLink('Hi! I have a question about Tellus packaging.')" class="pill pill-navy mt-8">Ask on WhatsApp <span class="chip"><svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div>
-      <div class="divide-y divide-ink/10 rounded-[28px] bg-white px-6">
-        <template x-for="q in faq" :key="q[0]">
-          <details class="faq py-5"><summary class="flex items-center justify-between gap-6 text-[17px] font-semibold"><span x-text="q[0]"></span><span class="faq-plus grid h-9 w-9 shrink-0 place-items-center rounded-full border border-ink/15 text-[20px] leading-none" aria-hidden="true">+</span></summary>
-            <p class="mt-3 max-w-2xl text-[15px] leading-relaxed text-ink/70" x-text="q[1]"></p></details>
-        </template>
-      </div>
-    </div>
-  </section>
-
-  <!-- 10 · CLOSE -->
-  <section class="mx-auto mt-24 max-w-[1320px] px-5">
-    <div class="mat-field relative overflow-hidden rounded-[36px] px-8 py-16 text-center text-cream md:py-24">
-      <img src="assets/renders/hero-box.webp" alt="" class="pointer-events-none absolute -right-16 -top-10 hidden w-[420px] opacity-90 md:block" loading="lazy" width="1400" height="926">
-      <p class="eyebrow justify-center text-cream/70" data-n="10"><span class="rule"></span>Start today</p>
-      <h2 class="relative mx-auto mt-6 max-w-3xl font-display text-[clamp(40px,5.4vw,76px)] leading-[1]">Start from 50 pcs, <span class="serif-it">scale plastic-free.</span></h2>
-      <div class="relative mt-10 flex flex-wrap justify-center gap-4">
-        <a href="products.html#mb-m" class="pill pill-light">Shop Mailer Boxes <span class="chip"><svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
-        <a href="custom.html" class="pill pill-ghost text-cream">Contact &amp; Custom Quote <span class="chip"><svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
-      </div>
     </div>
   </section>
 </main>

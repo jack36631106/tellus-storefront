@@ -336,7 +336,6 @@
 
           <div class="mt-4 flex flex-wrap gap-3">
             <button id="main-atc" type="button" class="pill pill-navy flex-1 justify-between" @click="addToCart()"><span>Add to cart · <span class="price" x-text="KK.rm(total)"></span></span><span class="chip"><svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
-            <button type="button" class="round-btn h-[52px] w-[52px] border border-ink/20" @click="$store.wish.toggle(p.sku)" :aria-pressed="p && $store.wish.has(p.sku)" :aria-label="p && ($store.wish.has(p.sku) ? 'Remove from saved' : 'Save for later')"><svg viewBox="0 0 24 24" class="h-5 w-5" :class="p && $store.wish.has(p.sku) ? 'fill-kraftdk text-kraftdk' : 'fill-none'" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 20s-7.5-4.6-9.2-9.4C1.6 7.2 3.9 4 7.2 4c2 0 3.6 1.1 4.8 2.8C13.2 5.1 14.8 4 16.8 4c3.3 0 5.6 3.2 4.4 6.6C19.5 15.4 12 20 12 20z"/></svg></button>
             <a :href="p ? p.dieline_url : '#'" download class="inline-flex min-h-[52px] items-center rounded-full border-2 border-ink px-5 font-semibold hover:bg-ink hover:text-paper">PDF dieline</a>
             <button type="button" class="inline-flex min-h-[52px] items-center rounded-full border border-ink/20 bg-white px-4 text-[14px] font-semibold hover:border-ink/50" @click="navigator.clipboard && navigator.clipboard.writeText(location.href); $store.cart.flash('Product link copied')">Share</button>
           </div>
@@ -546,7 +545,6 @@
     <div class="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3" x-show="list.length">
       <template x-for="it in list" :key="it.sku">
         <article class="card lift group relative flex flex-col p-4" :class="p && p.sku===it.sku ? 'border-stamp ring-2 ring-stamp/30' : 'border-ink/10 hover:border-ink/40'">
-          <button type="button" class="round-btn absolute right-6 top-6 z-10 bg-white/90 shadow-sm" @click="$store.wish.toggle(it.sku)" :aria-pressed="$store.wish.has(it.sku)" :aria-label="($store.wish.has(it.sku) ? 'Remove ' : 'Save ') + it.title"><svg viewBox="0 0 24 24" class="h-5 w-5" :class="$store.wish.has(it.sku) ? 'fill-kraftdk text-kraftdk' : 'fill-none'" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 20s-7.5-4.6-9.2-9.4C1.6 7.2 3.9 4 7.2 4c2 0 3.6 1.1 4.8 2.8C13.2 5.1 14.8 4 16.8 4c3.3 0 5.6 3.2 4.4 6.6C19.5 15.4 12 20 12 20z"/></svg></button>
           <button type="button" class="img-well relative aspect-[4/3] overflow-hidden rounded-xl" @click="select(it.sku)" :aria-label="'Customise ' + it.title">
             <span class="block h-full" x-html="KK.productPic(it, null)"></span>
             <span class="absolute left-2 top-2 rounded-full bg-navy/90 px-2.5 py-0.5 text-[11px] font-bold text-cream" x-text="KK.typeLabel(it)"></span>

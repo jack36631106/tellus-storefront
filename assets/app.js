@@ -855,18 +855,6 @@
     });
     Alpine.store("social").load();
 
-    Alpine.store("wish", {
-      items: KK.load("kk_wish", []).filter((s) => KK.product(s)),
-      open: false,
-      has(sku) { return this.items.includes(sku); },
-      toggle(sku) {
-        this.items = this.has(sku) ? this.items.filter((x) => x !== sku) : [sku, ...this.items].slice(0, 40);
-        KK.save("kk_wish", this.items);
-        Alpine.store("cart").flash(this.has(sku) ? "Saved to your list" : "Removed from your list");
-      },
-      get count() { return this.items.length; }
-    });
-
     Alpine.store("ui", {
       quick: null,
       get qp() { return this.quick ? KK.product(this.quick) : null; }
@@ -933,7 +921,6 @@
         <a href="custom.html" class="py-2 transition-colors hover:text-[#247396] ${page === "custom.html" ? "font-semibold text-[#247396]" : ""}" x-text="$store.lang.t('contact')">Contact Us</a>
       </nav>
       <div class="flex items-center gap-1 text-[#15465b]">
-        <button type="button" class="round-btn relative hover:bg-[#15465b]/10" @click="$store.wish.open=true" aria-label="Saved items">${icon.heart}<span x-show="$store.wish.count" x-text="$store.wish.count" class="absolute right-0.5 top-0.5 grid h-[18px] min-w-[18px] place-items-center rounded-full bg-[#15465b] px-1 text-[10.5px] font-bold text-[#eaf3f4]" style="display:none"></span></button>
         <button type="button" class="round-btn relative hover:bg-[#15465b]/10" @click="$store.cart.open=true" aria-label="Open cart">${icon.bag}<span x-show="$store.cart.count" x-text="$store.cart.count" class="absolute right-0.5 top-0.5 grid h-[18px] min-w-[18px] place-items-center rounded-full bg-[#15465b] px-1 text-[10.5px] font-bold text-[#eaf3f4]" style="display:none"></span></button>
         <button type="button" class="round-btn border border-[#15465b]/25 lg:!hidden" @click="menu=!menu" :aria-expanded="menu" aria-controls="mobile-menu" aria-label="Menu">
           <svg x-show="!menu" viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 8h16M4 16h16"/></svg>
@@ -1009,7 +996,7 @@
         <a class="block py-1 hover:text-cream" href="custom.html">Custom &amp; Bulk Quote</a>
         <a class="block py-1 hover:text-cream" href="checkout.html#reorder">Quick Reorder</a>
         <a class="block py-1 hover:text-cream" href="checkout.html#review">Review an Order</a>
-        <a class="block py-1 hover:text-cream" href="index.html#faq">FAQ</a>
+        <a class="block py-1 hover:text-cream" href="about.html#faq">FAQ</a>
         <a class="block py-1 hover:text-cream" href="policies.html#shipping">Shipping Policy</a>
         <a class="block py-1 hover:text-cream" href="policies.html#refund">Refund &amp; Reprint</a>
         <a class="block py-1 hover:text-cream" href="policies.html#privacy">Privacy (PDPA)</a>
@@ -1117,30 +1104,11 @@
             <div class="mt-6 flex flex-wrap items-center gap-3">
               <a :href="'products.html#' + $store.ui.qp.sku.toLowerCase()" class="pill pill-navy" @click="$store.ui.quick=null">Open in 3D Studio <span class="chip">${icon.arrow}</span></a>
               <button type="button" class="link-line" x-show="!$store.ui.qp.plain_sku && !$store.ui.qp.printed_only" @click="$store.cart.add({ sku: $store.ui.qp.sku, qty: $store.ui.qp.moq, mode: 'plain', turnaround: 'standard' }); $store.ui.quick=null" x-text="'Add ' + $store.ui.qp.moq + ($store.ui.qp.supports_custom ? ' plain' : '')"></button>
-              <button type="button" class="round-btn ml-auto border border-ink/15" @click="$store.wish.toggle($store.ui.qp.sku)" :aria-pressed="$store.wish.has($store.ui.qp.sku)" aria-label="Save"><span :class="$store.wish.has($store.ui.qp.sku) ? 'text-kraftdk [&_path]:fill-current' : ''">${icon.heart}</span></button>
             </div>
           </div>
         </div>
       </template>
     </div>
-
-    <!-- WISHLIST -->
-    <div x-show="$store.wish.open" x-transition.opacity class="fixed inset-0 z-50 bg-ink/40" @click="$store.wish.open=false" style="display:none"></div>
-    <aside x-show="$store.wish.open" x-transition:enter="transition duration-200" x-transition:enter-start="translate-x-full" x-transition:leave="transition duration-150" x-transition:leave-end="translate-x-full"
-      class="fixed inset-y-0 right-0 z-50 flex w-full max-w-md flex-col bg-cream shadow-2xl" style="display:none" @keydown.escape.window="$store.wish.open=false" aria-label="Saved items">
-      <div class="flex items-center justify-between border-b border-ink/10 px-5 py-4"><h2 class="font-display text-2xl">Saved <span class="serif-it">items</span></h2>
-        <button class="round-btn hover:bg-ink/5" @click="$store.wish.open=false" aria-label="Close saved items"><svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-      <div class="flex-1 overflow-y-auto px-5 py-3">
-        <p class="py-16 text-center text-ink/60" x-show="!$store.wish.count">Tap the heart on any product to save it here.</p>
-        <template x-for="sku in $store.wish.items" :key="sku">
-          <div class="flex items-center gap-3 border-b border-ink/10 py-3">
-            <span class="img-well h-16 w-20 shrink-0 overflow-hidden rounded-lg" x-html="KK.productPic(KK.product(sku), null)"></span>
-            <div class="min-w-0 flex-1"><p class="font-semibold leading-tight" x-text="KK.product(sku).title"></p><p class="price text-[13px] text-ink/60" x-text="'from ' + KK.rm(KK.fromSen(KK.product(sku))) + '/pc · MOQ ' + KK.product(sku).moq"></p>
-              <div class="mt-1 flex gap-3 text-[13px]"><a :href="'products.html#' + sku.toLowerCase()" class="font-semibold underline">Customise</a><button type="button" class="text-ink/60 underline" @click="$store.wish.toggle(sku)">Remove</button></div></div>
-          </div>
-        </template>
-      </div>
-    </aside>
 
     <div x-show="$store.cart.toast" x-transition class="fixed bottom-5 left-1/2 z-[80] -translate-x-1/2 rounded-full bg-navy px-5 py-3 text-cream shadow-lg" style="display:none" role="status">
       <span x-text="$store.cart.toast"></span> · <button class="font-semibold underline" @click="$store.cart.open=true">View cart</button>

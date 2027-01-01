@@ -247,6 +247,52 @@
     "Kraft Cushioning Filler Paper 38 cm × 50 m": ["Kertas Pengisi Kusyen Kraft 38 cm × 50 m", "牛皮蜂窝缓冲纸 38 cm × 50 m"],
     "Eco Kraft Seal Stickers 50 mm": ["Pelekat Pengedap Kraft Eko 50 mm", "环保牛皮封口贴 50 mm"],
     "FSC Recycled Thank-You Cards A6": ["Kad Terima Kasih Kitar Semula FSC A6", "FSC 再生纸感谢卡 A6"],
+    "Water-Resistant Kraft Mailer Bag": ["Beg Mailer Kraft Kalis Air", "防雨牛皮纸快递袋"],
+    "Kraft Paper Packing Tape": ["Pita Pembungkusan Kertas Kraft", "牛皮纸封箱胶带"],
+    "Kraft Cushioning Filler Paper": ["Kertas Pengisi Kusyen Kraft", "牛皮蜂窝缓冲纸"],
+    "Eco Kraft Seal Stickers": ["Pelekat Pengedap Kraft Eko", "环保牛皮封口贴"],
+    "FSC Recycled Thank-You Cards": ["Kad Terima Kasih Kitar Semula FSC", "FSC 再生纸感谢卡"],
+    "Starter Sample Pack": ["Pek Sampel Permulaan", "入门材质样品包"],
+    "from": ["dari", "低至"],
+    "Apparel Mailer Bags": ["Beg Mailer Pakaian", "服饰防雨纸袋"],
+    "250–300 gsm E/B-Flute Corrugated": ["250–300 gsm E/B-Flute Beralun", "250–300 gsm E/B 坑瓦楞纸板"],
+    "Plain stock ships in 2 working days with no die-plate lockup, or add custom logo printing in water-based ink.": [
+      "Stok polos dihantar dalam 2 hari bekerja tanpa yuran acuan, atau tambah cetakan logo dengan dakwat berasaskan air.",
+      "素色现货 2 个工作日发出且免刀模费，也可选用水性环保油墨加印定制 Logo。"
+    ],
+    "160–200 gsm kraft + plant-wax / AQ coat": ["160–200 gsm kraft + salutan lilin tumbuhan / AQ", "160–200 gsm 牛皮纸 + 植物蜡 / 水性防潮涂层"],
+    "Replaces plastic poly mailers with lighter weight, lower postage, and rain protection during transit.": [
+      "Menggantikan beg plastik dengan berat lebih ringan, kos pos lebih jimat dan perlindungan hujan semasa penghantaran.",
+      "以更轻重量替代塑料快递袋，降低运费并在派送途中防泼水防雨。"
+    ],
+    "350 gsm FSC board + water-based varnish": ["Papan FSC 350 gsm + varnis berasaskan air", "350 gsm FSC 纸板 + 水性保护光油"],
+    "Crisp CMYK print for cosmetics, supplements & specialty food brands needing camera-ready retail presentation.": [
+      "Cetakan CMYK tajam untuk jenama kosmetik, suplemen & makanan yang memerlukan persembahan runcit menarik.",
+      "高清 CMYK 印刷，专为美妆、保健品与精品食品打造上镜级零售内盒。"
+    ],
+    "Paper tape, filler paper, labels & cards": ["Pita kertas, kertas pengisi, label & kad", "牛皮纸胶带、缓冲纸、面单与感谢卡"],
+    "Bundle kraft tape, honeycomb wrap, BPA-free waybill labels, stickers & thank-you cards in one shipment.": [
+      "Gabungkan pita kraft, pembalut sarang lebah, label bil jalan bebas BPA, pelekat & kad terima kasih dalam satu penghantaran.",
+      "一次打包配齐牛皮纸胶带、蜂窝缓冲纸、无 BPA 热敏面单、封口贴与感谢卡。"
+    ],
+    "Test sizes and print layouts before committing to large runs — keep cash free for inventory and marketing.": [
+      "Uji saiz dan rekaan cetakan sebelum tempahan besar — simpan aliran tunai untuk stok & pemasaran.",
+      "大货下单前先实测尺寸与印刷排版 — 释放现金流用于备货与推广。"
+    ],
+    "Every box, bag, filler roll and seal recycles together straight into Malaysia blue paper recycling bins.": [
+      "Setiap kotak, beg, kertas pengisi & pelekat boleh dikitar semula terus ke dalam tong biru Malaysia.",
+      "所有纸盒、纸袋、缓冲纸与封口贴均可整体投入马来西亚蓝色废纸回收桶。"
+    ],
+    "Plain bulk bundles or costly plates": ["Pakej polos pukal atau blok cetak mahal", "大批量素色或高额制版费"],
+    "5 standard brown kraft sizes + optional logo print": ["5 saiz kraft coklat standard + cetakan logo pilihan", "5 款标准本色牛皮尺寸 + 可选定制印标"],
+    "Thin plastic poly mailers or leaky paper": ["Beg plastik nipis atau kertas mudah tembus air", "薄塑料快递袋或易渗水纸袋"],
+    "160–200 gsm thickened kraft + eco rain-safe barrier": ["Kraft tebal 160–200 gsm + penghalang hujan eko", "160–200 gsm 加厚牛皮纸 + 环保防雨涂层"],
+    "Brand Inner Cartons": ["Karton Dalaman Jenama", "品牌内包装彩盒"],
+    "1,000+ MOQ with plastic film": ["MOQ 1,000+ dengan filem plastik", "1,000 件起订且含塑料覆膜"],
+    "350 gsm FSC cartons with CMYK + aqueous varnish": ["Karton FSC 350 gsm dengan CMYK + varnis akueus", "350 gsm FSC 纸板全彩 CMYK + 水性光油"],
+    "Packing Add-Ons": ["Tambahan Pembungkusan", "打包配套耗材"],
+    "Separate Shopee suppliers & OPP tape": ["Pembekal Shopee berasingan & pita OPP", "分散在 Shopee 采购及使用 OPP 塑料胶带"],
+    "1-click Paper Tape, Filler Paper, Stickers & Cards": ["Pita Kertas, Pengisi, Pelekat & Kad 1-klik", "一键配齐纸胶带、缓冲纸、贴纸与感谢卡"],
     "Thermal Waybill Labels A6 (500 pcs/roll)": ["Label Bil Jalan Termal A6 (500 kpg/gulung)", "热敏快递面单 A6（500 张/卷）"],
     "Starter Material & Size Sample Pack": ["Pek Sampel Bahan & Saiz Permulaan", "入门材质与尺寸样品包"],
     "Beauty & Gift Launch Bundle (50 Parcels)": ["Pakej Pelancaran Kecantikan & Hadiah (50 Bungkusan)", "美妆礼盒启动套装（50 套）"],

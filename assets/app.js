@@ -78,6 +78,23 @@
     return r.firstKgSen + (kg - 1) * r.addKgSen;
   };
 
+  /* ---------- courier volumetric weight (L×W×H in cm ÷ 5000) ---------- */
+  KK.volumetricInfo = (p) => {
+    if (!p) return { kind: "none", volKg: null, text: "—" };
+    const n = (String(p.outer_dimensions_mm || p.inner_dimensions_mm || "").match(/\d+(\.\d+)?/g) || []).map(Number);
+    if (p.sku === "BD-LAUNCH") return { kind: "bundle", volKg: 0.40, text: "0.40 kg/parcel (Mailer Box S outer L×W×H÷5000)" };
+    if (p.sku === "BD-APPAREL") return { kind: "bundle", volKg: 0.64, text: "Conforms flat (~0.64 kg/parcel — avoids box volumetric tier)" };
+    if ((p.category === "mailer_box" || p.category === "folding_carton" || p.sku === "SP-ECO") && n.length >= 3) {
+      const volKg = ((n[0] / 10) * (n[1] / 10) * (n[2] / 10)) / 5000;
+      return { kind: "box", volKg, text: `${volKg.toFixed(2)} kg (L×W×H÷5000)` };
+    }
+    if (p.category === "mailer_bag" && n.length >= 2) {
+      const estKg = ((n[0] / 10) * (n[1] / 10) * 3) / 5000;
+      return { kind: "bag", volKg: estKg, text: `Conforms flat (~${estKg.toFixed(2)} kg at 3 cm thick — avoids rigid-box volumetric surcharge)` };
+    }
+    return { kind: "supply", volKg: null, text: "Packing supply (ships inside/on parcel — zero extra outer volume)" };
+  };
+
   /* ---------- low-MOQ print setup fee (waived at 250+ pcs & on folding cartons) ---------- */
   KK.setupSen = (p, qty, mode) => {
     if (!p || !KK.isPrinted(mode) || p.printed_only) return 0;
@@ -359,6 +376,10 @@
         : dpi >= 150 ? { level: "warn", text: `${dpi} dpi at ${Math.round(printW)} mm wide — usable, may look slightly soft` }
         : { level: "fail", text: `Only ${dpi} dpi at ${Math.round(printW)} mm wide — will print blurry. Upload a vector or add RM 15 Artwork Touch-Up at checkout` });
       checks.push(meta.alpha ? { level: "ok", text: "Transparent background" } : { level: "warn", text: "No transparent background — the white box around the logo will print" });
+      checks.push({ level: "ok", text: "RGB colour auto-converted to water-based CMYK before your WhatsApp proof" });
+    }
+    if (p && p.category === "folding_carton") {
+      checks.push({ level: "ok", text: "3 mm bleed verified on WhatsApp proof (or tick +RM 15 Artwork Touch-Up if unbled)" });
     }
     if (meta.size > 20 * 1024 * 1024) checks.push({ level: "fail", text: "File over 20 MB" });
     const status = checks.some((c) => c.level === "fail") ? "fail" : checks.some((c) => c.level === "warn") ? "warn" : "pass";

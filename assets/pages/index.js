@@ -50,16 +50,30 @@
           const bDims = [n[0], n[1]].sort((a, b) => b - a);
           return bDims[0] >= dims[0] + pad && bDims[1] >= dims[1] + pad && n[2] >= (H ? H + 8 : 0);
         });
-        if (boxes.length) return { sku: boxes[0].sku, p: boxes[0], note: `Comfortably fits ${L} × ${W}${H ? " × " + H : ""} mm with ~15 mm cushion space.` };
+        if (boxes.length) {
+          const b = boxes[0];
+          const v = KK.volumetricInfo(b);
+          const bagAlt = (!H || H <= 40) ? CATALOG.filter((p) => p.category === "mailer_bag").find((p) => {
+            const n = (p.inner_dimensions_mm.match(/\d+/g) || []).map(Number);
+            const bDims = [n[0], n[1]].sort((a, c) => c - a);
+            return bDims[0] >= dims[0] + 20 && bDims[1] >= dims[1] + 20;
+          }) : null;
+          let volNote = `Courier volumetric (L×W×H÷5000): ${v.volKg.toFixed(2)} kg vs ${b.weight_grams} g actual${v.volKg <= 1 ? " — stays under 1 kg standard courier tier." : "."}`;
+          if (bagAlt) volNote += ` Soft apparel? ${bagAlt.title} (${bagAlt.weight_grams} g, ~${KK.volumetricInfo(bagAlt).volKg.toFixed(2)} kg flat) cuts postage further.`;
+          return { sku: b.sku, p: b, note: `Comfortably fits ${L} × ${W}${H ? " × " + H : ""} mm with ~15 mm cushion space.`, volNote };
+        }
         if (!H || H <= 40) {
           const bags = CATALOG.filter((p) => p.category === "mailer_bag").filter((p) => {
             const n = (p.inner_dimensions_mm.match(/\d+/g) || []).map(Number);
             const bDims = [n[0], n[1]].sort((a, b) => b - a);
             return bDims[0] >= dims[0] + 20 && bDims[1] >= dims[1] + 20;
           });
-          if (bags.length) return { sku: bags[0].sku, p: bags[0], note: `Recommended rain-safe paper mailer for flat/soft items.` };
+          if (bags.length) {
+            const bg = bags[0];
+            return { sku: bg.sku, p: bg, note: `Recommended rain-safe paper mailer for flat/soft items.`, volNote: `Courier volumetric: conforms flat (~${KK.volumetricInfo(bg).volKg.toFixed(2)} kg at 3 cm, ${bg.weight_grams} g actual) — avoids rigid-box L×W×H÷5000 surcharges.` };
+          }
         }
-        return { sku: null, p: null, note: "Exceeds standard stock sizes — request a custom dieline quote." };
+        return { sku: null, p: null, note: "Exceeds standard stock sizes — request a custom dieline quote.", volNote: "Right-sized custom dielines avoid oversized L×W×H÷5000 courier surcharges." };
       },
 
       /* 03 · true facts only */
@@ -67,13 +81,15 @@
         return [
           { n: String(Math.min(...CATALOG.filter((p) => p.category === "mailer_box").map((p) => p.moq))), label: "Box &amp; bag<br>minimum" },
           { n: String(CATALOG.length), label: "Core &amp; add-on<br>online SKUs" },
-          { n: String(CATALOG.filter((p) => p.category === "mailer_box").length), label: "Standard mailer<br>box sizes" },
+          { n: String(CATALOG.filter((p) => p.category === "mailer_box").length), label: "Mailer box<br>SKUs (5 sizes)" },
           { n: String(C.turnaround.express.printedDays), label: "Day express<br>(+20%)" }
         ];
       },
 
       compare: [
         ["Minimum order", "500–1,000 pcs", "From 50 pcs (Folding cartons: 100)"],
+        ["Unit & setup cost", "High eco markups + RM 800–2,000 die plates", "Plain stock from RM 0.45/bag & RM 0.82/box · RM 0 die plates"],
+        ["Courier volumetric fees", "Oversized stock cartons inflate L×W×H÷5000", "Right-sized XS–XL boxes & flat rain-safe apparel bags"],
         ["Corrugated Mailer Boxes", "Plain bulk bundles or costly plates", "5 standard brown kraft sizes + optional logo print"],
         ["Apparel Mailer Bags", "Thin plastic poly mailers or leaky paper", "160–200 gsm thickened kraft + eco rain-safe barrier"],
         ["Brand Inner Cartons", "1,000+ MOQ with plastic film", "350 gsm FSC cartons with CMYK + aqueous varnish"],

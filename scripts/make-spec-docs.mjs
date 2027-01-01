@@ -38,7 +38,7 @@ function buildPdf(title, subtitle, sections) {
 
   // Footer
   lines.push("0.88 0.86 0.82 rg 48 58 499 0.8 re f");
-  push("Material Specification Summary Sheet - Sample reference document for buyer review.", 48, 42, "F1", 8.5, "0.45 0.47 0.50");
+  push("Partner Mill Specification Summary (FEIC 2026 Prototype) - Full batch certificates issued with commercial orders.", 48, 42, "F1", 8.5, "0.45 0.47 0.50");
   push("All Tellus SKUs exclude plastic OPP lamination, vinyl film, and poly bubble wrap.", 48, 30, "F1", 8.5, "0.45 0.47 0.50");
 
   const stream = lines.join("\n");
@@ -71,7 +71,7 @@ const docs = [
   {
     file: "FSC-Spec-Summary.pdf",
     title: "FSC Board & Natural Kraft Specification",
-    subtitle: "Ref: KK-FSC-250 / KK-FSC-300 / KK-FSC-350  |  Issued: December 2026",
+    subtitle: "Ref: TL-FSC-250 / TL-FSC-300 / TL-FSC-350  |  Issued: December 2026",
     sections: [
       {
         heading: "1. Covered Product Lines",
@@ -98,13 +98,20 @@ const docs = [
           "- Seal with kraft paper packing tape (AC-TAPE) and paper stickers (AC-STKR) so no peeling is needed.",
           "- Dispose into Malaysia blue paper/cardboard recycling bins or local buy-back centres."
         ]
+      },
+      {
+        heading: "4. Partner Mill & Verification Scope",
+        lines: [
+          "- Audited MY Partner Facilities: YF Corrugated Packaging (Melaka) & Selangor FSC Offset Press (Shah Alam).",
+          "- Batch FSC Chain-of-Custody (CoC) mill certificates are supplied on commercial tax invoices."
+        ]
       }
     ]
   },
   {
     file: "Water-Resistant-Barrier-Spec.pdf",
     title: "Eco Water-Resistant Barrier Specification",
-    subtitle: "Ref: KK-WR-160 / KK-WR-180 / KK-WR-200  |  Issued: December 2026",
+    subtitle: "Ref: TL-WR-160 / TL-WR-180 / TL-WR-200  |  Issued: December 2026",
     sections: [
       {
         heading: "1. Covered Mailer Bag SKUs",
@@ -128,13 +135,20 @@ const docs = [
           "- Store flat in a cool, dry location away from direct sunlight and floor moisture.",
           "- Best used within 12 months of receipt for optimal peel-and-seal strip adhesion."
         ]
+      },
+      {
+        heading: "4. Partner Mill & Verification Scope",
+        lines: [
+          "- Audited MY Partner Facility: Klang Valley Eco Mailer Bag Mill (Selangor).",
+          "- Batch moisture-barrier & repulpability specification records are supplied on commercial orders."
+        ]
       }
     ]
   },
   {
     file: "Food-Grade-Paperboard-Spec.pdf",
     title: "Food-Grade Folding Carton & Ink Specification",
-    subtitle: "Ref: KK-FSC-FOOD / KK-INK-FOOD  |  Issued: December 2026",
+    subtitle: "Ref: TL-FSC-FOOD / TL-INK-FOOD  |  Issued: December 2026",
     sections: [
       {
         heading: "1. Covered Packaging SKU",
@@ -157,6 +171,13 @@ const docs = [
         lines: [
           "- Crease-cut tolerance: +/- 1.5 mm standard folding carton specification.",
           "- Batch inspection performed for board whiteness, odour neutrality, and tuck-tab snap fit."
+        ]
+      },
+      {
+        heading: "4. Partner Mill & Verification Scope",
+        lines: [
+          "- Audited MY Partner Facility: Selangor FSC Offset & Folding Carton Press (Shah Alam).",
+          "- Virgin fibre & low-migration ink compliance declarations are supplied on commercial orders."
         ]
       }
     ]

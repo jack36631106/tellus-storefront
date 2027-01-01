@@ -190,6 +190,10 @@
     "Full-color CMYK on FSC board": ["CMYK warna penuh atas kertas FSC", "FSC 纸板全彩 CMYK 印刷"],
     "Ready-sourced stock essential": ["Keperluan pembungkusan sedia ada", "精选现货打包配件"],
     "Verified Eco": ["Eko Disahkan", "环保认证"],
+    "Eco Spec PDF": ["PDF Spesifikasi Eko", "环保规格书"],
+    "Browse all 21 plastic-free products": ["Lihat semua 21 produk bebas plastik", "浏览全部 21 款无塑产品"],
+    "Mailer box": ["Kotak mailer", "瓦楞快递盒"],
+    "SKUs (5 sizes)": ["SKU (5 saiz)", "SKU（5 种尺寸）"],
     "Select / Customise": ["Pilih / Sesuaikan", "选择 / 定制"],
     "Customise CMYK": ["Sesuaikan CMYK", "定制 CMYK 彩盒"],
     "View / Add": ["Lihat / Tambah", "查看 / 加购"],
@@ -340,6 +344,13 @@
     "Conventional / Legacy": ["Konvensional / Tradisional", "传统工厂"],
     "Minimum order": ["Pesanan minimum", "起订量"],
     "500–1,000 pcs": ["500–1,000 kpg", "500–1,000 件"],
+    "Unit & setup cost": ["Kos unit & persediaan", "单价与制版成本"],
+    "High eco markups + RM 800–2,000 die plates": ["Margin eko tinggi + blok cetak RM 800–2,000", "环保溢价高 + RM 800–2,000 刀模/版费"],
+    "Plain stock from RM 0.45/bag & RM 0.82/box · RM 0 die plates": ["Stok polos dari RM 0.45/beg & RM 0.82/kotak · RM 0 blok cetak", "素色现货低至 RM 0.45/袋、RM 0.82/盒 · RM 0 刀模费"],
+    "Courier volumetric fees": ["Caj isipadu kurier", "快递抛重/体积重费用"],
+    "Oversized stock cartons inflate L×W×H÷5000": ["Kotak stok terlalu besar menaikkan L×W×H÷5000", "过大通用纸箱推高 L×W×H÷5000 抛重运费"],
+    "Right-sized XS–XL boxes & flat rain-safe apparel bags": ["Kotak XS–XL saiz tepat & beg pakaian kalis hujan nipis", "XS–XL 精准尺寸盒与扁平防雨服饰纸袋"],
+    "Pilot & sample feedback from Malaysian D2C sellers": ["Maklum balas perintis & sampel penjual D2C Malaysia", "马来西亚 D2C 卖家试点与样品反馈"],
     "From 50 pcs (Folding cartons: 100)": [
       "Dari 50 kpg (Karton lipat: 100)",
       "50 件起订（折叠彩盒：100 件）"
@@ -500,6 +511,38 @@
     ],
     "Size & material": ["Saiz & bahan", "尺寸与材质"],
     "Verified eco & recycling": ["Pengesahan eko & kitar semula", "环保认证与回收指南"],
+    "Eco specs & recycling": ["Spesifikasi eko & kitar semula", "环保规格与回收指南"],
+    "Eco claims are shown only when backed by partner mill specification sheets. Full batch FSC Chain-of-Custody & moisture-barrier test certificates are issued with commercial invoices.": [
+      "Tuntutan eko hanya dipaparkan apabila disokong helaian spesifikasi kilang rakan kongsi. Sijil FSC Chain-of-Custody & ujian penghalang lembapan penuh disertakan pada invois komersial.",
+      "所有环保声明均基于合作纸厂规格书展示；完整批次 FSC 产销监管链与防潮测试证书随商业发票提供。"
+    ],
+    "Order-verified & pilot reviews · 100% plastic-free eco packaging": [
+      "Ulasan disahkan & perintis · pembungkusan eko 100% bebas plastik",
+      "订单实评与试点反馈 · 100% 无塑环保包装"
+    ],
+    "· sample pilot feedback": ["· maklum balas perintis sampel", "· 试点样品反馈"],
+    "· verified order": ["· pesanan disahkan", "· 已核实订单"],
+    "Courier volumetric": ["Berat isipadu kurier", "快递体积重（抛重）"],
+    "Packing supply (ships inside/on parcel — zero extra outer volume)": [
+      "Bekalan pembungkusan (dalam/luar bungkusan — tiada isipadu tambahan)",
+      "打包耗材（随包裹内部/表面使用 — 不增加外箱体积重）"
+    ],
+    "Right-sized custom dielines avoid oversized L×W×H÷5000 courier surcharges.": [
+      "Garis potongan khas bersaiz tepat mengelakkan caj lebihan L×W×H÷5000 kurier.",
+      "精准尺寸定制刀模可避免过大包装导致的 L×W×H÷5000 抛重附加费。"
+    ],
+    "No products match this category and industry filter.": [
+      "Tiada produk sepadan dengan penapis kategori dan industri ini.",
+      "当前分类与行业筛选下暂无匹配商品。"
+    ],
+    "RGB colour auto-converted to water-based CMYK before your WhatsApp proof": [
+      "Warna RGB ditukar automatik ke CMYK berasaskan air sebelum bukti WhatsApp anda",
+      "RGB 色彩将在发送 WhatsApp 确认稿前自动转换为水性 CMYK"
+    ],
+    "3 mm bleed verified on WhatsApp proof (or tick +RM 15 Artwork Touch-Up if unbled)": [
+      "Bleed 3 mm disahkan pada bukti WhatsApp (atau tandakan Suntingan Rekaan +RM 15 jika tiada bleed)",
+      "WhatsApp 确认稿将核对 3 mm 出血位（如未留出血可勾选 +RM 15 稿件优化）"
+    ],
     "Internal (usable space)": ["Dalaman (ruang guna)", "内部可用尺寸"],
     "External (courier size)": ["Luaran (saiz kurier)", "外部快递尺寸"],
     "What fits": ["Kesesuaian", "适用产品"],
@@ -665,9 +708,9 @@
       "Sebut harga dikeluarkan dalam 1 hari bekerja · Isn–Jum, 9:00 PG – 6:00 PTG MYT.",
       "1 个工作日内出具报价 · 周一至周五 9:00 AM – 6:00 PM MYT。"
     ],
-    "Order our 11 standard Mailer Boxes, Mailer Bags & FSC Folding Cartons directly online.": [
-      "Pesan 11 saiz standard Kotak Mailer, Beg Mailer & Karton Lipat FSC terus dalam talian.",
-      "直接在线选购 11 款标准尺寸快递盒、防雨纸袋及 FSC 折叠彩盒。"
+    "Order our 13 standard Mailer Boxes, Mailer Bags & FSC Folding Cartons directly online.": [
+      "Pesan 13 saiz standard Kotak Mailer, Beg Mailer & Karton Lipat FSC terus dalam talian.",
+      "直接在线选购 13 款标准尺寸快递盒、防雨纸袋及 FSC 折叠彩盒。"
     ],
 
     /* ---------- CHECKOUT & INVOICE EXTRA ---------- */
@@ -907,7 +950,24 @@
     [/^Scale (\d+)%$/i, (m) => ({ bm: `Skala ${m[1]}%`, zh: `缩放比例 ${m[1]}%` })],
     [/^(\d+) working days · ships (.+)$/i, (m) => ({ bm: `${m[1]} hari bekerja · hantar ${m[2]}`, zh: `${m[1]} 个工作日 · 预计 ${m[2]} 发出` })],
     [/^Added (\d+) × (.+)$/i, (m) => ({ bm: `Ditambah ${m[1]} × ${m[2]}`, zh: `已加购 ${m[1]} × ${m[2]}` })],
-    [/^(\d+) verified reviews?$/i, (m) => ({ bm: `${m[1]} ulasan disahkan`, zh: `${m[1]} 条真实评价` })]
+    [/^(\d+) verified reviews?$/i, (m) => ({ bm: `${m[1]} ulasan disahkan`, zh: `${m[1]} 条真实评价` })],
+    [/^(\d+) seller reviews?$/i, (m) => ({ bm: `${m[1]} ulasan penjual`, zh: `${m[1]} 条卖家评价` })],
+    [/^([\d.]+) kg \(L×W×H÷5000\)$/i, (m) => ({ bm: `${m[1]} kg (L×W×H÷5000)`, zh: `${m[1]} kg（L×W×H÷5000 抛重）` })],
+    [/^Conforms flat \(~([\d.]+) kg at 3 cm thick — avoids rigid-box volumetric surcharge\)$/i, (m) => ({ bm: `Rata mengikut bentuk (~${m[1]} kg pada tebal 3 cm — elak caj isipadu kotak keras)`, zh: `扁平贴合（按 3 cm 厚约 ${m[1]} kg — 避免硬盒抛重附加费）` })],
+    [/^([\d.]+) kg\/parcel \(Mailer Box S outer L×W×H÷5000\)$/i, (m) => ({ bm: `${m[1]} kg/bungkusan (luaran Kotak Mailer S L×W×H÷5000)`, zh: `${m[1]} kg/包裹（S 号快递盒外径 L×W×H÷5000）` })],
+    [/^Conforms flat \(~([\d.]+) kg\/parcel — avoids box volumetric tier\)$/i, (m) => ({ bm: `Rata mengikut bentuk (~${m[1]} kg/bungkusan — elak tahap isipadu kotak)`, zh: `扁平贴合（约 ${m[1]} kg/包裹 — 避免纸箱抛重档位）` })],
+    [/^Courier volumetric \(L×W×H÷5000\): ([\d.]+) kg vs (\d+) g actual — stays under 1 kg standard courier tier\.(?: Soft apparel\? (.+) \((\d+) g, ~([\d.]+) kg flat\) cuts postage further\.)?$/i, (m) => ({
+      bm: `Isipadu kurier (L×W×H÷5000): ${m[1]} kg berbanding ${m[2]} g sebenar — kekal bawah tahap standard 1 kg.${m[3] ? ` Pakaian lembut? ${m[3]} (${m[4]} g, ~${m[5]} kg rata) lebih jimat pos.` : ""}`,
+      zh: `快递体积重（L×W×H÷5000）：${m[1]} kg（实重 ${m[2]} g）— 低于 1 kg 标准运费档。${m[3] ? `软质服饰？选用 ${m[3]}（实重 ${m[4]} g，扁平约 ${m[5]} kg）更省运费。` : ""}`
+    })],
+    [/^Courier volumetric \(L×W×H÷5000\): ([\d.]+) kg vs (\d+) g actual\.(?: Soft apparel\? (.+) \((\d+) g, ~([\d.]+) kg flat\) cuts postage further\.)?$/i, (m) => ({
+      bm: `Isipadu kurier (L×W×H÷5000): ${m[1]} kg berbanding ${m[2]} g sebenar.${m[3] ? ` Pakaian lembut? ${m[3]} (${m[4]} g, ~${m[5]} kg rata) lebih jimat pos.` : ""}`,
+      zh: `快递体积重（L×W×H÷5000）：${m[1]} kg（实重 ${m[2]} g）。${m[3] ? `软质服饰？选用 ${m[3]}（实重 ${m[4]} g，扁平约 ${m[5]} kg）更省运费。` : ""}`
+    })],
+    [/^Courier volumetric: conforms flat \(~([\d.]+) kg at 3 cm, (\d+) g actual\) — avoids rigid-box L×W×H÷5000 surcharges\.$/i, (m) => ({
+      bm: `Isipadu kurier: rata (~${m[1]} kg pada 3 cm, ${m[2]} g sebenar) — elak caj lebihan L×W×H÷5000 kotak keras.`,
+      zh: `快递体积重：扁平贴合（按 3 cm 约 ${m[1]} kg，实重 ${m[2]} g）— 避免硬盒 L×W×H÷5000 抛重附加费。`
+    })]
   ];
 
   /* Partial substring replacements for longer paragraphs/sentences in BM/ZH */

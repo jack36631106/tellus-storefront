@@ -194,6 +194,7 @@ function preflightVerdict(check, printAreaMm, scale) {
       : { level: "fail", text: `Only ${dpi} dpi at ${Math.round(wMm)} mm wide — will print blurry` }
     );
     if (check.alpha === 0) checks.push({ level: "warn", text: "No transparent background" });
+    checks.push({ level: "ok", text: "RGB colour auto-converted to water-based CMYK before your WhatsApp proof" });
   }
   const status = checks.some((c) => c.level === "fail") ? "fail" : checks.some((c) => c.level === "warn") ? "warn" : "pass";
   return { status, checks, dpi };

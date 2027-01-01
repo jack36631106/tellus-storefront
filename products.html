@@ -194,8 +194,8 @@
           </div>
           <h1 class="mt-2 font-display text-[clamp(28px,3.8vw,40px)] font-black leading-[1.06]" x-text="p && p.title"></h1>
           <p class="mt-1 text-[14px] text-ink/65">
-            <template x-if="p && $store.social.stats(p.sku).count"><button type="button" class="underline-offset-2 hover:underline" @click="tab='reviews'; $nextTick(() => document.getElementById('spec-tabs').scrollIntoView({behavior:'smooth', block:'center'}))"><span x-html="KK.stars($store.social.stats(p.sku).avg, 16)"></span> <b x-text="$store.social.stats(p.sku).avg.toFixed(1)"></b> · <span x-text="$store.social.stats(p.sku).count + ' verified review' + ($store.social.stats(p.sku).count > 1 ? 's' : '')"></span></button></template>
-            <template x-if="p && !$store.social.stats(p.sku).count"><span>Verified-order reviews only · 100% plastic-free eco packaging</span></template>
+            <template x-if="p && $store.social.stats(p.sku).count"><button type="button" class="underline-offset-2 hover:underline" @click="tab='reviews'; $nextTick(() => document.getElementById('spec-tabs').scrollIntoView({behavior:'smooth', block:'center'}))"><span x-html="KK.stars($store.social.stats(p.sku).avg, 16)"></span> <b x-text="$store.social.stats(p.sku).avg.toFixed(1)"></b> · <span x-text="$store.social.stats(p.sku).count + ' seller review' + ($store.social.stats(p.sku).count > 1 ? 's' : '')"></span></button></template>
+            <template x-if="p && !$store.social.stats(p.sku).count"><span>Order-verified &amp; pilot reviews · 100% plastic-free eco packaging</span></template>
           </p>
           <p class="mt-2 text-[16px] text-ink/75" x-text="p && p.fits_guide"></p>
 
@@ -348,7 +348,7 @@
           <div class="mt-6 border-t border-ink/15 pt-4" id="spec-tabs">
             <div class="flex flex-wrap gap-1" role="tablist">
               <button type="button" role="tab" class="min-h-[44px] rounded-full px-4 text-[15px] font-semibold" :class="tab==='size' ? 'bg-ink text-paper' : 'text-ink/70'" @click="tab='size'">Size &amp; material</button>
-              <button type="button" role="tab" class="min-h-[44px] rounded-full px-4 text-[15px] font-semibold" :class="tab==='eco' ? 'bg-ink text-paper' : 'text-ink/70'" @click="tab='eco'">Verified eco &amp; recycling</button>
+              <button type="button" role="tab" class="min-h-[44px] rounded-full px-4 text-[15px] font-semibold" :class="tab==='eco' ? 'bg-ink text-paper' : 'text-ink/70'" @click="tab='eco'">Eco specs &amp; recycling</button>
               <button type="button" role="tab" class="min-h-[44px] rounded-full px-4 text-[15px] font-semibold" :class="tab==='reviews' ? 'bg-ink text-paper' : 'text-ink/70'" @click="tab='reviews'" x-text="'Reviews (' + (p ? $store.social.stats(p.sku).count : 0) + ')'"></button>
             </div>
             <div x-show="tab==='reviews'" class="mt-3 space-y-3">
@@ -356,7 +356,7 @@
                 <figure class="rounded-xl bg-white p-3">
                   <div class="flex flex-wrap items-center justify-between gap-2 text-[14px]"><span x-html="KK.stars(r.rating, 15)"></span><span class="text-ink/55" x-text="new Date(r.created_at).toLocaleDateString('en-MY',{month:'short',year:'numeric'})"></span></div>
                   <blockquote class="mt-1 text-[15px]" x-show="r.comment" x-text="r.comment"></blockquote>
-                  <figcaption class="mt-1 text-[13px] text-ink/60"><b x-text="r.display_name || 'Verified buyer'"></b> · verified order</figcaption>
+                  <figcaption class="mt-1 text-[13px] text-ink/60"><b x-text="r.display_name || 'Verified buyer'"></b><span x-text="r.sample ? ' · sample pilot feedback' : ' · verified order'"></span></figcaption>
                 </figure>
               </template>
               <p class="rounded-xl bg-white p-3 text-[15px]" x-show="p && !$store.social.stats(p.sku).count">No reviews for this item yet.</p>
@@ -373,11 +373,13 @@
                 <dt class="text-ink/60">Flute</dt><dd x-text="p && p.flute"></dd>
                 <dt class="text-ink/60">Paper</dt><dd x-text="p && (p.gsm + ' gsm')"></dd>
                 <dt class="text-ink/60">Weight</dt><dd x-text="p && (p.weight_grams + ' g each')"></dd>
+                <dt class="text-ink/60">Courier volumetric</dt><dd x-text="p && KK.volumetricInfo(p).text"></dd>
                 <dt class="text-ink/60">Packing</dt><dd x-text="p && (p.pack_note || 'Shipped flat-packed')"></dd>
               </dl>
             </div>
             <div x-show="tab==='eco'" class="mt-3 space-y-3">
               <template x-if="p && p.supplier_doc_verified && p.eco_badges.length">
+                <div class="space-y-2">
                 <ul class="space-y-2">
                   <template x-for="b in p.eco_badges" :key="b.type">
                     <li class="flex flex-wrap items-start justify-between gap-3 rounded-xl bg-white p-3">
@@ -389,6 +391,8 @@
                     </li>
                   </template>
                 </ul>
+                <p class="rounded-xl bg-white p-3 text-[13.5px] text-ink/75">Eco claims are shown only when backed by partner mill specification sheets. Full batch FSC Chain-of-Custody &amp; moisture-barrier test certificates are issued with commercial invoices.</p>
+                </div>
               </template>
               <template x-if="p && !p.supplier_doc_verified">
                 <p class="rounded-xl bg-white p-3 text-[15px]">Supplier documents for this item are still being verified, so we don't show any eco badges yet. We only display claims backed by a supplier document (zero greenwashing).</p>
@@ -488,7 +492,7 @@
           <button type="button" class="img-well relative aspect-[4/3] overflow-hidden rounded-xl" @click="select(it.sku)" :aria-label="'Customise ' + it.title">
             <span class="block h-full" x-html="KK.productPic(it, null)"></span>
             <span class="absolute left-2 top-2 rounded-full bg-navy/90 px-2.5 py-0.5 text-[11px] font-bold text-cream" x-text="KK.typeLabel(it)"></span>
-            <span x-show="it.supplier_doc_verified" class="absolute bottom-2 left-2 rounded-full bg-leaf px-2.5 py-0.5 text-[11px] font-semibold text-white">Verified Eco</span>
+            <span x-show="it.supplier_doc_verified" class="absolute bottom-2 left-2 rounded-full bg-leaf px-2.5 py-0.5 text-[11px] font-semibold text-white">Eco Spec PDF</span>
           </button>
           <div class="card-act -mt-14 mb-4 flex justify-center"><button type="button" class="glass-light relative z-10 min-h-[40px] rounded-full px-5 text-[12px] font-bold uppercase tracking-[.14em]" @click="$store.ui.quick=it.sku">Quick view</button></div>
           <p class="mt-3 flex items-center justify-between text-[12.5px] font-semibold text-ink/55">
@@ -510,7 +514,7 @@
       </template>
     </div>
 
-    <p x-show="!list.length" class="mt-6 rounded-xl bg-white p-6 text-center text-ink/70">Nothing matches that search or filter. <button class="font-semibold text-stamp underline" @click="group='all';ind='all';search=''">Show all product types</button> or <a class="font-semibold text-stamp underline" href="custom.html">request a custom quote</a>.</p>
+    <p x-show="!list.length" class="mt-6 rounded-xl bg-white p-6 text-center text-ink/70">No products match this category and industry filter. <button class="font-semibold text-stamp underline" @click="group='all';ind='all'">Show all product types</button> or <a class="font-semibold text-stamp underline" href="custom.html">request a custom quote</a>.</p>
   </section>
 
   <!-- ============ BOXES & PACKAGING PRICE LIST ============ -->

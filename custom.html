@@ -127,9 +127,9 @@
       </div>
       <div class="sheet p-6">
         <h2 class="font-display text-xl font-extrabold">Standard sizes ship right away</h2>
-        <p class="mt-1 text-[15px] text-ink/70">Order our 11 standard Mailer Boxes, Mailer Bags &amp; FSC Folding Cartons directly online.</p>
+        <p class="mt-1 text-[15px] text-ink/70">Order our 13 standard Mailer Boxes, Mailer Bags &amp; FSC Folding Cartons directly online.</p>
         <ul class="mt-3 space-y-2 text-[15px]">
-          <template x-for="b in CATALOG.filter(x => x.category!=='accessory')" :key="b.sku">
+          <template x-for="b in CATALOG.filter(x => ['mailer_box','mailer_bag','folding_carton'].includes(x.category))" :key="b.sku">
             <li><a :href="'products.html#' + b.sku.toLowerCase()" class="flex justify-between gap-2 rounded-lg bg-white px-3 py-2 hover:ring-2 hover:ring-stamp/30"><span class="font-semibold" x-text="b.title"></span><span class="price text-ink/60" x-text="b.inner_dimensions_mm.replace(/x/g,' × ')"></span></a></li>
           </template>
         </ul>

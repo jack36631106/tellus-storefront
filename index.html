@@ -36,7 +36,7 @@
       </div>
     </div>
 
-    <a href="products.html#catalog" class="glass bubble absolute right-[7%] top-[24%] hidden w-[210px] flex-col justify-center gap-3 p-8 text-[15px] leading-snug text-cream lg:flex" aria-label="Browse all 15 plastic-free products">
+    <a href="products.html#catalog" class="glass bubble absolute right-[7%] top-[24%] hidden w-[210px] flex-col justify-center gap-3 p-8 text-[15px] leading-snug text-cream lg:flex" aria-label="Browse all 21 plastic-free products">
       <span>100% <b class="font-display text-[22px] font-normal">plastic-free</b> lineup, from 50 pcs.</span>
       <span class="round-btn h-10 w-10 border border-white/50"><svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
     </a>
@@ -199,6 +199,7 @@
             <div class="min-w-0 flex-1">
               <p class="font-bold" x-text="sizeMatch.p ? 'Best match: ' + sizeMatch.p.title + ' (' + sizeMatch.p.inner_dimensions_mm.replace(/x/g,' × ') + ')' : 'Custom size recommended'"></p>
               <p class="text-[13px] text-ink/65" x-text="sizeMatch.note"></p>
+              <p class="mt-1 text-[12.5px] font-semibold text-[#15465b]" x-show="sizeMatch.volNote" x-text="sizeMatch.volNote"></p>
             </div>
             <a :href="sizeMatch.sku ? 'products.html#' + sizeMatch.sku.toLowerCase() : 'custom.html'" class="shrink-0 rounded-full bg-navy px-4 py-2 text-[12.5px] font-bold text-cream" x-text="sizeMatch.sku ? 'Preview in 3D →' : 'Request Quote →'"></a>
           </div>
@@ -262,7 +263,8 @@
   <section class="mx-auto mt-24 max-w-[1320px] px-5">
     <div class="flex flex-wrap items-end justify-between gap-6">
       <div><p class="eyebrow text-ink/70" data-n="08"><span class="rule"></span>Customer Feedback</p>
-        <h2 class="mt-5 font-display text-[clamp(34px,4vw,54px)] leading-[1]">Trusted by <span class="serif-it">growing MY shops.</span></h2></div>
+        <h2 class="mt-5 font-display text-[clamp(34px,4vw,54px)] leading-[1]">Trusted by <span class="serif-it">growing MY shops.</span></h2>
+        <p class="mt-2 text-[14px] text-ink/60">Pilot &amp; sample feedback from Malaysian D2C sellers</p></div>
       <a href="checkout.html#review" class="link-line">Leave a review →</a>
     </div>
     <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

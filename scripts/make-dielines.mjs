@@ -1,4 +1,4 @@
-// Zero-dependency vector PDF 1.4 dieline generator for all 15 active Tellus SKUs.
+// Zero-dependency vector PDF 1.4 dieline generator for all 21 active Tellus SKUs.
 // Reads CATALOG directly from assets/data.js and writes crisp architectural dielines to dielines/<SKU>.pdf.
 // Run: node scripts/make-dielines.mjs
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";

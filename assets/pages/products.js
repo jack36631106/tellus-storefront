@@ -187,7 +187,7 @@
 
   document.addEventListener("alpine:init", () => {
     Alpine.data("studio", () => ({
-      group: "all", ind: "all", sku: "MB-M", search: "", sort: "featured",
+      group: "all", ind: "all", sku: "MB-M", sort: "featured",
       view: window.KK3D && !window.KK3D.supported ? "2d" : "3d", spin: false, has3D: true,
       unfold: 1, selectedPart: null,
       qty: 50, mode: "plain", userChosePrint: false, ink: "dark", tab: "size", opts: {}, turnaround: "standard", meta: null, pf: null, stickyAtc: false,
@@ -343,14 +343,11 @@
         return code ? (window.TIER3B_PROJECTS || []).find((x) => x.code === code) : null;
       },
       get list() {
-        const terms = this.search.toLowerCase().split(/\s+/).filter(Boolean);
         const activeGrp = this.group === "all" ? null : this.typeGroups.find((g) => g.id === this.group);
         const allowSkus = activeGrp ? new Set(activeGrp.skus || []) : null;
-        const hay = (x) => [x.title, x.sku, x.fits_guide, x.material_spec, KK.typeLabel(x), x.category, x.industries.join(" ")].join(" ").toLowerCase();
         const out = CATALOG.filter((x) =>
           (!allowSkus || allowSkus.has(x.sku)) &&
-          (this.ind === "all" || x.industries.includes(this.ind)) &&
-          terms.every((t) => hay(x).includes(t))
+          (this.ind === "all" || x.industries.includes(this.ind))
         );
         const S = Alpine.store("social");
         const by = {

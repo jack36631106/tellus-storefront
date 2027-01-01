@@ -31,9 +31,9 @@ window.CATALOG = [
     print_surcharge_sen: 55, benchmark_moq_qty: 500, benchmark_unit_sen: 185,
     supplier_doc_verified: true,
     eco_badges: [
-      { type: "FSC Mix Kraft", doc: "Mill FSC Chain-of-Custody specification", ref: "KK-FSC-250" },
-      { type: "100% Plastic-Free", doc: "Zero PP lamination, mono-material corrugated", ref: "KK-PLF-01" },
-      { type: "Water-Based Ink", doc: "Optional logo print using aqueous ink", ref: "KK-INK-AQ" }
+      { type: "FSC Mix Kraft", doc: "Mill FSC Chain-of-Custody specification", ref: "TL-FSC-250" },
+      { type: "100% Plastic-Free", doc: "Zero PP lamination, mono-material corrugated", ref: "TL-PLF-01" },
+      { type: "Water-Based Ink", doc: "Optional logo print using aqueous ink", ref: "TL-INK-AQ" }
     ],
     pricing_tiers: [
       { min: 50, max: 99, unit_price_sen: 135 },
@@ -55,9 +55,9 @@ window.CATALOG = [
     print_surcharge_sen: 60, benchmark_moq_qty: 500, benchmark_unit_sen: 240,
     supplier_doc_verified: true,
     eco_badges: [
-      { type: "FSC Mix Kraft", doc: "Mill FSC Chain-of-Custody specification", ref: "KK-FSC-250" },
-      { type: "100% Plastic-Free", doc: "Zero PP lamination, mono-material corrugated", ref: "KK-PLF-01" },
-      { type: "Water-Based Ink", doc: "Optional logo print using aqueous ink", ref: "KK-INK-AQ" }
+      { type: "FSC Mix Kraft", doc: "Mill FSC Chain-of-Custody specification", ref: "TL-FSC-250" },
+      { type: "100% Plastic-Free", doc: "Zero PP lamination, mono-material corrugated", ref: "TL-PLF-01" },
+      { type: "Water-Based Ink", doc: "Optional logo print using aqueous ink", ref: "TL-INK-AQ" }
     ],
     pricing_tiers: [
       { min: 50, max: 99, unit_price_sen: 175 },
@@ -79,9 +79,9 @@ window.CATALOG = [
     print_surcharge_sen: 70, benchmark_moq_qty: 500, benchmark_unit_sen: 320,
     supplier_doc_verified: true,
     eco_badges: [
-      { type: "FSC Mix Kraft", doc: "Mill FSC Chain-of-Custody specification", ref: "KK-FSC-250" },
-      { type: "100% Plastic-Free", doc: "Zero PP lamination, mono-material corrugated", ref: "KK-PLF-01" },
-      { type: "Water-Based Ink", doc: "Optional logo print using aqueous ink", ref: "KK-INK-AQ" }
+      { type: "FSC Mix Kraft", doc: "Mill FSC Chain-of-Custody specification", ref: "TL-FSC-250" },
+      { type: "100% Plastic-Free", doc: "Zero PP lamination, mono-material corrugated", ref: "TL-PLF-01" },
+      { type: "Water-Based Ink", doc: "Optional logo print using aqueous ink", ref: "TL-INK-AQ" }
     ],
     pricing_tiers: [
       { min: 50, max: 99, unit_price_sen: 225 },
@@ -103,8 +103,8 @@ window.CATALOG = [
     print_surcharge_sen: 85, benchmark_moq_qty: 500, benchmark_unit_sen: 420,
     supplier_doc_verified: true,
     eco_badges: [
-      { type: "FSC Mix Kraft", doc: "Mill FSC Chain-of-Custody specification", ref: "KK-FSC-300" },
-      { type: "Heavy B-Flute", doc: "Edge-crush tested corrugated specification", ref: "KK-ECT-B300" }
+      { type: "FSC Mix Kraft", doc: "Mill FSC Chain-of-Custody specification", ref: "TL-FSC-300" },
+      { type: "Heavy B-Flute", doc: "Edge-crush tested corrugated specification", ref: "TL-ECT-B300" }
     ],
     pricing_tiers: [
       { min: 50, max: 99, unit_price_sen: 315 },
@@ -126,8 +126,8 @@ window.CATALOG = [
     print_surcharge_sen: 100, benchmark_moq_qty: 500, benchmark_unit_sen: 520,
     supplier_doc_verified: true,
     eco_badges: [
-      { type: "FSC Mix Kraft", doc: "Mill FSC Chain-of-Custody specification", ref: "KK-FSC-300" },
-      { type: "Heavy B-Flute", doc: "Edge-crush tested corrugated specification", ref: "KK-ECT-B300" }
+      { type: "FSC Mix Kraft", doc: "Mill FSC Chain-of-Custody specification", ref: "TL-FSC-300" },
+      { type: "Heavy B-Flute", doc: "Edge-crush tested corrugated specification", ref: "TL-ECT-B300" }
     ],
     pricing_tiers: [
       { min: 50, max: 99, unit_price_sen: 410 },
@@ -154,8 +154,8 @@ window.CATALOG = [
     print_surcharge_sen: 35, benchmark_moq_qty: 1000, benchmark_unit_sen: 75,
     supplier_doc_verified: true,
     eco_badges: [
-      { type: "Water-Resistant Barrier", doc: "Plant-wax moisture barrier spec (rain-safe transit)", ref: "KK-WR-160" },
-      { type: "100% Plastic-Free", doc: "Recycled kraft fibre, zero poly film", ref: "KK-PLF-BAG" }
+      { type: "Water-Resistant Barrier", doc: "Plant-wax moisture barrier spec (rain-safe transit)", ref: "TL-WR-160" },
+      { type: "100% Plastic-Free", doc: "Recycled kraft fibre, zero poly film", ref: "TL-PLF-BAG" }
     ],
     pricing_tiers: [
       { min: 50, max: 99, unit_price_sen: 75 },
@@ -177,8 +177,8 @@ window.CATALOG = [
     print_surcharge_sen: 40, benchmark_moq_qty: 1000, benchmark_unit_sen: 95,
     supplier_doc_verified: true,
     eco_badges: [
-      { type: "Water-Resistant Barrier", doc: "Aqueous water-repellent barrier spec (rain-safe)", ref: "KK-WR-180" },
-      { type: "Recycled Kraft", doc: "180 gsm high-tear kraft paper mill sheet", ref: "KK-RCY-180" }
+      { type: "Water-Resistant Barrier", doc: "Aqueous water-repellent barrier spec (rain-safe)", ref: "TL-WR-180" },
+      { type: "Recycled Kraft", doc: "180 gsm high-tear kraft paper mill sheet", ref: "TL-RCY-180" }
     ],
     pricing_tiers: [
       { min: 50, max: 99, unit_price_sen: 98 },
@@ -200,8 +200,8 @@ window.CATALOG = [
     print_surcharge_sen: 50, benchmark_moq_qty: 1000, benchmark_unit_sen: 130,
     supplier_doc_verified: true,
     eco_badges: [
-      { type: "Extra-Thick 200gsm", doc: "Double-ply tear-resistant kraft spec", ref: "KK-HD-200" },
-      { type: "Water-Resistant Barrier", doc: "Moisture-shielded outer coating", ref: "KK-WR-200" }
+      { type: "Extra-Thick 200gsm", doc: "Double-ply tear-resistant kraft spec", ref: "TL-HD-200" },
+      { type: "Water-Resistant Barrier", doc: "Moisture-shielded outer coating", ref: "TL-WR-200" }
     ],
     pricing_tiers: [
       { min: 50, max: 99, unit_price_sen: 135 },
@@ -228,8 +228,8 @@ window.CATALOG = [
     print_surcharge_sen: 0, benchmark_moq_qty: 1000, benchmark_unit_sen: 190,
     supplier_doc_verified: true,
     eco_badges: [
-      { type: "FSC Certified Board", doc: "350 gsm FSC-certified virgin folding board", ref: "KK-FSC-350" },
-      { type: "Water-Based Varnish", doc: "Aqueous protective coating (zero plastic film)", ref: "KK-AQ-VAR" }
+      { type: "FSC Certified Board", doc: "350 gsm FSC-certified virgin folding board", ref: "TL-FSC-350" },
+      { type: "Water-Based Varnish", doc: "Aqueous protective coating (zero plastic film)", ref: "TL-AQ-VAR" }
     ],
     pricing_tiers: [
       { min: 100, max: 249, unit_price_sen: 260 },
@@ -251,8 +251,8 @@ window.CATALOG = [
     print_surcharge_sen: 0, benchmark_moq_qty: 1000, benchmark_unit_sen: 230,
     supplier_doc_verified: true,
     eco_badges: [
-      { type: "FSC Certified Board", doc: "350 gsm FSC-certified virgin folding board", ref: "KK-FSC-350" },
-      { type: "Water-Based Varnish", doc: "Aqueous protective coating (zero plastic film)", ref: "KK-AQ-VAR" }
+      { type: "FSC Certified Board", doc: "350 gsm FSC-certified virgin folding board", ref: "TL-FSC-350" },
+      { type: "Water-Based Varnish", doc: "Aqueous protective coating (zero plastic film)", ref: "TL-AQ-VAR" }
     ],
     pricing_tiers: [
       { min: 100, max: 249, unit_price_sen: 310 },
@@ -274,8 +274,8 @@ window.CATALOG = [
     print_surcharge_sen: 0, benchmark_moq_qty: 1000, benchmark_unit_sen: 295,
     supplier_doc_verified: true,
     eco_badges: [
-      { type: "Food-Grade FSC", doc: "Virgin food-contact FSC board certificate", ref: "KK-FSC-FOOD" },
-      { type: "Soy / Water Ink", doc: "Low-migration food packaging ink spec", ref: "KK-INK-FOOD" }
+      { type: "Food-Grade FSC", doc: "Virgin food-contact FSC board certificate", ref: "TL-FSC-FOOD" },
+      { type: "Soy / Water Ink", doc: "Low-migration food packaging ink spec", ref: "TL-INK-FOOD" }
     ],
     pricing_tiers: [
       { min: 100, max: 249, unit_price_sen: 380 },
@@ -302,8 +302,8 @@ window.CATALOG = [
     print_surcharge_sen: 0, benchmark_moq_qty: 36, benchmark_unit_sen: 850,
     supplier_doc_verified: true,
     eco_badges: [
-      { type: "100% Plastic-Free", doc: "Unbleached kraft paper tape without OPP film", ref: "KK-TP-48" },
-      { type: "Recyclable with Box", doc: "Repulpable adhesive specification", ref: "KK-RCY-TP" }
+      { type: "100% Plastic-Free", doc: "Unbleached kraft paper tape without OPP film", ref: "TL-TP-48" },
+      { type: "Recyclable with Box", doc: "Repulpable adhesive specification", ref: "TL-RCY-TP" }
     ],
     pricing_tiers: [
       { min: 5, max: 9, unit_price_sen: 650 },
@@ -324,8 +324,8 @@ window.CATALOG = [
     print_surcharge_sen: 0, benchmark_moq_qty: 20, benchmark_unit_sen: 2200,
     supplier_doc_verified: true,
     eco_badges: [
-      { type: "Replaces Bubble Wrap", doc: "100% kraft 3D honeycomb protective wrap", ref: "KK-FILL-80" },
-      { type: "Recyclable", doc: "Single-stream paper recycling compatible", ref: "KK-RCY-KR" }
+      { type: "Replaces Bubble Wrap", doc: "100% kraft 3D honeycomb protective wrap", ref: "TL-FILL-80" },
+      { type: "Recyclable", doc: "Single-stream paper recycling compatible", ref: "TL-RCY-KR" }
     ],
     pricing_tiers: [
       { min: 1, max: 4, unit_price_sen: 1690 },
@@ -346,7 +346,7 @@ window.CATALOG = [
     print_surcharge_sen: 8, benchmark_moq_qty: 1000, benchmark_unit_sen: 16,
     supplier_doc_verified: true,
     eco_badges: [
-      { type: "Uncoated Kraft", doc: "Paper facestock without BOPP plastic film", ref: "KK-STKR-90" }
+      { type: "Uncoated Kraft", doc: "Paper facestock without BOPP plastic film", ref: "TL-STKR-90" }
     ],
     pricing_tiers: [
       { min: 250, max: 499, unit_price_sen: 14 },
@@ -367,7 +367,7 @@ window.CATALOG = [
     print_surcharge_sen: 20, benchmark_moq_qty: 1000, benchmark_unit_sen: 38,
     supplier_doc_verified: true,
     eco_badges: [
-      { type: "FSC Recycled", doc: "300 gsm recycled uncoated card mill sheet", ref: "KK-CARD-300" }
+      { type: "FSC Recycled", doc: "300 gsm recycled uncoated card mill sheet", ref: "TL-CARD-300" }
     ],
     pricing_tiers: [
       { min: 100, max: 249, unit_price_sen: 38 },
@@ -392,8 +392,8 @@ window.CATALOG = [
     print_surcharge_sen: 60, benchmark_moq_qty: 500, benchmark_unit_sen: 260,
     supplier_doc_verified: true,
     eco_badges: [
-      { type: "FSC Mix Kraft", doc: "Mill FSC Chain-of-Custody specification", ref: "KK-FSC-250", url: "docs/FSC-Spec-Summary.pdf" },
-      { type: "100% Plastic-Free", doc: "Zero PP lamination, mono-material corrugated", ref: "KK-PLF-01", url: "docs/FSC-Spec-Summary.pdf" }
+      { type: "FSC Mix Kraft", doc: "Mill FSC Chain-of-Custody specification", ref: "TL-FSC-250", url: "docs/FSC-Spec-Summary.pdf" },
+      { type: "100% Plastic-Free", doc: "Zero PP lamination, mono-material corrugated", ref: "TL-PLF-01", url: "docs/FSC-Spec-Summary.pdf" }
     ],
     pricing_tiers: [
       { min: 50, max: 99, unit_price_sen: 195 },
@@ -415,8 +415,8 @@ window.CATALOG = [
     print_surcharge_sen: 70, benchmark_moq_qty: 500, benchmark_unit_sen: 350,
     supplier_doc_verified: true,
     eco_badges: [
-      { type: "FSC Mix Kraft", doc: "Mill FSC Chain-of-Custody specification", ref: "KK-FSC-250", url: "docs/FSC-Spec-Summary.pdf" },
-      { type: "Water-Based Ink", doc: "Optional logo print using aqueous ink", ref: "KK-INK-AQ", url: "docs/FSC-Spec-Summary.pdf" }
+      { type: "FSC Mix Kraft", doc: "Mill FSC Chain-of-Custody specification", ref: "TL-FSC-250", url: "docs/FSC-Spec-Summary.pdf" },
+      { type: "Water-Based Ink", doc: "Optional logo print using aqueous ink", ref: "TL-INK-AQ", url: "docs/FSC-Spec-Summary.pdf" }
     ],
     pricing_tiers: [
       { min: 50, max: 99, unit_price_sen: 250 },
@@ -442,7 +442,7 @@ window.CATALOG = [
     print_surcharge_sen: 0, benchmark_moq_qty: 20, benchmark_unit_sen: 1400,
     supplier_doc_verified: true,
     eco_badges: [
-      { type: "BPA-Free Paper", doc: "Uncoated paper thermal label specification", ref: "KK-LBL-100", url: "docs/FSC-Spec-Summary.pdf" }
+      { type: "BPA-Free Paper", doc: "Uncoated paper thermal label specification", ref: "TL-LBL-100", url: "docs/FSC-Spec-Summary.pdf" }
     ],
     pricing_tiers: [
       { min: 1, max: 4, unit_price_sen: 1290 },
@@ -467,8 +467,8 @@ window.CATALOG = [
     print_surcharge_sen: 0, benchmark_moq_qty: 1, benchmark_unit_sen: 1900,
     supplier_doc_verified: true,
     eco_badges: [
-      { type: "FSC Mix Kraft", doc: "Sample pack across all certified paper grades", ref: "KK-FSC-250", url: "docs/FSC-Spec-Summary.pdf" },
-      { type: "100% Plastic-Free", doc: "Full eco lineup preview kit", ref: "KK-PLF-01", url: "docs/Water-Resistant-Barrier-Spec.pdf" }
+      { type: "FSC Mix Kraft", doc: "Sample pack across all certified paper grades", ref: "TL-FSC-250", url: "docs/FSC-Spec-Summary.pdf" },
+      { type: "100% Plastic-Free", doc: "Full eco lineup preview kit", ref: "TL-PLF-01", url: "docs/Water-Resistant-Barrier-Spec.pdf" }
     ],
     pricing_tiers: [
       { min: 1, max: 4, unit_price_sen: 1900 },
@@ -488,7 +488,7 @@ window.CATALOG = [
     print_surcharge_sen: 0, benchmark_moq_qty: 5, benchmark_unit_sen: 21000,
     supplier_doc_verified: true,
     eco_badges: [
-      { type: "100% Plastic-Free", doc: "Matched recyclable box, tape, filler & seal kit", ref: "KK-PLF-01", url: "docs/FSC-Spec-Summary.pdf" }
+      { type: "100% Plastic-Free", doc: "Matched recyclable box, tape, filler & seal kit", ref: "TL-PLF-01", url: "docs/FSC-Spec-Summary.pdf" }
     ],
     pricing_tiers: [
       { min: 1, max: 2, unit_price_sen: 18900 },
@@ -508,7 +508,7 @@ window.CATALOG = [
     print_surcharge_sen: 0, benchmark_moq_qty: 5, benchmark_unit_sen: 12200,
     supplier_doc_verified: true,
     eco_badges: [
-      { type: "Water-Resistant Barrier", doc: "Aqueous water-repellent barrier spec (rain-safe)", ref: "KK-WR-180", url: "docs/Water-Resistant-Barrier-Spec.pdf" }
+      { type: "Water-Resistant Barrier", doc: "Aqueous water-repellent barrier spec (rain-safe)", ref: "TL-WR-180", url: "docs/Water-Resistant-Barrier-Spec.pdf" }
     ],
     pricing_tiers: [
       { min: 1, max: 2, unit_price_sen: 10900 },
@@ -610,28 +610,28 @@ window.CATALOG = [
   };
 
   const DOC_FOR = {
-    "KK-FSC-250": "docs/FSC-Spec-Summary.pdf",
-    "KK-FSC-300": "docs/FSC-Spec-Summary.pdf",
-    "KK-FSC-350": "docs/FSC-Spec-Summary.pdf",
-    "KK-PLF-01": "docs/FSC-Spec-Summary.pdf",
-    "KK-INK-AQ": "docs/FSC-Spec-Summary.pdf",
-    "KK-ECT-B300": "docs/FSC-Spec-Summary.pdf",
-    "KK-WR-160": "docs/Water-Resistant-Barrier-Spec.pdf",
-    "KK-WR-180": "docs/Water-Resistant-Barrier-Spec.pdf",
-    "KK-WR-200": "docs/Water-Resistant-Barrier-Spec.pdf",
-    "KK-PLF-BAG": "docs/Water-Resistant-Barrier-Spec.pdf",
-    "KK-RCY-180": "docs/Water-Resistant-Barrier-Spec.pdf",
-    "KK-HD-200": "docs/Water-Resistant-Barrier-Spec.pdf",
-    "KK-AQ-VAR": "docs/FSC-Spec-Summary.pdf",
-    "KK-FSC-FOOD": "docs/Food-Grade-Paperboard-Spec.pdf",
-    "KK-INK-FOOD": "docs/Food-Grade-Paperboard-Spec.pdf",
-    "KK-TP-48": "docs/FSC-Spec-Summary.pdf",
-    "KK-RCY-TP": "docs/FSC-Spec-Summary.pdf",
-    "KK-FILL-80": "docs/FSC-Spec-Summary.pdf",
-    "KK-RCY-KR": "docs/FSC-Spec-Summary.pdf",
-    "KK-STKR-90": "docs/FSC-Spec-Summary.pdf",
-    "KK-CARD-300": "docs/FSC-Spec-Summary.pdf",
-    "KK-LBL-100": "docs/FSC-Spec-Summary.pdf"
+    "TL-FSC-250": "docs/FSC-Spec-Summary.pdf",
+    "TL-FSC-300": "docs/FSC-Spec-Summary.pdf",
+    "TL-FSC-350": "docs/FSC-Spec-Summary.pdf",
+    "TL-PLF-01": "docs/FSC-Spec-Summary.pdf",
+    "TL-INK-AQ": "docs/FSC-Spec-Summary.pdf",
+    "TL-ECT-B300": "docs/FSC-Spec-Summary.pdf",
+    "TL-WR-160": "docs/Water-Resistant-Barrier-Spec.pdf",
+    "TL-WR-180": "docs/Water-Resistant-Barrier-Spec.pdf",
+    "TL-WR-200": "docs/Water-Resistant-Barrier-Spec.pdf",
+    "TL-PLF-BAG": "docs/Water-Resistant-Barrier-Spec.pdf",
+    "TL-RCY-180": "docs/Water-Resistant-Barrier-Spec.pdf",
+    "TL-HD-200": "docs/Water-Resistant-Barrier-Spec.pdf",
+    "TL-AQ-VAR": "docs/FSC-Spec-Summary.pdf",
+    "TL-FSC-FOOD": "docs/Food-Grade-Paperboard-Spec.pdf",
+    "TL-INK-FOOD": "docs/Food-Grade-Paperboard-Spec.pdf",
+    "TL-TP-48": "docs/FSC-Spec-Summary.pdf",
+    "TL-RCY-TP": "docs/FSC-Spec-Summary.pdf",
+    "TL-FILL-80": "docs/FSC-Spec-Summary.pdf",
+    "TL-RCY-KR": "docs/FSC-Spec-Summary.pdf",
+    "TL-STKR-90": "docs/FSC-Spec-Summary.pdf",
+    "TL-CARD-300": "docs/FSC-Spec-Summary.pdf",
+    "TL-LBL-100": "docs/FSC-Spec-Summary.pdf"
   };
 
   window.CATALOG.forEach((p) => {
@@ -808,17 +808,17 @@ window.PRODUCT_GROUPS = [
 
 /* Customer reviews & testimonials shown until verified orders populate live data */
 window.SEED_REVIEWS = [
-  { sku: "MB-M", rating: 5, display_name: "Aisyah N., Luma Skin (KL)", comment: "Switched from 500-pc bulk orders. Print came out super sharp on natural kraft and the boxes arrived flat with zero dented corners.", created_at: "2026-11-18T09:30:00Z" },
-  { sku: "MB-M", rating: 5, display_name: "Daniel Tan, Kopi Pagi (JB)", comment: "WhatsApp proof turnaround was fast and repeat reorders matched the first batch colour accurately.", created_at: "2026-12-02T14:15:00Z" },
-  { sku: "MB-S", rating: 5, display_name: "Farah I., Botanik MY (Shah Alam)", comment: "Fits two 30 ml serum bottles plus honeycomb filler snugly. Customers actually mention the plastic-free box in Shopee reviews.", created_at: "2026-11-26T11:20:00Z" },
-  { sku: "MB-L", rating: 4, display_name: "Marcus Lim, Klang Gadgets", comment: "Heavy B-flute holds up well for mini appliances. Would love even more larger sizes in stock soon.", created_at: "2026-11-29T16:40:00Z" },
-  { sku: "PM-M", rating: 5, display_name: "Siti H., Kain & Co. (Bangi)", comment: "Survived heavy evening rain on a J&T drop-off with zero soak-through. Much nicer unboxing than thin black poly bags.", created_at: "2026-12-05T10:05:00Z" },
-  { sku: "PM-L", rating: 5, display_name: "Nadia R., Studio Baju (Penang)", comment: "200 gsm double-ply fits two baju kurung sets comfortably. Strong peel-and-seal strip.", created_at: "2026-12-08T13:50:00Z" },
-  { sku: "FC-COS", rating: 5, display_name: "Cheryl Ng, Glowlab (PJ)", comment: "350 gsm matte aqueous varnish looks super clean in product photos and finally no plastic lamination to worry about.", created_at: "2026-12-04T08:45:00Z" },
-  { sku: "AC-TAPE", rating: 5, display_name: "Hafiz A., Sambal Mak Tok (Melaka)", comment: "Sticks firmly on corrugated kraft boxes and tears easily by hand without scissors.", created_at: "2026-11-22T15:10:00Z" },
-  { sku: "AC-FILL", rating: 5, display_name: "Mei Ling, Ceramics by ML (Ipoh)", comment: "Zero broken jars since switching from plastic bubble wrap to this honeycomb kraft roll.", created_at: "2026-12-01T12:00:00Z" },
-  { sku: "AC-CARD", rating: 5, display_name: "Zara M., Bunga Studio (Subang)", comment: "Thick writable card stock — pens don't smudge and the A6 size sits flat in MB-S and MB-M boxes.", created_at: "2026-12-06T17:20:00Z" },
-  { sku: "SP-ECO", rating: 5, display_name: "Kelvin O., Penang Roasters", comment: "Smart way to check real board thickness and compare S vs M sizes before printing our first 100 boxes.", created_at: "2026-12-16T09:10:00Z" }
+  { sku: "MB-M", rating: 5, sample: true, display_name: "Aisyah N., Luma Skin (KL)", comment: "Switched from 500-pc bulk orders. Print came out super sharp on natural kraft and the boxes arrived flat with zero dented corners.", created_at: "2026-11-18T09:30:00Z" },
+  { sku: "MB-M", rating: 5, sample: true, display_name: "Daniel Tan, Kopi Pagi (JB)", comment: "WhatsApp proof turnaround was fast and repeat reorders matched the first batch colour accurately.", created_at: "2026-12-02T14:15:00Z" },
+  { sku: "MB-S", rating: 5, sample: true, display_name: "Farah I., Botanik MY (Shah Alam)", comment: "Fits two 30 ml serum bottles plus honeycomb filler snugly. Customers actually mention the plastic-free box in Shopee reviews.", created_at: "2026-11-26T11:20:00Z" },
+  { sku: "MB-L", rating: 4, sample: true, display_name: "Marcus Lim, Klang Gadgets", comment: "Heavy B-flute holds up well for mini appliances. Would love even more larger sizes in stock soon.", created_at: "2026-11-29T16:40:00Z" },
+  { sku: "PM-M", rating: 5, sample: true, display_name: "Siti H., Kain & Co. (Bangi)", comment: "Survived heavy evening rain on a J&T drop-off with zero soak-through. Much nicer unboxing than thin black poly bags.", created_at: "2026-12-05T10:05:00Z" },
+  { sku: "PM-L", rating: 5, sample: true, display_name: "Nadia R., Studio Baju (Penang)", comment: "200 gsm double-ply fits two baju kurung sets comfortably. Strong peel-and-seal strip.", created_at: "2026-12-08T13:50:00Z" },
+  { sku: "FC-COS", rating: 5, sample: true, display_name: "Cheryl Ng, Glowlab (PJ)", comment: "350 gsm matte aqueous varnish looks super clean in product photos and finally no plastic lamination to worry about.", created_at: "2026-12-04T08:45:00Z" },
+  { sku: "AC-TAPE", rating: 5, sample: true, display_name: "Hafiz A., Sambal Mak Tok (Melaka)", comment: "Sticks firmly on corrugated kraft boxes and tears easily by hand without scissors.", created_at: "2026-11-22T15:10:00Z" },
+  { sku: "AC-FILL", rating: 5, sample: true, display_name: "Mei Ling, Ceramics by ML (Ipoh)", comment: "Zero broken jars since switching from plastic bubble wrap to this honeycomb kraft roll.", created_at: "2026-12-01T12:00:00Z" },
+  { sku: "AC-CARD", rating: 5, sample: true, display_name: "Zara M., Bunga Studio (Subang)", comment: "Thick writable card stock — pens don't smudge and the A6 size sits flat in MB-S and MB-M boxes.", created_at: "2026-12-06T17:20:00Z" },
+  { sku: "SP-ECO", rating: 5, sample: true, display_name: "Kelvin O., Penang Roasters", comment: "Smart way to check real board thickness and compare S vs M sizes before printing our first 100 boxes.", created_at: "2026-12-16T09:10:00Z" }
 ];
 
 /* Preset branding templates (templates table) */
@@ -828,7 +828,7 @@ window.TEMPLATES = [
   { id: "corner", title: "Corner tag", editable_fields: ["brand", "handle"] }
 ];
 
-/* Unboxing showcase — linked exclusively to the active 15-SKU lineup */
+/* Unboxing showcase — linked exclusively to the active 21-SKU lineup */
 window.GALLERY = [
   { industry: "beauty", sku: "MB-M", label: "Branded Flagship Mailer Box M", logo: "beauty" },
   { industry: "accessories", sku: "MB-XS", label: "Compact Mailer XS for phone cases & lipsticks", logo: "jewel" },

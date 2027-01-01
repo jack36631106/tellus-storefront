@@ -596,7 +596,8 @@ window.CATALOG = [
 
   const nums = (s) => (String(s || "").match(/\d+(\.\d+)?/g) || []).map(Number);
   const area = (p) => {
-    const n = nums(p.outer_dimensions_mm);
+    const out = nums(p.outer_dimensions_mm), inn = nums(p.inner_dimensions_mm);
+    const n = out.length >= 2 ? out : inn;
     switch (p.shape) {
       case "mailer": return [Math.max(60, n[0] - 16), Math.max(40, n[1] - 16)];
       case "mailerbag": return [Math.max(120, n[0] - 40), Math.max(120, n[1] - 90)];

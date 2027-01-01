@@ -125,7 +125,7 @@
         const push = () => {
           if (!window.KK3D || !window.KK3D.supported) return;
           const el = document.getElementById("viewer3d");
-          if (el && window.KK3D.mount(el)) { window.KK3D.update(this.state); this.live = true; }
+          if (el && window.KK3D.mount(el)) { window.KK3D.setSpin(true); window.KK3D.update(this.state); this.live = true; }
         };
         const io = new IntersectionObserver((e) => { if (e[0].isIntersecting) { io.disconnect(); push(); window.addEventListener("kk3d:ready", push); } }, { rootMargin: "300px" });
         io.observe(this.$el);

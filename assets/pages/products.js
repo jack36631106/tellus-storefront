@@ -223,11 +223,13 @@
           const el = document.getElementById("viewer3d");
           if (el && this.view === "3d" && window.KK3D.mount(el)) {
             window.KK3D.setUnfold(this.unfold, true);
+            window.KK3D.setSpin(this.spin);
             window.KK3D.update(this.view3d);
           }
         };
         window.addEventListener("kk3d:ready", push);
         window.addEventListener("kk3d:part", (e) => { this.selectedPart = e.detail || null; });
+        window.addEventListener("kk3d:spin", (e) => { this.spin = !!(e && e.detail); });
         this.$watch("view3d", push);
         this.$watch("view", (v) => { if (v === "3d") this.$nextTick(push); });
         this.$watch("unfold", (val) => { if (window.KK3D) window.KK3D.setUnfold(val, false); });
@@ -247,9 +249,14 @@
         const loc = info[lang] || info.en;
         return { ...loc, dimText: this.selectedPart.dimText || "" };
       },
+      get canUnfold() { return !!(this.p && !["round", "rect"].includes(this.p.shape)); },
+      get foldBtnLabel() {
+        if (this.unfold <= 0.5) return "Unfold (Flat)";
+        return ["mailer", "tuckbox", "rigidbox", "sleeve", "samplekit"].includes(this.p && this.p.shape) ? "Fold box" : "Fold";
+      },
       toggleUnfold() { this.unfold = this.unfold > 0.5 ? 0 : 1; },
       clearPart() { this.selectedPart = null; if (window.KK3D) window.KK3D.clearPart(); },
-      reset3d() { if (window.KK3D) window.KK3D.reset(); this.spin = false; },
+      reset3d() { if (window.KK3D) { window.KK3D.setSpin(false); window.KK3D.reset(); } this.spin = false; },
       toggleSpin() { if (window.KK3D) this.spin = window.KK3D.toggleSpin(); },
       readHash() {
         const h = decodeURIComponent(location.hash.slice(1)).toLowerCase();

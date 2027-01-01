@@ -29,12 +29,12 @@
               <button type="button" role="tab" :aria-selected="view==='2d'" class="min-h-[40px] rounded-full px-4 text-[14px] font-semibold" :class="view==='2d' ? 'bg-ink text-paper' : 'text-ink/70 hover:text-ink'" @click="view='2d'">2D print face</button>
             </div>
             <div class="flex flex-wrap gap-2" x-show="view==='3d'">
-              <button type="button" class="min-h-[40px] rounded-full px-3.5 text-[14px] font-semibold transition" :class="unfold > 0.5 ? 'bg-navy text-cream' : 'border border-ink/20 bg-white text-ink'" @click="toggleUnfold()" x-text="unfold > 0.5 ? 'Fold box' : 'Unfold (Flat)'"></button>
+              <button type="button" x-show="canUnfold" class="min-h-[40px] rounded-full px-4 text-[14px] font-semibold transition" :class="unfold > 0.5 ? 'bg-navy text-cream' : 'border border-ink/20 bg-white text-ink'" @click="toggleUnfold()" x-text="foldBtnLabel"></button>
               <button type="button" class="min-h-[40px] rounded-full border border-ink/20 bg-white px-3 text-[14px] font-semibold" @click="toggleSpin()" x-text="spin ? 'Pause spin' : 'Spin'"></button>
               <button type="button" class="min-h-[40px] rounded-full border border-ink/20 bg-white px-3 text-[14px] font-semibold" @click="reset3d()">Reset view</button>
             </div>
           </div>
-          <div x-show="view==='3d'" class="mb-3 flex items-center gap-3 rounded-xl bg-ink/[.04] px-3.5 py-2 text-[13px] font-semibold">
+          <div x-show="view==='3d' && canUnfold" class="mb-3 flex items-center gap-3 rounded-xl bg-ink/[.04] px-4 py-2 text-[13px] font-semibold">
             <span class="shrink-0">Fold</span>
             <input type="range" min="0" max="1" step="0.01" x-model.number="unfold" class="w-full accent-[#15465b]" aria-label="Unfold packaging">
             <span class="shrink-0">Unfold</span>

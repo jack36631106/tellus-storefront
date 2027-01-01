@@ -24,14 +24,17 @@ function surfaceColor(s) {
 
 /* ---------- parsing ---------- */
 function dims(p) {
-  const nums = String(p.outer_dimensions_mm || "").match(/\d+(\.\d+)?/g) || [];
-  const n = nums.map(Number);
+  const parse = (s) => (String(s || "").match(/\d+(\.\d+)?/g) || []).map(Number);
+  const out = parse(p.outer_dimensions_mm);
+  const inn = parse(p.inner_dimensions_mm);
+  const need3 = ["tuckbox", "pouch", "rigidbox", "mailer", "samplekit"].includes(p.shape || "mailer");
+  const n = out.length >= (need3 ? 3 : 2) ? out : (inn.length >= 2 ? inn : out);
   switch (p.shape) {
     case "round": return { w: n[0] || 50, h: n[0] || 50, d: 0.8 };
     case "rect": return { w: n[0] || 75, h: n[1] || 40, d: 0.8 };
     case "card": case "tag": return { w: n[0] || 100, h: n[1] || 148, d: (p.gsm || 350) >= 500 ? 2.2 : 1.4 };
     case "sleeve": return { w: 256, d: 204, h: 83, bandW: n[1] || 60 };
-    case "mailerbag": return { w: n[0] || 250, h: n[1] || 350, d: 10 };
+    case "mailerbag": return { w: n[0] || 280, h: n[1] || 380, d: (n[2] && n[2] >= 60) ? 18 : 12 };
     case "tuckbox": return { w: n[0] || 70, d: n[1] || 70, h: n[2] || 120 };
     case "dustbag": return { w: n[0] || 200, h: n[1] || 280, d: 24 };
     case "pouch": return { w: n[0] || 150, h: n[1] || 220, d: n[2] || 70 };
@@ -558,20 +561,19 @@ function tuckBox(st, img, d, surface) {
   g.userData.setUnfold = (u) => {
     const f = 1 - Math.max(0, Math.min(1, u));
     const HP = Math.PI / 2;
-    // Rotate left, right, front inward to form tube (+Z forward)
-    leftP.rotation.y = f * HP;
-    glueP.rotation.y = f * HP;
-    rightP.rotation.y = -f * HP;
-    frontP.rotation.y = -f * HP;
-    topP.rotation.x = f * HP;
-    tongP.rotation.x = f * HP;
-    botP.rotation.x = -f * HP;
-    ldTopP.rotation.x = f * HP * 0.98;
-    rdTopP.rotation.x = f * HP * 0.98;
-    // Keep carton centered vertically & rotate so front faces viewer when closed!
+    // Fold panels into -Z so all exterior printed faces (on +Z) stay OUTSIDE when closed
+    leftP.rotation.y = -f * HP;
+    glueP.rotation.y = -f * HP;
+    rightP.rotation.y = f * HP;
+    frontP.rotation.y = f * HP;
+    topP.rotation.x = -f * HP;
+    tongP.rotation.x = -f * HP;
+    botP.rotation.x = f * HP;
+    ldTopP.rotation.x = -f * HP * 0.98;
+    rdTopP.rotation.x = -f * HP * 0.98;
     g.position.y = d.h / 2 + 8;
     g.rotation.y = f * Math.PI;
-    g.position.z = f * (-d.d / 2);
+    g.position.z = -f * (d.d / 2);
   };
   g.userData.setUnfold(0);
   return g;
@@ -635,7 +637,7 @@ function sleeveBox(st, img, d, bandSurface) {
 
 function mailerBag(st, img, d, surface) {
   const g = new THREE.Group();
-  const flapH = Math.round(d.h * 0.13);
+  const flapH = Math.round(d.h * 0.14);
   const bodyH = d.h - flapH;
   const edge = mat(null, { color: 0xa77b4a });
 
@@ -653,30 +655,74 @@ function mailerBag(st, img, d, surface) {
     new THREE.BoxGeometry(d.w, bodyH, d.d),
     [edge, edge, edge, edge, mat(bodyFace), mat(backTex)]
   ), "bag_body", `${d.w} × ${bodyH} mm`);
+  body.add(new THREE.LineSegments(
+    new THREE.EdgesGeometry(new THREE.BoxGeometry(d.w, bodyH, d.d)),
+    new THREE.LineBasicMaterial({ color: 0x5c4226, transparent: true, opacity: 0.28 })
+  ));
   body.position.y = bodyH / 2;
   g.add(body);
 
-  // Hinged Peel-and-Seal Rain Flap
+  // Hinged Peel-and-Seal Rain Flap (hinged at top-front lip so +Z adhesive faces viewer when open)
   const flapPivot = new THREE.Group();
-  flapPivot.position.set(0, bodyH, -d.d / 2);
+  flapPivot.position.set(0, bodyH, d.d / 2 + 1.1);
   g.add(flapPivot);
   const flapTex = plainTexture(KRAFT_DARK, 512, 128, 37, (ctx, w, h) => {
-    ctx.fillStyle = "rgba(255,255,255,0.65)";
-    ctx.fillRect(w * 0.06, h * 0.38, w * 0.88, h * 0.18);
+    ctx.fillStyle = "rgba(255,255,255,0.68)";
+    ctx.fillRect(w * 0.06, h * 0.36, w * 0.88, h * 0.2);
     ctx.setLineDash([12, 8]); ctx.strokeStyle = "rgba(60,35,10,0.45)"; ctx.lineWidth = 3;
     ctx.beginPath(); ctx.moveTo(0, h * 0.78); ctx.lineTo(w, h * 0.78); ctx.stroke();
   });
   const flap = tagPart(new THREE.Mesh(
-    new THREE.BoxGeometry(d.w, flapH, 2.2),
+    new THREE.BoxGeometry(d.w, flapH, 2.0),
     [edge, edge, edge, edge, mat(flapTex), mat(plainTexture(surface, 256, 64, 38))]
   ), "bag_flap", `${d.w} × ${flapH} mm`);
-  flap.position.set(0, -flapH / 2, d.d + 1.2);
+  flap.add(new THREE.LineSegments(
+    new THREE.EdgesGeometry(new THREE.BoxGeometry(d.w, flapH, 2.0)),
+    new THREE.LineBasicMaterial({ color: 0x5c4226, transparent: true, opacity: 0.28 })
+  ));
+  flap.position.set(0, flapH / 2, 0);
   flapPivot.add(flap);
 
+  // Show companion thank-you card + seal sticker for the 3-item Apparel Rain-Safe Bundle
+  if (st.product && st.product.sku === "BD-APPAREL") {
+    const cardTex = plainTexture(WHITE, 256, 360, 121, (ctx, w, h) => {
+      ctx.strokeStyle = "rgba(21,70,91,0.22)"; ctx.lineWidth = 4; ctx.strokeRect(14, 14, w - 28, h - 28);
+      ctx.fillStyle = "#15465b"; ctx.font = "700 26px Archivo, Arial, sans-serif"; ctx.textAlign = "center";
+      ctx.fillText("THANK YOU", w / 2, h / 2 - 8);
+      ctx.fillStyle = "#5f6e58"; ctx.font = "600 14px Archivo, Arial, sans-serif";
+      ctx.fillText("A6 FSC Card × 100", w / 2, h / 2 + 22);
+    });
+    const card = tagPart(new THREE.Mesh(
+      new THREE.BoxGeometry(105, 148, 1.6),
+      [mat(null, { color: 0xe5dfd4 }), mat(null, { color: 0xe5dfd4 }), mat(null, { color: 0xe5dfd4 }), mat(null, { color: 0xe5dfd4 }), mat(cardTex), mat(plainTexture(WHITE, 128, 128, 122))]
+    ), "card_front", "148 × 105 mm");
+    card.add(new THREE.LineSegments(
+      new THREE.EdgesGeometry(new THREE.BoxGeometry(105, 148, 1.6)),
+      new THREE.LineBasicMaterial({ color: 0x5c4226, transparent: true, opacity: 0.25 })
+    ));
+    card.position.set(d.w / 2 + 78, 82, 2);
+    g.add(card);
+
+    const stkrTex = plainTexture(KRAFT, 256, 256, 123, (ctx, w, h) => {
+      ctx.strokeStyle = "rgba(21,70,91,0.45)"; ctx.lineWidth = 6;
+      ctx.beginPath(); ctx.arc(w / 2, h / 2, w * 0.42, 0, Math.PI * 2); ctx.stroke();
+      ctx.fillStyle = "#15465b"; ctx.font = "700 24px Archivo, Arial, sans-serif"; ctx.textAlign = "center";
+      ctx.fillText("ECO", w / 2, h / 2 - 6);
+      ctx.fillText("SEAL", w / 2, h / 2 + 22);
+    });
+    const stkr = tagPart(new THREE.Mesh(
+      new THREE.CylinderGeometry(25, 25, 1.2, 64),
+      [mat(null, { color: 0xa77b4a }), mat(stkrTex), mat(null, { color: 0xa77b4a })]
+    ), "sticker_face", "Ø 50 mm");
+    stkr.rotation.x = Math.PI / 2;
+    stkr.position.set(d.w / 2 + 78, 200, 3);
+    g.add(stkr);
+  }
+
   g.userData.setUnfold = (u) => {
-    // 0 = sealed folded down over front; 1 = peeled up flat open above body!
-    flapPivot.rotation.x = -u * Math.PI;
-    flap.position.z = d.d * (1 - u) + 1.2;
+    const f = 1 - Math.max(0, Math.min(1, u));
+    // u=1: rotation.x=0 (peeled open upward, adhesive facing +Z); u=0: rotation.x=+PI (folded shut over front)
+    flapPivot.rotation.x = f * Math.PI;
     g.position.y = 0;
   };
   g.userData.setUnfold(0);
@@ -982,9 +1028,12 @@ class Viewer {
     this.controls.dampingFactor = 0.08;
     this.controls.enablePan = false;
     this.controls.maxPolarAngle = Math.PI * 0.92; // Allow orbiting slightly below unfolded dielines too
-    this.controls.autoRotate = !reduceMotion;
+    this.controls.autoRotate = false;
     this.controls.autoRotateSpeed = 1.0;
-    this.controls.addEventListener("start", () => { this.controls.autoRotate = false; });
+    this.controls.addEventListener("start", () => {
+      this.controls.autoRotate = false;
+      window.dispatchEvent(new CustomEvent("kk3d:spin", { detail: false }));
+    });
 
     this.object = null;
     this.visible = true;
@@ -1118,7 +1167,7 @@ class Viewer {
     this.scene.add(obj);
     if (productChanged) {
       window.dispatchEvent(new CustomEvent("kk3d:part", { detail: null }));
-      this.frame();
+      this.frame(this.unfoldTarget);
     }
   }
   setUnfold(val, instant) {
@@ -1140,10 +1189,23 @@ class Viewer {
 
     const sphere = box.getBoundingSphere(new THREE.Sphere());
     const r = Math.max(sphere.radius, 1);
-    const dist = r / Math.sin(THREE.MathUtils.degToRad(this.camera.fov / 2)) * 1.1;
-    const flat = target > 0.65 || ["round", "rect"].includes(this.object.userData.shape);
+    const vHalf = THREE.MathUtils.degToRad(this.camera.fov / 2);
+    const fitHalf = this.camera.aspect < 1 ? Math.atan(Math.tan(vHalf) * this.camera.aspect) : vHalf;
+    const dist = (r / Math.sin(Math.max(0.15, fitHalf))) * 1.16;
+    const shape = this.object.userData.shape;
+    let dir;
+    if (shape === "mailerbag") {
+      dir = (target > 0.5 ? new THREE.Vector3(0.10, 0.12, 1.0) : new THREE.Vector3(0.26, 0.18, 1.0)).normalize();
+    } else if (shape === "tuckbox") {
+      dir = (target > 0.65 ? new THREE.Vector3(0.08, 0.12, 1.0) : new THREE.Vector3(0.55, 0.42, 1.0)).normalize();
+    } else if (["honeycomb", "tape", "rigidbox"].includes(shape)) {
+      dir = new THREE.Vector3(0.62, 0.62, 1.0).normalize();
+    } else if (target > 0.65 || ["round", "rect"].includes(shape)) {
+      dir = new THREE.Vector3(0.04, 1.0, 0.34).normalize();
+    } else {
+      dir = new THREE.Vector3(0.68, 0.62, 1.0).normalize();
+    }
     this.controls.target.copy(sphere.center);
-    const dir = flat ? new THREE.Vector3(0.08, 1.0, 0.42).normalize() : new THREE.Vector3(0.72, 0.65, 1).normalize();
     this.camera.position.copy(sphere.center).addScaledVector(dir, dist);
     this.camera.near = dist / 50; this.camera.far = dist * 20;
     this.camera.updateProjectionMatrix();
@@ -1155,8 +1217,8 @@ class Viewer {
     if (!this.home) return;
     this.camera.position.copy(this.home.pos);
     this.controls.target.copy(this.home.target);
-    this.controls.autoRotate = !reduceMotion;
   }
+  setSpin(on) { this.controls.autoRotate = !!on && !reduceMotion; return this.controls.autoRotate; }
   toggleSpin() { this.controls.autoRotate = !this.controls.autoRotate; return this.controls.autoRotate; }
 }
 
@@ -1176,6 +1238,7 @@ window.KK3D = {
   setUnfold(v, instant) { if (viewer) viewer.setUnfold(v, instant); },
   clearPart() { if (viewer) viewer.clearHighlight(); },
   reset() { if (viewer) viewer.reset(); },
+  setSpin(on) { return viewer ? viewer.setSpin(on) : false; },
   toggleSpin() { return viewer ? viewer.toggleSpin() : false; },
   zoom(k) {
     if (!viewer) return;

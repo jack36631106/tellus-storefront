@@ -673,9 +673,9 @@
   KK.inkTextClass = (id) => ({ white: "ink-white-text", navy: "ink-navy-text", forest: "ink-forest-text", rust: "ink-rust-text" }[id] || "ink-dark-text");
 
   const I18N = {
-    en: { about: "About", products: "Products", prices: "Price List", track: "Track Order", contact: "Contact Us" },
-    bm: { about: "Tentang Kami", products: "Produk", prices: "Senarai Harga", track: "Jejak Pesanan", contact: "Hubungi Kami" },
-    zh: { about: "关于我们", products: "产品", prices: "价格表", track: "查询订单", contact: "联系我们" }
+    en: { home: "Home", about: "About", products: "Products", prices: "Price List", track: "Track Order", contact: "Contact Us" },
+    bm: { home: "Utama", about: "Tentang Kami", products: "Produk", prices: "Senarai Harga", track: "Jejak Pesanan", contact: "Hubungi Kami" },
+    zh: { home: "首页", about: "关于我们", products: "产品", prices: "价格表", track: "查询订单", contact: "联系我们" }
   };
   KK.t = (k) => {
     const lang = (window.Alpine && Alpine.store("lang") && Alpine.store("lang").code) || KK.load("kk_lang", "en");
@@ -831,6 +831,7 @@
     <div class="mx-auto flex max-w-[1320px] items-center justify-between gap-6 px-5 py-3">
       <a href="index.html" class="shrink-0 text-[#15465b]" aria-label="${C.brand} home">${brandLockup}</a>
       <nav class="hidden items-center gap-7 text-[15px] font-medium text-[#15465b] lg:flex" aria-label="Main">
+        <a href="index.html" class="py-2 transition-colors hover:text-[#247396] ${isHome ? "font-semibold text-[#247396]" : ""}" x-text="$store.lang.t('home')">Home</a>
         <a href="about.html" class="py-2 transition-colors hover:text-[#247396] ${page === "about.html" ? "font-semibold text-[#247396]" : ""}" x-text="$store.lang.t('about')">About</a>
         <button type="button" class="flex items-center gap-1 py-2 transition-colors hover:text-[#247396]" :class="mega || '${page}'==='products.html' ? 'text-[#247396] font-semibold' : ''" :aria-expanded="mega" aria-controls="mega-products" @mouseenter="mega=true" @click="mega=!mega">
           <span x-text="$store.lang.t('products')">Products</span>
@@ -877,6 +878,7 @@
     </div>
 
     <nav id="mobile-menu" x-show="menu" x-transition.opacity class="max-h-[calc(100dvh-70px)] overflow-y-auto border-t border-[#15465b]/10 bg-[#eaf3f4] px-5 pb-6 pt-3 text-[#15465b] lg:hidden" style="display:none" aria-label="Mobile">
+      <a href="index.html" @click="menu=false" class="flex min-h-[48px] items-center justify-between border-b border-[#15465b]/10 text-[16px] font-medium ${isHome ? "font-semibold text-[#247396]" : ""}" x-text="$store.lang.t('home')">Home</a>
       <a href="about.html" @click="menu=false" class="flex min-h-[48px] items-center justify-between border-b border-[#15465b]/10 text-[16px] font-medium" x-text="$store.lang.t('about')">About</a>
       <button type="button" class="flex min-h-[48px] w-full items-center justify-between border-b border-[#15465b]/10 text-[16px] font-semibold" @click="mobProducts=!mobProducts">
         <span x-text="$store.lang.t('products')">Products</span><span x-text="mobProducts ? '−' : '+'"></span>

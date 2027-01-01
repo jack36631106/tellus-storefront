@@ -95,6 +95,83 @@
     return { kind: "supply", volKg: null, text: "Packing supply (ships inside/on parcel — zero extra outer volume)" };
   };
 
+  /* ---------- FSC carton CMYK exterior palette helper ---------- */
+  KK.cartonPalette = (id) => (window.CARTON_PALETTES || []).find((c) => c.id === id) || { id: "classic_white", label: "Pure White FSC", hex: "#f6f5f1", dark: false };
+
+  /* ---------- sample pack RM 19 voucher evaluator (SAMPLE19 / TL19-XXXX) ---------- */
+  KK.evalPromo = (rawCode, items) => {
+    const code = String(rawCode || "").trim().toUpperCase();
+    if (!code) return { ok: false, code: "", discountSen: 0, msg: "" };
+    const isSampleCode = code === "SAMPLE19" || /^TL19-[A-Z0-9]{4}$/.test(code);
+    if (!isSampleCode) return { ok: false, code, discountSen: 0, msg: "Invalid voucher code — use SAMPLE19 on orders RM 150+" };
+    const priced = KK.priceItems(items || []);
+    const eligibleSen = priced.lines.filter((l) => l.sku !== "SP-ECO").reduce((s, l) => s + l.line_sen, 0);
+    const minSen = (C.samplePromo && C.samplePromo.minSubtotalSen) || 15000;
+    const disc = (C.samplePromo && C.samplePromo.discountSen) || 1900;
+    if (eligibleSen < minSen) {
+      return { ok: false, code, discountSen: 0, msg: `Add ${KK.rm(minSen - eligibleSen)} more in packaging (excl. sample pack) to unlock RM 19 credit` };
+    }
+    return { ok: true, code, discountSen: Math.min(disc, eligibleSen), msg: `RM 19 Sample Pack credit applied (-${KK.rm(disc)})` };
+  };
+
+  /* ---------- single-use plastic eliminated estimator ---------- */
+  const PLASTIC_PER_UNIT = {
+    "MB-XS": [16, 1], "MB-S": [20, 1], "MB-S-W": [20, 1], "MB-M": [24, 1], "MB-M-W": [24, 1], "MB-L": [30, 1], "MB-XL": [36, 1],
+    "PM-S": [14, 1], "PM-M": [18, 1], "PM-L": [24, 1],
+    "FC-COS": [6, 1], "FC-SUP": [6, 1], "FC-FOD": [6, 1],
+    "AC-TAPE": [115, 50], "AC-FILL": [420, 80], "AC-STKR": [0.8, 1], "AC-CARD": [0.5, 1], "AC-LBL": [45, 500],
+    "SP-ECO": [95, 8], "BD-LAUNCH": [2245, 50], "BD-APPAREL": [1150, 50]
+  };
+  KK.ecoImpact = (items) => {
+    let rawGrams = 0, units = 0;
+    for (const it of (items || [])) {
+      if (!it || !KK.product(it.sku)) continue;
+      const q = Math.max(1, parseInt(it.qty, 10) || 1);
+      const [g, u] = PLASTIC_PER_UNIT[it.sku] || [10, 1];
+      rawGrams += g * q;
+      units += u * q;
+    }
+    const grams = Math.round(rawGrams);
+    const plasticText = grams >= 1000 ? `${(grams / 1000).toFixed(2)} kg` : `${grams} g`;
+    return { grams, units: Math.round(units), plasticText };
+  };
+
+  /* ---------- shared Size Finder matcher (index.html & products.html) ---------- */
+  KK.matchSize = (l, w, h, soft) => {
+    const L = parseFloat(l) || 0, W = parseFloat(w) || 0, H = parseFloat(h) || 0;
+    if (!L || !W) return null;
+    const dims = [L, W].sort((a, b) => b - a);
+    const bags = (!H || H <= 40) ? CATALOG.filter((p) => p.category === "mailer_bag").filter((p) => {
+      const n = (p.inner_dimensions_mm.match(/\d+/g) || []).map(Number);
+      const bDims = [n[0], n[1]].sort((a, b) => b - a);
+      return bDims[0] >= dims[0] + 20 && bDims[1] >= dims[1] + 20;
+    }) : [];
+    if (soft && bags.length) {
+      const bg = bags[0];
+      return { sku: bg.sku, p: bg, note: `Recommended rain-safe paper mailer for soft apparel (${L} × ${W}${H ? " × " + H : ""} mm).`, volNote: `Courier volumetric: conforms flat (~${KK.volumetricInfo(bg).volKg.toFixed(2)} kg at 3 cm, ${bg.weight_grams} g actual) — avoids rigid-box L×W×H÷5000 surcharges.` };
+    }
+    const pad = 15;
+    const boxes = CATALOG.filter((p) => p.category === "mailer_box" && p.surface === "kraft").filter((p) => {
+      const n = (p.inner_dimensions_mm.match(/\d+/g) || []).map(Number);
+      if (n.length < 3) return false;
+      const bDims = [n[0], n[1]].sort((a, b) => b - a);
+      return bDims[0] >= dims[0] + pad && bDims[1] >= dims[1] + pad && n[2] >= (H ? H + 8 : 0);
+    });
+    if (boxes.length) {
+      const b = boxes[0];
+      const v = KK.volumetricInfo(b);
+      const bagAlt = bags[0] || null;
+      let volNote = `Courier volumetric (L×W×H÷5000): ${v.volKg.toFixed(2)} kg vs ${b.weight_grams} g actual${v.volKg <= 1 ? " — stays under 1 kg standard courier tier." : "."}`;
+      if (bagAlt) volNote += ` Soft apparel? ${bagAlt.title} (${bagAlt.weight_grams} g, ~${KK.volumetricInfo(bagAlt).volKg.toFixed(2)} kg flat) cuts postage further.`;
+      return { sku: b.sku, p: b, note: `Comfortably fits ${L} × ${W}${H ? " × " + H : ""} mm with ~15 mm cushion space.`, volNote };
+    }
+    if (bags.length) {
+      const bg = bags[0];
+      return { sku: bg.sku, p: bg, note: `Recommended rain-safe paper mailer for flat/soft items.`, volNote: `Courier volumetric: conforms flat (~${KK.volumetricInfo(bg).volKg.toFixed(2)} kg at 3 cm, ${bg.weight_grams} g actual) — avoids rigid-box L×W×H÷5000 surcharges.` };
+    }
+    return { sku: null, p: null, note: "Exceeds standard stock sizes — request a custom dieline quote.", volNote: "Right-sized custom dielines avoid oversized L×W×H÷5000 courier surcharges." };
+  };
+
   /* ---------- low-MOQ print setup fee (waived at 250+ pcs & on folding cartons) ---------- */
   KK.setupSen = (p, qty, mode) => {
     if (!p || !KK.isPrinted(mode) || p.printed_only) return 0;
@@ -196,24 +273,36 @@
       const artwork_touchup = payload.artwork_touchup === true;
       const addons_sen = artwork_touchup ? (C.artworkTouchupSen || 1500) : 0;
       const shipping = KK.shippingSen(payload.region, grams, subtotal);
+      const pr = KK.evalPromo(payload.promo_code, payload.items);
+      const promo_code = pr.ok ? pr.code : null;
+      const discount_sen = pr.ok ? pr.discountSen : 0;
+      const orderNo = KK.refNo("TL");
       const order = {
-        order_number: KK.refNo("TL"),
+        order_number: orderNo,
         customer_name: payload.customer_name, company_name: payload.company_name || "",
+        tax_tin: (payload.tax_tin || "").trim() || "",
         customer_phone: payload.customer_phone, customer_email: payload.customer_email || "",
         region: payload.region, shipping_address: payload.shipping_address,
         items: lines.map((l) => ({
-          sku: l.sku, title: l.title, qty: l.qty, unit_price_sen: l.unit_price_sen, mode: l.mode, ink: l.ink,
+          sku: l.sku, title: l.title, qty: l.qty, unit_price_sen: l.unit_price_sen, setup_fee_sen: l.setup_fee_sen || 0, mode: l.mode, ink: l.ink,
           artwork_path: l.artwork_path || null, artwork_name: l.artwork_name || null, demo_logo: l.demo_logo || null,
           template_id: l.template_id || null, template_inputs: l.template_inputs || null, placement: l.placement || null,
-          options: l.options, turnaround: l.turnaround, preflight: l.preflight || null
+          options: l.options, turnaround: l.turnaround, preflight: l.preflight || null, lid_note: l.lid_note || null
         })),
         due_date: KK.datesFor(lines, payload.region).dispatch.toISOString().slice(0, 10),
-        subtotal_sen: subtotal, artwork_touchup, addons_sen, shipping_fee_sen: shipping, total_sen: subtotal + addons_sen + shipping,
+        subtotal_sen: subtotal, artwork_touchup, addons_sen, shipping_fee_sen: shipping, promo_code, discount_sen,
+        total_sen: Math.max(0, subtotal + addons_sen + shipping - discount_sen),
         payment_status: "unpaid",
         proof_status: lines.some((l) => KK.isPrinted(l.mode)) ? "pending" : "not_required",
         fulfillment_status: "unfulfilled",
         created_at: new Date().toISOString()
       };
+      if (order.items.some((i) => i.sku === "SP-ECO")) {
+        const vCode = "TL19-" + orderNo.slice(-4);
+        order.issued_voucher = vCode;
+        const saved = KK.load("kk_sample_vouchers", []);
+        if (!saved.includes(vCode)) KK.save("kk_sample_vouchers", [vCode, ...saved].slice(0, 10));
+      }
       order.payment_method = payload.payment_method === "duitnow" ? "duitnow" : "online";
       KK.rememberOrder(order);
       return order;
@@ -743,6 +832,8 @@
       get priced() { return KK.priceItems(this.items); },
       get count() { return this.items.length; },
       get subtotal() { return this.priced.subtotal; },
+      get impact() { return KK.ecoImpact(this.items); },
+      get savedVouchers() { return KK.load("kk_sample_vouchers", []); },
       get freeLeft() { return Math.max(0, C.shipping.freeWestThresholdSen - this.subtotal); },
       get freePct() { return Math.min(100, Math.round((this.subtotal / C.shipping.freeWestThresholdSen) * 100)); }
     });
@@ -966,6 +1057,10 @@
         <template x-if="$store.cart.freeLeft > 0"><p>Add <b x-text="KK.rm($store.cart.freeLeft)"></b> more for <b>free West Malaysia shipping</b></p></template>
         <template x-if="$store.cart.freeLeft === 0"><p class="font-semibold">Free West MY shipping unlocked (up to 15 kg)</p></template>
         <div class="mt-2 h-2.5 overflow-hidden rounded-full bg-white"><div class="h-full rounded-full bg-stamp transition-all" :style="'width:'+$store.cart.freePct+'%'"></div></div>
+      </div>
+      <div class="border-b border-ink/10 bg-leaf/10 px-5 py-2.5 text-[13px] text-[#15465b]" x-show="$store.cart.count">
+        <p class="font-semibold text-leaf" x-text="'Plastic eliminated: ~' + $store.cart.impact.plasticText + ' single-use plastic avoided'"></p>
+        <p class="text-[12px] text-ink/65" x-show="$store.cart.subtotal >= 15000">RM 150+ reached — apply code <b>SAMPLE19</b> at checkout for -RM 19 sample credit.</p>
       </div>
       <div class="flex-1 overflow-y-auto px-5 py-3">
         <template x-if="!$store.cart.count"><div class="py-16 text-center text-ink/60"><p class="text-lg">Your cart is empty.</p><a href="products.html" class="mt-4 inline-block font-semibold text-stamp underline">Browse eco packaging</a></div></template>

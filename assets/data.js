@@ -14,6 +14,15 @@ window.INK_COLORS = [
   { id: "rust", label: "Kraft Terracotta", hex: "#8b4528" }
 ];
 
+window.CARTON_PALETTES = [
+  { id: "classic_white", label: "Pure White FSC", hex: "#f6f5f1", dark: false },
+  { id: "botanical_sage", label: "Botanical Sage CMYK", hex: "#cfe0d2", dark: false },
+  { id: "warm_oat", label: "Warm Oat Cream CMYK", hex: "#efe3ce", dark: false },
+  { id: "rose_clay", label: "Soft Blush Clay CMYK", hex: "#edd5d1", dark: false },
+  { id: "straits_teal", label: "Straits Mist Teal CMYK", hex: "#cde1e8", dark: false },
+  { id: "midnight_navy", label: "Midnight Navy CMYK", hex: "#1b3048", dark: true }
+];
+
 window.CATALOG = [
   /* =====================================================================
      CORE LINE 1: CORRUGATED MAILER BOXES (5 Standard Sizes · Absolute Flagship)
@@ -565,6 +574,7 @@ window.CATALOG = [
     ]
   };
   const CARTON_OPTS = {
+    palette: window.CARTON_PALETTES.map((c) => ({ id: c.id, label: c.label, sen: 0, hex: c.hex })),
     finish: [
       { id: "matte_aq", label: "Water-based matte aqueous varnish (included)", sen: 0 },
       { id: "satin_aq", label: "Water-based satin gloss varnish (included)", sen: 0 },
@@ -827,6 +837,15 @@ window.TEMPLATES = [
   { id: "center", title: "Centered wordmark", editable_fields: ["brand", "handle", "tagline"] },
   { id: "stamp", title: "Round stamp", editable_fields: ["brand", "tagline"] },
   { id: "corner", title: "Corner tag", editable_fields: ["brand", "handle"] }
+];
+
+/* 1-click common item presets for Size Finder (index.html & products.html) */
+window.SIZE_PRESETS = [
+  { id: "case", label: "Phone Case / Jewellery", l: 130, w: 85, h: 30, soft: false },
+  { id: "serum", label: "2× Skincare Bottles", l: 175, w: 120, h: 50, soft: false },
+  { id: "coffee", label: "Coffee / Gift Set", l: 225, w: 175, h: 70, soft: false },
+  { id: "apparel", label: "2× Tees / Tudung", l: 240, w: 320, h: 25, soft: true },
+  { id: "gadget", label: "Mini Appliance", l: 275, w: 195, h: 88, soft: false }
 ];
 
 /* Unboxing showcase — linked exclusively to the active 21-SKU lineup */

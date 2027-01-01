@@ -33,12 +33,17 @@
       <rect x="46" y="34" width="308" height="232" rx="4" fill="#f4efe6" stroke="#d9d0c0"/>
       <rect x="66" y="54" width="268" height="192" fill="none" stroke="#c8beac" stroke-width="2"/></svg>`;
 
-  const tuckBoxFace = () => `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><rect width="400" height="300" fill="#ebe7df"/>
+  const tuckBoxFace = (extHex) => {
+    const fill = extHex || "#faf8f3";
+    const dark = fill === "#1b3048";
+    const stroke = dark ? "#3b5675" : "#d0c8ba";
+    return `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><rect width="400" height="300" fill="#ebe7df"/>
       <rect x="92" y="22" width="216" height="256" rx="4" fill="#000" opacity=".1" transform="translate(4 7)"/>
-      <rect x="92" y="22" width="216" height="256" rx="4" fill="#faf8f3" stroke="#d8d1c4"/>
-      <path d="M92 48h216" stroke="#d0c8ba" stroke-width="1.5"/>
-      <path d="M160 22 Q200 36 240 22" fill="none" stroke="#c6beb0" stroke-width="1.5"/>
-      <path d="M92 252h216" stroke="#d8d1c4" stroke-dasharray="5 4"/></svg>`;
+      <rect x="92" y="22" width="216" height="256" rx="4" fill="${fill}" stroke="${stroke}"/>
+      <path d="M92 48h216" stroke="${stroke}" stroke-width="1.5"/>
+      <path d="M160 22 Q200 36 240 22" fill="none" stroke="${stroke}" stroke-width="1.5"/>
+      <path d="M92 252h216" stroke="${stroke}" stroke-dasharray="5 4"/></svg>`;
+  };
 
   const sleeveFace = (surface) => {
     const band = surface === "white" ? "#fbfaf6" : surface === "cotton" ? "#f4efe6" : surface === "seed" ? "#ece2cf" : "#c99f6d";
@@ -194,6 +199,8 @@
       logo: null, fileName: "", filePath: "", fileMsg: "", fileErr: false,
       scale: 60, posX: 0, posY: 0,
       tpl: "center", brand: "", handle: "", tagline: "",
+      lidNote: "Thank you for supporting plastic-free!",
+      showFinder: false, sz: { l: "", w: "", h: "", soft: false }, presets: window.SIZE_PRESETS || [],
 
       init() {
         const q = new URLSearchParams(location.search).get("logo");
@@ -239,7 +246,7 @@
         return {
           product: this.p, mode: this.mode, ink: this.ink, logoSrc: this.logo ? this.logo.src : "", fileName: this.fileName,
           scale: this.scale, posX: this.posX, posY: this.posY, tpl: this.tpl, brand: this.brand, handle: this.handle, tagline: this.tagline,
-          opts: this.opts
+          opts: this.opts, lidNote: this.lidNote
         };
       },
       get partDetail() {
@@ -280,6 +287,15 @@
         const prod = CATALOG.find((x) => x.sku.toLowerCase() === h);
         if (prod) this.select(prod.sku, true);
       },
+      jumpGroup(id) { this.group = id; this.ind = "all"; this.scrollTo("catalog"); },
+      pickPalette(id) {
+        this.opts.palette = id;
+        const pal = KK.cartonPalette(id);
+        if (pal.dark && this.ink === "dark") this.ink = "white";
+        else if (!pal.dark && this.ink === "white" && !this.kraftFace) this.ink = "dark";
+      },
+      applyPreset(pr) { this.sz = { l: pr.l, w: pr.w, h: pr.h, soft: !!pr.soft }; },
+      get sizeMatch() { return KK.matchSize(this.sz.l, this.sz.w, this.sz.h, this.sz.soft); },
       scrollTo(id) { this.$nextTick(() => { const el = document.getElementById(id); if (el) el.scrollIntoView({ behavior: "smooth", block: "start" }); }); },
       select(sku, fromHash) {
         const next = KK.product(sku);
@@ -422,7 +438,7 @@
       get faceSVG() {
         switch (this.p.shape) {
           case "rigidbox": return rigidSVG();
-          case "tuckbox": return tuckBoxFace();
+          case "tuckbox": return tuckBoxFace(KK.cartonPalette(this.opts && this.opts.palette).hex);
           case "sleeve": return sleeveFace(this.p.surface);
           case "card": return cardFace(this.p.surface);
           case "round": return stickerFace(false);
@@ -478,6 +494,7 @@
           template_inputs: mode === "template" ? { brand: this.brand.trim(), handle: this.handle.trim(), tagline: this.tagline.trim() } : null,
           placement: this.printed ? { scale: this.scale, x: this.posX, y: this.posY } : null,
           options: this.printed ? KK.cleanOptions(this.p, this.opts) : null,
+          lid_note: (this.printed && this.p && this.p.category === "mailer_box" && this.opts && this.opts.sides === "both") ? (this.lidNote || "").trim().slice(0, 60) : null,
           turnaround: this.turnaround,
           preflight: mode === "upload" && this.pf ? this.pf.status : null
         });

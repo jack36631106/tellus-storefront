@@ -189,10 +189,16 @@
         <p class="mt-1 text-[14.5px] text-[#15465b]/75">Enter your item dimensions in millimetres and we'll recommend the closest ready-stock box or rain-safe mailer.</p>
       </div>
       <div class="space-y-3">
+        <div class="flex flex-wrap items-center gap-1.5">
+          <span class="mr-1 text-[12px] font-bold uppercase tracking-[.12em] text-[#15465b]/70">Quick presets:</span>
+          <template x-for="pr in presets" :key="pr.id">
+            <button type="button" class="rounded-full border border-[#15465b]/20 bg-white px-3 py-1 text-[12.5px] font-semibold text-[#15465b] hover:bg-navy hover:text-cream" @click="applyPreset(pr)" x-text="pr.label"></button>
+          </template>
+        </div>
         <div class="grid grid-cols-3 gap-2">
-          <label class="text-[12px] font-bold">Length (mm)<input type="number" min="1" x-model="sz.l" placeholder="180" class="mt-1 h-11 w-full rounded-xl border border-[#15465b]/20 bg-white px-3 text-[15px] text-ink"></label>
-          <label class="text-[12px] font-bold">Width (mm)<input type="number" min="1" x-model="sz.w" placeholder="120" class="mt-1 h-11 w-full rounded-xl border border-[#15465b]/20 bg-white px-3 text-[15px] text-ink"></label>
-          <label class="text-[12px] font-bold">Height (mm)<input type="number" min="0" x-model="sz.h" placeholder="55" class="mt-1 h-11 w-full rounded-xl border border-[#15465b]/20 bg-white px-3 text-[15px] text-ink"></label>
+          <label class="text-[12px] font-bold">Length (mm)<input type="number" min="1" x-model="sz.l" @input="sz.soft=false" placeholder="180" class="mt-1 h-11 w-full rounded-xl border border-[#15465b]/20 bg-white px-3 text-[15px] text-ink"></label>
+          <label class="text-[12px] font-bold">Width (mm)<input type="number" min="1" x-model="sz.w" @input="sz.soft=false" placeholder="120" class="mt-1 h-11 w-full rounded-xl border border-[#15465b]/20 bg-white px-3 text-[15px] text-ink"></label>
+          <label class="text-[12px] font-bold">Height (mm)<input type="number" min="0" x-model="sz.h" @input="sz.soft=false" placeholder="55" class="mt-1 h-11 w-full rounded-xl border border-[#15465b]/20 bg-white px-3 text-[15px] text-ink"></label>
         </div>
         <template x-if="sizeMatch">
           <div class="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-white p-3.5 text-[14px] text-ink shadow-sm">

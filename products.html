@@ -15,6 +15,22 @@
 <div id="site-header"></div>
 
 <main x-data="studio" x-cloak>
+  <!-- ============ QUICK BROWSE STRIP ============ -->
+  <div class="border-b border-ink/10 bg-white">
+    <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-4 py-2.5">
+      <div class="flex items-center gap-1.5 overflow-x-auto pb-0.5">
+        <button type="button" class="shrink-0 whitespace-nowrap rounded-full bg-navy px-4 py-1.5 text-[12.5px] font-bold text-cream" @click="jumpGroup('all')">All 21 Products ↓</button>
+        <template x-for="g in typeGroups" :key="'top-' + g.id">
+          <button type="button" class="shrink-0 whitespace-nowrap rounded-full border border-ink/15 bg-paper px-3 py-1.5 text-[12.5px] font-semibold text-ink hover:border-navy hover:bg-navy hover:text-cream" @click="jumpGroup(g.id)" x-text="g.label + ' (' + (g.skus ? g.skus.length : 0) + ')'"></button>
+        </template>
+      </div>
+      <div class="flex shrink-0 items-center gap-2 text-[12.5px] font-semibold">
+        <button type="button" class="rounded-full border border-ink/20 bg-kraftlt px-3 py-1.5 text-ink hover:border-navy" @click="showFinder = true; scrollTo('catalog-finder')">Size Finder</button>
+        <a href="#price-list" @click.prevent="scrollTo('price-list')" class="rounded-full px-2.5 py-1.5 text-[#247396] hover:underline">Price List ↓</a>
+      </div>
+    </div>
+  </div>
+
   <!-- ============ STUDIO ============ -->
   <section id="studio" class="mat-field" x-show="p">
     <div class="mx-auto max-w-6xl px-4 py-6 md:py-10">
@@ -234,16 +250,23 @@
             <div class="mt-5 space-y-4">
               <template x-for="(list, key) in p.options" :key="key">
                 <div>
-                  <p class="text-[14px] font-semibold" x-text="key === 'sides' ? 'Print sides' : key === 'format' ? 'Card / tag format' : 'Eco finish (plastic-free)'"></p>
+                  <p class="text-[14px] font-semibold" x-text="key === 'palette' ? 'Carton CMYK background colour (included)' : key === 'sides' ? 'Print sides' : key === 'format' ? 'Card / tag format' : 'Eco finish (plastic-free)'"></p>
                   <div class="mt-1.5 flex flex-wrap gap-2" role="radiogroup" :aria-label="key">
                     <template x-for="o in list" :key="o.id">
-                      <button type="button" role="radio" :aria-checked="opts[key]===o.id" class="min-h-[44px] rounded-xl border px-3 text-left text-[14px]" :class="opts[key]===o.id ? 'border-ink bg-ink text-paper' : 'border-ink/20 bg-white hover:border-ink/50'" @click="opts[key]=o.id">
+                      <button type="button" role="radio" :aria-checked="opts[key]===o.id" class="inline-flex min-h-[44px] items-center gap-2 rounded-xl border px-3 text-left text-[14px]" :class="opts[key]===o.id ? 'border-ink bg-ink text-paper' : 'border-ink/20 bg-white hover:border-ink/50'" @click="key === 'palette' ? pickPalette(o.id) : (opts[key]=o.id)">
+                        <span x-show="o.hex" class="h-4 w-4 shrink-0 rounded-full border border-black/15" :style="'background:' + (o.hex || '#f6f5f1')"></span>
                         <span x-text="o.label"></span><span class="ml-1 opacity-70" x-show="o.sen" x-text="'+' + KK.rm(o.sen) + '/pc'"></span>
                       </button>
                     </template>
                   </div>
                 </div>
               </template>
+              <div x-show="p && p.category==='mailer_box' && opts.sides==='both'" class="rounded-xl bg-ink/[.04] p-3">
+                <label class="block text-[13.5px] font-semibold">Inside-lid message (printed with QR &amp; Blue Bin recycling guide)
+                  <input type="text" x-model="lidNote" maxlength="60" placeholder="Thank you for supporting plastic-free!" class="mt-1 h-11 w-full rounded-lg border border-ink/20 bg-white px-3 text-[14px] font-normal">
+                </label>
+                <p class="mt-1.5 text-[12px] text-ink/65">Slide unfold to ~45% or drag to tilt in 3D to preview your inside-lid print.</p>
+              </div>
             </div>
           </template>
 
@@ -437,6 +460,41 @@
 
   <!-- ============ CATALOG ============ -->
   <section id="catalog" class="mx-auto max-w-6xl px-4 py-10">
+    <!-- Collapsible Size Finder with 1-click presets -->
+    <div id="catalog-finder" class="mb-6 rounded-2xl border border-[#d4e3e6] bg-[#eaf3f4] p-4 text-[#15465b]">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <p class="text-[11px] font-bold uppercase tracking-[.16em] text-[#247396]">Size Finder</p>
+          <p class="text-[14.5px] font-semibold">Not sure which box or bag fits your item?</p>
+        </div>
+        <button type="button" class="rounded-full bg-navy px-4 py-2 text-[13px] font-semibold text-cream" @click="showFinder = !showFinder" x-text="showFinder ? 'Hide Size Finder' : 'Will my product fit? Open Size Finder'"></button>
+      </div>
+      <div x-show="showFinder" x-transition.opacity class="mt-4 space-y-3 border-t border-[#15465b]/10 pt-4" style="display:none">
+        <div class="flex flex-wrap items-center gap-1.5">
+          <span class="mr-1 text-[12px] font-bold uppercase tracking-[.12em] text-[#15465b]/70">Quick presets:</span>
+          <template x-for="pr in presets" :key="pr.id">
+            <button type="button" class="rounded-full border border-[#15465b]/20 bg-white px-3 py-1 text-[12.5px] font-semibold text-[#15465b] hover:bg-navy hover:text-cream" @click="applyPreset(pr)" x-text="pr.label"></button>
+          </template>
+        </div>
+        <div class="grid grid-cols-3 gap-2 sm:max-w-lg">
+          <label class="text-[12px] font-bold">Length (mm)<input type="number" min="1" x-model="sz.l" @input="sz.soft=false" placeholder="180" class="mt-1 h-11 w-full rounded-xl border border-[#15465b]/20 bg-white px-3 text-[15px] text-ink"></label>
+          <label class="text-[12px] font-bold">Width (mm)<input type="number" min="1" x-model="sz.w" @input="sz.soft=false" placeholder="120" class="mt-1 h-11 w-full rounded-xl border border-[#15465b]/20 bg-white px-3 text-[15px] text-ink"></label>
+          <label class="text-[12px] font-bold">Height (mm)<input type="number" min="0" x-model="sz.h" @input="sz.soft=false" placeholder="55" class="mt-1 h-11 w-full rounded-xl border border-[#15465b]/20 bg-white px-3 text-[15px] text-ink"></label>
+        </div>
+        <template x-if="sizeMatch">
+          <div class="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-white p-3.5 text-[14px] text-ink shadow-sm">
+            <div class="min-w-0 flex-1">
+              <p class="font-bold" x-text="sizeMatch.p ? 'Best match: ' + sizeMatch.p.title + ' (' + sizeMatch.p.inner_dimensions_mm.replace(/x/g,' × ') + ')' : 'Custom size recommended'"></p>
+              <p class="text-[13px] text-ink/65" x-text="sizeMatch.note"></p>
+              <p class="mt-1 text-[12.5px] font-semibold text-[#15465b]" x-show="sizeMatch.volNote" x-text="sizeMatch.volNote"></p>
+            </div>
+            <button type="button" x-show="sizeMatch.sku" @click="select(sizeMatch.sku)" class="shrink-0 rounded-full bg-navy px-4 py-2 text-[12.5px] font-bold text-cream">Open in 3D Studio →</button>
+            <a x-show="!sizeMatch.sku" href="custom.html" class="shrink-0 rounded-full bg-navy px-4 py-2 text-[12.5px] font-bold text-cream">Request Quote →</a>
+          </div>
+        </template>
+      </div>
+    </div>
+
     <div class="flex flex-wrap items-end justify-between gap-3">
       <div>
         <h2 class="font-display text-[clamp(28px,4vw,40px)] font-extrabold leading-tight">Products by Type</h2>

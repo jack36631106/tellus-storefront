@@ -204,6 +204,87 @@ function drawArt(ctx, st, img, cx, cy, maxW, maxH) {
   ctx.restore();
 }
 
+function insideLidTexture(st, faceW, faceH, innerSurface) {
+  const long = 1024;
+  const W = faceW >= faceH ? long : Math.round((long * faceW) / faceH);
+  const H = faceW >= faceH ? Math.round((long * faceH) / faceW) : long;
+  const c = document.createElement("canvas");
+  c.width = W; c.height = H;
+  const ctx = c.getContext("2d");
+  paper(ctx, W, H, innerSurface, 48);
+  const ink = innerSurface === WHITE ? "#15465b" : "#1b1f1a";
+  const accent = innerSurface === WHITE ? "#2f6b4a" : "#244732";
+
+  // Subtle dashed inner-print border
+  ctx.save();
+  ctx.strokeStyle = innerSurface === WHITE ? "rgba(21,70,91,0.22)" : "rgba(27,31,26,0.28)";
+  ctx.setLineDash([12, 8]);
+  ctx.lineWidth = 4;
+  ctx.strokeRect(W * 0.06, H * 0.08, W * 0.88, H * 0.84);
+  ctx.setLineDash([]);
+
+  // Brand header & custom greeting message
+  const brand = (st.brand || (st.product && st.product.sku === "SP-ECO" ? "TELLUS" : "YOUR BRAND")).trim().toUpperCase();
+  const note = (st.lidNote || "Thank you for supporting plastic-free packaging!").trim();
+  ctx.fillStyle = ink;
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.font = `800 ${Math.round(H * 0.09)}px Archivo, Arial, sans-serif`;
+  ctx.fillText(brand.slice(0, 24), W / 2, H * 0.28);
+
+  // Wrap note across up to 2 lines
+  ctx.font = `600 ${Math.round(H * 0.048)}px Archivo, Arial, sans-serif`;
+  const words = note.split(/\s+/);
+  const lines = [];
+  let cur = "";
+  for (const w of words) {
+    const test = cur ? cur + " " + w : w;
+    if (ctx.measureText(test).width > W * 0.72 && cur) { lines.push(cur); cur = w; }
+    else cur = test;
+  }
+  if (cur) lines.push(cur);
+  lines.slice(0, 2).forEach((ln, idx) => ctx.fillText(ln, W / 2, H * (0.43 + idx * 0.07)));
+
+  // Bottom-left pseudo QR block + reorder caption
+  const qSize = Math.round(Math.min(W, H) * 0.22);
+  const qx = Math.round(W * 0.11), qy = Math.round(H * 0.62);
+  ctx.fillStyle = "#ffffff";
+  ctx.fillRect(qx - 8, qy - 8, qSize + 16, qSize + 16);
+  ctx.strokeStyle = ink;
+  ctx.lineWidth = 3;
+  ctx.strokeRect(qx - 8, qy - 8, qSize + 16, qSize + 16);
+  const cells = 7;
+  const cs = qSize / cells;
+  ctx.fillStyle = ink;
+  for (let r = 0; r < cells; r++) {
+    for (let col = 0; col < cells; col++) {
+      const corner = (r < 3 && col < 3) || (r < 3 && col > cells - 4) || (r > cells - 4 && col < 3);
+      if (corner || ((r * 13 + col * 7 + brand.length) % 3 === 0)) {
+        ctx.fillRect(qx + col * cs + 1, qy + r * cs + 1, cs - 2, cs - 2);
+      }
+    }
+  }
+  ctx.textAlign = "left";
+  ctx.font = `700 ${Math.round(H * 0.036)}px Archivo, Arial, sans-serif`;
+  ctx.fillText("SCAN TO REORDER", qx + qSize + 24, qy + qSize * 0.38);
+  ctx.fillStyle = innerSurface === WHITE ? "#5c6c75" : "#3d3326";
+  ctx.font = `500 ${Math.round(H * 0.03)}px Archivo, Arial, sans-serif`;
+  ctx.fillText("Story · Care Guide · Repeat", qx + qSize + 24, qy + qSize * 0.64);
+
+  // Bottom-right recycling pill
+  const pw = W * 0.36, ph = H * 0.11, px = W * 0.54, py = H * 0.68;
+  ctx.fillStyle = accent;
+  ctx.fillRect(px, py, pw, ph);
+  ctx.fillStyle = "#f7f5f0";
+  ctx.textAlign = "center";
+  ctx.font = `700 ${Math.round(H * 0.031)}px Archivo, Arial, sans-serif`;
+  ctx.fillText("100% PAPER · RECYCLE", px + pw / 2, py + ph * 0.36);
+  ctx.font = `600 ${Math.round(H * 0.026)}px Archivo, Arial, sans-serif`;
+  ctx.fillText("DROP IN BLUE BIN (MY)", px + pw / 2, py + ph * 0.72);
+  ctx.restore();
+  return toTex(c);
+}
+
 function faceTexture(st, img, faceW, faceH, surface, opts = {}) {
   const long = 1024;
   const W = faceW >= faceH ? long : Math.round((long * faceW) / faceH);
@@ -353,8 +434,8 @@ function mailerBox(st, img, d, surface) {
   // Actually, if we unfold the box so the OUTER printed side faces UP when flat (classic packaging dieline viewer!),
   // just fold flaps the exact real way with lidOutTex on the OUTER face (-Y in unfolded coords, which becomes +Y when folded closed!).
   // AND when unfolded, we put a subtle rotated replica on the inside only if dual-sided (`sides === 'both'`).
-  const isDual = !!(st.opts && st.opts.sides === "both");
-  const lidInnerMat = isDual ? mat(lidOutTex) : mat(innerTex);
+  const isDual = !!(st.opts && st.opts.sides === "both" && st.mode !== "plain");
+  const lidInnerMat = isDual ? mat(insideLidTexture(st, d.w, d.d, innerCol)) : mat(innerTex);
   const lid = panelMesh(d.w, d.d, T, lidInnerMat, mat(lidOutTex), edgeCol, "top_lid", `${d.w} × ${d.d} mm`);
   lid.position.set(0, 0, -d.d / 2);
   lidPivot.add(lid);
@@ -456,23 +537,32 @@ function mailerBox(st, img, d, surface) {
 function tuckBox(st, img, d, surface) {
   const g = new THREE.Group();
   const T = Math.max(1.2, Math.min(2.0, d.w * 0.02));
-  const edgeCol = 0xd2cabd;
+  const PAL = {
+    classic_white: "#f6f5f1",
+    botanical_sage: "#cfe0d2",
+    warm_oat: "#efe3ce",
+    rose_clay: "#edd5d1",
+    straits_teal: "#cde1e8",
+    midnight_navy: "#1b3048"
+  };
+  const extSurface = (st.opts && PAL[st.opts.palette]) || surface;
+  const edgeCol = extSurface === "#1b3048" ? 0x162638 : 0xd2cabd;
   const r = 0.68;
 
-  const sideTex = plainTexture(surface, 256, Math.max(128, Math.round((256 * d.h) / Math.max(40, d.d))), 22, (ctx, w, h) => {
-    ctx.strokeStyle = "rgba(40,48,42,0.12)"; ctx.lineWidth = 2; ctx.strokeRect(4, 4, w - 8, h - 8);
+  const sideTex = plainTexture(extSurface, 256, Math.max(128, Math.round((256 * d.h) / Math.max(40, d.d))), 22, (ctx, w, h) => {
+    ctx.strokeStyle = extSurface === "#1b3048" ? "rgba(255,255,255,0.16)" : "rgba(40,48,42,0.12)"; ctx.lineWidth = 2; ctx.strokeRect(4, 4, w - 8, h - 8);
   });
-  const topTex = plainTexture(surface, 256, 256, 23, (ctx, w, h) => {
-    ctx.strokeStyle = "rgba(35,40,36,0.16)"; ctx.lineWidth = 3; ctx.strokeRect(10, 10, w - 20, h - 20);
+  const topTex = plainTexture(extSurface, 256, 256, 23, (ctx, w, h) => {
+    ctx.strokeStyle = extSurface === "#1b3048" ? "rgba(255,255,255,0.18)" : "rgba(35,40,36,0.16)"; ctx.lineWidth = 3; ctx.strokeRect(10, 10, w - 20, h - 20);
   });
-  const frontTex = faceTexture(st, img, d.w, d.h, surface, {
+  const frontTex = faceTexture(st, img, d.w, d.h, extSurface, {
     safe: { l: 0.12, t: 0.14, w: 0.76, h: 0.72 }, seed: 21,
     decorate: (ctx, w, h) => {
-      ctx.strokeStyle = "rgba(35,40,36,0.14)"; ctx.lineWidth = 3; ctx.strokeRect(4, 4, w - 8, h - 8);
-      ctx.fillStyle = "rgba(47,107,74,0.16)"; ctx.fillRect(w * 0.14, h * 0.9, w * 0.72, Math.max(3, h * 0.015));
+      ctx.strokeStyle = extSurface === "#1b3048" ? "rgba(255,255,255,0.18)" : "rgba(35,40,36,0.14)"; ctx.lineWidth = 3; ctx.strokeRect(4, 4, w - 8, h - 8);
+      ctx.fillStyle = extSurface === "#1b3048" ? "rgba(196,154,102,0.45)" : "rgba(47,107,74,0.16)"; ctx.fillRect(w * 0.14, h * 0.9, w * 0.72, Math.max(3, h * 0.015));
     }
   });
-  const innerTex = plainTexture(surface, 128, 128, 24);
+  const innerTex = plainTexture(WHITE, 128, 128, 24);
   const glueTex = plainTexture(COTTON, 64, 256, 25, (ctx, w, h) => {
     ctx.strokeStyle = "rgba(15,29,51,0.18)"; ctx.setLineDash([8, 6]); ctx.lineWidth = 2;
     ctx.strokeRect(4, 4, w - 8, h - 8);
@@ -1130,7 +1220,7 @@ class Viewer {
   async update(st) {
     const p = st.product;
     if (!p) return;
-    const keyStr = JSON.stringify([p.sku, st.mode, st.ink, st.logoSrc, st.fileName, st.scale, st.posX, st.posY, st.tpl, st.brand, st.handle, st.tagline, st.opts]);
+    const keyStr = JSON.stringify([p.sku, st.mode, st.ink, st.logoSrc, st.fileName, st.scale, st.posX, st.posY, st.tpl, st.brand, st.handle, st.tagline, st.opts, st.lidNote]);
     if (keyStr === this.lastKey) return;
     this.lastKey = keyStr;
     const token = (this.token = (this.token || 0) + 1);

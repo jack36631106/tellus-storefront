@@ -38,43 +38,10 @@
       },
 
       /* Size matcher calculator */
-      sz: { l: "", w: "", h: "" },
-      get sizeMatch() {
-        const L = parseFloat(this.sz.l) || 0, W = parseFloat(this.sz.w) || 0, H = parseFloat(this.sz.h) || 0;
-        if (!L || !W) return null;
-        const dims = [L, W].sort((a, b) => b - a);
-        const pad = 15;
-        const boxes = CATALOG.filter((p) => p.category === "mailer_box" && p.surface === "kraft").filter((p) => {
-          const n = (p.inner_dimensions_mm.match(/\d+/g) || []).map(Number);
-          if (n.length < 3) return false;
-          const bDims = [n[0], n[1]].sort((a, b) => b - a);
-          return bDims[0] >= dims[0] + pad && bDims[1] >= dims[1] + pad && n[2] >= (H ? H + 8 : 0);
-        });
-        if (boxes.length) {
-          const b = boxes[0];
-          const v = KK.volumetricInfo(b);
-          const bagAlt = (!H || H <= 40) ? CATALOG.filter((p) => p.category === "mailer_bag").find((p) => {
-            const n = (p.inner_dimensions_mm.match(/\d+/g) || []).map(Number);
-            const bDims = [n[0], n[1]].sort((a, c) => c - a);
-            return bDims[0] >= dims[0] + 20 && bDims[1] >= dims[1] + 20;
-          }) : null;
-          let volNote = `Courier volumetric (L×W×H÷5000): ${v.volKg.toFixed(2)} kg vs ${b.weight_grams} g actual${v.volKg <= 1 ? " — stays under 1 kg standard courier tier." : "."}`;
-          if (bagAlt) volNote += ` Soft apparel? ${bagAlt.title} (${bagAlt.weight_grams} g, ~${KK.volumetricInfo(bagAlt).volKg.toFixed(2)} kg flat) cuts postage further.`;
-          return { sku: b.sku, p: b, note: `Comfortably fits ${L} × ${W}${H ? " × " + H : ""} mm with ~15 mm cushion space.`, volNote };
-        }
-        if (!H || H <= 40) {
-          const bags = CATALOG.filter((p) => p.category === "mailer_bag").filter((p) => {
-            const n = (p.inner_dimensions_mm.match(/\d+/g) || []).map(Number);
-            const bDims = [n[0], n[1]].sort((a, b) => b - a);
-            return bDims[0] >= dims[0] + 20 && bDims[1] >= dims[1] + 20;
-          });
-          if (bags.length) {
-            const bg = bags[0];
-            return { sku: bg.sku, p: bg, note: `Recommended rain-safe paper mailer for flat/soft items.`, volNote: `Courier volumetric: conforms flat (~${KK.volumetricInfo(bg).volKg.toFixed(2)} kg at 3 cm, ${bg.weight_grams} g actual) — avoids rigid-box L×W×H÷5000 surcharges.` };
-          }
-        }
-        return { sku: null, p: null, note: "Exceeds standard stock sizes — request a custom dieline quote.", volNote: "Right-sized custom dielines avoid oversized L×W×H÷5000 courier surcharges." };
-      },
+      sz: { l: "", w: "", h: "", soft: false },
+      presets: window.SIZE_PRESETS || [],
+      applyPreset(pr) { this.sz = { l: pr.l, w: pr.w, h: pr.h, soft: !!pr.soft }; },
+      get sizeMatch() { return KK.matchSize(this.sz.l, this.sz.w, this.sz.h, this.sz.soft); },
 
       /* 03 · true facts only */
       get facts() {

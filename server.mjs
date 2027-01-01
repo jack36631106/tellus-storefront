@@ -56,7 +56,7 @@ const MODES = ["plain", "template", "upload"];
 const TEMPLATES = ["center", "stamp", "corner"];
 const PAY_METHODS = ["online", "duitnow"];
 const INKS = ["dark", "white", "navy", "forest", "rust"];
-const ORDER_RE = /^(KK|EP)-\d{6}-[A-Z0-9]{4}$/;
+const ORDER_RE = /^(TL|KK|EP)-\d{6}-[A-Z0-9]{4}$/;
 const INQ_RE = /^INQ-\d{6}-[A-Z0-9]{4}$/;
 const ART_PATH_RE = /^\d{4}-\d{2}-\d{2}\/ART-\d{6}-[A-Z0-9]{4}-[A-Za-z0-9_.-]{1,80}$/;
 const EMAIL_RE = /^[^\s@<>"']{1,64}@[^\s@<>"']{1,190}\.[a-z]{2,24}$/i;
@@ -134,6 +134,15 @@ function optionsSen(productOptions, clean) {
 function applyTurnaround(unit, t) {
   const pct = (TURNAROUND[t] || TURNAROUND.standard).pct;
   return pct ? Math.round((unit * (100 + pct)) / 100) : unit;
+}
+
+function evalPromo(rawCode, lines) {
+  const code = String(rawCode ?? "").trim().toUpperCase();
+  if (!code) return { promoCode: null, discountSen: 0 };
+  if (!(code === "SAMPLE19" || /^TL19-[A-Z0-9]{4}$/.test(code))) return { promoCode: null, discountSen: 0 };
+  const eligibleSen = lines.filter((l) => l.sku !== "SP-ECO").reduce((s, l) => s + l.unit_price_sen * l.qty + (l.setup_fee_sen || 0), 0);
+  if (eligibleSen < 15000) return { promoCode: null, discountSen: 0 };
+  return { promoCode: code, discountSen: Math.min(1900, eligibleSen) };
 }
 
 /* ---------- Artwork Inspection & Preflight ---------- */
@@ -256,6 +265,7 @@ function serializeOrderPublic(o) {
     order_number: o.order_number,
     customer_name: o.customer_name,
     company_name: o.company_name,
+    tax_tin: o.tax_tin || null,
     customer_phone: o.customer_phone,
     customer_email: o.customer_email,
     region: o.region,
@@ -265,6 +275,8 @@ function serializeOrderPublic(o) {
     artwork_touchup: !!o.artwork_touchup,
     addons_sen: o.addons_sen,
     shipping_fee_sen: o.shipping_fee_sen,
+    promo_code: o.promo_code || null,
+    discount_sen: o.discount_sen || 0,
     total_sen: o.total_sen,
     payment_method: o.payment_method,
     payment_status: o.payment_status,
@@ -463,14 +475,17 @@ async function handleApi(req, res, urlPath) {
         placement: isPrinted(mode) && it.placement ? { scale, x: num(it.placement.x, -40, 40, 0), y: num(it.placement.y, -40, 40, 0) } : null,
         options,
         turnaround,
-        preflight
+        preflight,
+        lid_note: isPrinted(mode) && it.lid_note ? clip(it.lid_note, 60) : null
       });
     }
 
     const artworkTouchup = body.artwork_touchup === true ? 1 : 0;
     const addonsSen = artworkTouchup ? ARTWORK_TOUCHUP_SEN : 0;
     const shipping = shippingSen(region, grams, subtotal);
-    const total = subtotal + addonsSen + shipping;
+    const { promoCode, discountSen } = evalPromo(body.promo_code, lines);
+    const total = Math.max(0, subtotal + addonsSen + shipping - discountSen);
+    const taxTin = clip(body.tax_tin, 60) || null;
     if (total > 10_000_000) return sendJson(res, 400, { error: "Orders above RM 100,000 need a custom quote" });
 
     const proofStatus = lines.some((l) => isPrinted(l.mode)) ? "pending" : "not_required";
@@ -488,17 +503,19 @@ async function handleApi(req, res, urlPath) {
       try {
         db.prepare(
           `INSERT INTO orders (
-             order_number, customer_name, company_name, customer_phone, customer_email,
+             order_number, customer_name, company_name, tax_tin, customer_phone, customer_email,
              region, shipping_address_json, items_json, subtotal_sen, artwork_touchup, addons_sen,
-             shipping_fee_sen, total_sen, payment_method, proof_status, due_date
-           ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+             shipping_fee_sen, promo_code, discount_sen, total_sen, payment_method, proof_status, due_date
+           ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
         ).run(
-          orderNo, clip(body.customer_name, 120), clip(body.company_name, 120) || null, phone, email || null,
+          orderNo, clip(body.customer_name, 120), clip(body.company_name, 120) || null, taxTin, phone, email || null,
           region, JSON.stringify(cleanAddr), JSON.stringify(lines), subtotal, artworkTouchup, addonsSen,
-          shipping, total, paymentMethod, proofStatus, dueDate
+          shipping, promoCode, discountSen, total, paymentMethod, proofStatus, dueDate
         );
         const inserted = db.prepare("SELECT * FROM orders WHERE order_number = ?").get(orderNo);
-        return sendJson(res, 200, { order: serializeOrderPublic(inserted) });
+        const outOrder = serializeOrderPublic(inserted);
+        if (lines.some((l) => l.sku === "SP-ECO")) outOrder.issued_voucher = "TL19-" + orderNo.slice(-4);
+        return sendJson(res, 200, { order: outOrder });
       } catch (e) {
         if (!String(e.message).includes("UNIQUE")) throw e;
       }

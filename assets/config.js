@@ -35,6 +35,9 @@ window.STORE_CONFIG = {
   printSetupFeeSen: 2500,                 // RM 25.00
   printSetupWaiveQty: 250,
 
+  // RM 19 Sample Pack credit voucher (unlocked on RM 150+ non-sample orders)
+  samplePromo: { code: "SAMPLE19", discountSen: 1900, minSubtotalSen: 15000 },
+
   // Turnaround (working days in production before dispatch). Mirrored in server.mjs
   turnaround: {
     standard: { label: "Standard", printedDays: 7, plainDays: 2, pct: 0 },
@@ -103,7 +106,7 @@ window.STORE_CONFIG = {
     eyebrow: "Absolute Flagship · 5 Standard Sizes",
     headline: "Natural brown kraft corrugated mailer boxes — plain stock or logo upgrade",
     blurb: "Plain natural kraft stock ships fast at the lowest per-unit price, with optional custom logo print from 50 pcs.",
-    promoCode: ""
+    promoCode: "SAMPLE19"
   },
 
   // Marketplaces your customers sell on (shown as plain text, no logos)

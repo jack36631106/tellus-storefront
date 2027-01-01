@@ -3,7 +3,7 @@
   const WEST = ["Johor", "Kedah", "Kelantan", "Melaka", "Negeri Sembilan", "Pahang", "Perak", "Perlis", "Pulau Pinang", "Selangor", "Terengganu", "W.P. Kuala Lumpur", "W.P. Putrajaya"];
   const EAST = ["Sabah", "Sarawak", "W.P. Labuan"];
   const S = STORE_CONFIG.shipping;
-  const blank = { name: "", company: "", phone: "", email: "", region: "west_my", line1: "", line2: "", postcode: "", city: "", state: "", billSame: true, billAddress: "", notes: "", pay: "online", touchup: false };
+  const blank = { name: "", company: "", taxTin: "", phone: "", email: "", region: "west_my", line1: "", line2: "", postcode: "", city: "", state: "", billSame: true, billAddress: "", notes: "", pay: "online", touchup: false, promoInput: "", promoApplied: "" };
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
   function pseudoQR(seed) {
@@ -108,15 +108,40 @@
         r.busy = false;
       },
       get hintOrder() { const o = KK.load("kk_orders", []); return o.length ? o[0].order_number : ""; },
+      get savedVouchers() { return KK.load("kk_sample_vouchers", []); },
+      get impact() { return KK.ecoImpact(Alpine.store("cart").items); },
+      get orderImpact() { return KK.ecoImpact(this.order ? this.order.items : []); },
+      promoMsg: "", promoErr: false,
+      applyPromo(raw) {
+        const res = KK.evalPromo(raw !== undefined ? raw : this.f.promoInput, Alpine.store("cart").items);
+        if (!res.ok) {
+          this.f.promoApplied = "";
+          this.promoErr = true;
+          this.promoMsg = res.msg || "Enter a valid voucher code (e.g. SAMPLE19).";
+          return;
+        }
+        this.f.promoInput = res.code;
+        this.f.promoApplied = res.code;
+        this.promoErr = false;
+        this.promoMsg = res.msg;
+      },
+      clearPromo() {
+        this.f.promoApplied = "";
+        this.f.promoInput = "";
+        this.promoMsg = "";
+        this.promoErr = false;
+      },
       get states() { return this.f.region === "east_my" ? EAST : WEST; },
       get hasPrintedItem() { return Alpine.store("cart").priced.lines.some((l) => KK.isPrinted(l.mode)); },
       get sum() {
         const { subtotal, grams } = Alpine.store("cart").priced;
         const addons = this.f.touchup && subtotal > 0 ? (STORE_CONFIG.artworkTouchupSen || 1500) : 0;
         const shipping = KK.shippingSen(this.f.region, grams, subtotal);
+        const pr = KK.evalPromo(this.f.promoApplied, Alpine.store("cart").items);
+        const discount = pr.ok ? pr.discountSen : 0;
         const items = Alpine.store("cart").items;
         const dates = items.length ? KK.datesFor(items, this.f.region) : null;
-        return { subtotal, addons, grams, shipping, total: subtotal + addons + shipping, dates };
+        return { subtotal, addons, grams, shipping, discount, promoCode: pr.ok ? pr.code : "", total: Math.max(0, subtotal + addons + shipping - discount), dates };
       },
       describe(l) {
         const bits = [];
@@ -127,6 +152,7 @@
           if (l.mode === "upload" && l.artwork_name) bits.push("Artwork: " + l.artwork_name);
           const p = KK.product(l.sku);
           if (p) bits.push(...KK.optionLabels(p, l.options));
+          if (l.lid_note) bits.push(`Inside lid: "${l.lid_note}"`);
         }
         bits.push((l.turnaround === "express" ? "Express (+20%)" : "Standard") + " turnaround");
         if (l.setup_fee_sen) bits.push("+" + KK.rm(l.setup_fee_sen) + " print setup");
@@ -151,15 +177,17 @@
         const f = this.f;
         try {
           const order = await KK.db.createOrder({
-            customer_name: f.name.trim(), company_name: f.company.trim(), customer_phone: KK.digits(f.phone), customer_email: f.email.trim(),
+            customer_name: f.name.trim(), company_name: f.company.trim(), tax_tin: (f.taxTin || "").trim(),
+            customer_phone: KK.digits(f.phone), customer_email: f.email.trim(),
             region: f.region, payment_method: f.pay === "duitnow" ? "duitnow" : "online",
-            artwork_touchup: !!f.touchup,
+            artwork_touchup: !!f.touchup, promo_code: this.sum.promoCode || null,
             shipping_address: { line1: f.line1.trim(), line2: f.line2.trim(), postcode: f.postcode.trim(), city: f.city.trim(), state: f.state },
             items: Alpine.store("cart").items.map(({ key, ...rest }) => rest)
           });
           if (!f.billSame && f.billAddress.trim()) order.billing_address = f.billAddress.trim();
           if (f.notes.trim()) order.order_notes = f.notes.trim();
           this.order = order; KK.lastRef = order.order_number;
+          this.clearPromo();
           Alpine.store("cart").clear();
           window.scrollTo({ top: 0 });
           this.busy = false;
@@ -175,8 +203,54 @@
       },
       async copyQuote() {
         const lines = Alpine.store("cart").priced.lines.map((l) => `- ${l.qty} x ${l.title} (${this.describe(l)}): ${KK.rm(l.line_sen)}`);
-        const txt = `Tellus Quote Summary\n${lines.join("\n")}\nSubtotal: ${KK.rm(this.sum.subtotal)}\nShipping (${this.f.region === "east_my" ? "East" : "West"} MY): ${this.sum.shipping ? KK.rm(this.sum.shipping) : "Free"}\nTotal: ${KK.rm(this.sum.total)}`;
+        const extras = [];
+        if (this.f.taxTin && this.f.taxTin.trim()) extras.push(`SSM / LHDN TIN: ${this.f.taxTin.trim()}`);
+        if (this.sum.discount) extras.push(`Sample Voucher (${this.sum.promoCode}): -${KK.rm(this.sum.discount)}`);
+        const txt = `Tellus Quote Summary\n${lines.join("\n")}\nSubtotal: ${KK.rm(this.sum.subtotal)}${extras.length ? "\n" + extras.join("\n") : ""}\nShipping (${this.f.region === "east_my" ? "East" : "West"} MY): ${this.sum.shipping ? KK.rm(this.sum.shipping) : "Free"}\nTotal: ${KK.rm(this.sum.total)}`;
         try { await navigator.clipboard.writeText(txt); this.quoteCopied = true; setTimeout(() => (this.quoteCopied = false), 2000); } catch (e) {}
+      },
+      downloadEcoBadge() {
+        const c = document.createElement("canvas");
+        c.width = 600; c.height = 600;
+        const ctx = c.getContext("2d");
+        ctx.fillStyle = "#f7f4ee";
+        ctx.fillRect(0, 0, 600, 600);
+        // Outer navy ring
+        ctx.fillStyle = "#0f1d33";
+        ctx.beginPath(); ctx.arc(300, 300, 272, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = "#c49a66";
+        ctx.lineWidth = 8;
+        ctx.beginPath(); ctx.arc(300, 300, 248, 0, Math.PI * 2); ctx.stroke();
+        // Inner forest badge circle
+        ctx.fillStyle = "#2f6b4a";
+        ctx.beginPath(); ctx.arc(300, 300, 212, 0, Math.PI * 2); ctx.fill();
+        // Leaf emblem
+        ctx.fillStyle = "#f7f4ee";
+        ctx.beginPath(); ctx.moveTo(300, 128); ctx.quadraticCurveTo(352, 165, 300, 218); ctx.quadraticCurveTo(248, 165, 300, 128); ctx.fill();
+        ctx.strokeStyle = "#2f6b4a"; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.moveTo(300, 146); ctx.lineTo(300, 212); ctx.stroke();
+        // Text
+        ctx.fillStyle = "#f7f4ee";
+        ctx.textAlign = "center";
+        ctx.font = "800 54px Georgia, serif";
+        ctx.fillText("100%", 300, 274);
+        ctx.font = "800 32px Arial, sans-serif";
+        ctx.fillText("PLASTIC-FREE", 300, 318);
+        ctx.fillStyle = "#e8cda5";
+        ctx.font = "700 18px Arial, sans-serif";
+        ctx.fillText("PARCEL PACKAGING", 300, 350);
+        ctx.fillStyle = "#f7f4ee";
+        ctx.font = "600 16px Arial, sans-serif";
+        ctx.fillText("FSC & Mono-Material Kraft", 300, 396);
+        ctx.fillText("Zero OPP Tape · Zero Bubble Wrap", 300, 422);
+        ctx.fillStyle = "#e8cda5";
+        ctx.font = "700 15px Arial, sans-serif";
+        const ref = this.order && this.order.order_number ? this.order.order_number : "TELLUS";
+        ctx.fillText(`TELLUS PARTNER · ${ref}`, 300, 466);
+        const a = document.createElement("a");
+        a.href = c.toDataURL("image/png");
+        a.download = "Tellus-Plastic-Free-Seller-Badge.png";
+        a.click();
       },
       printInvoice() { try { window.print(); } catch (e) {} },
       async rvFind() {

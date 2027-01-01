@@ -68,6 +68,7 @@
             <div class="mt-4 grid gap-4 sm:grid-cols-2">
               <label class="block text-[14px] font-semibold">Full name *<input x-model="f.name" autocomplete="name" class="mt-1 h-12 w-full rounded-lg border border-ink/20 px-3 text-base font-normal"><span class="text-[14px] font-normal text-red-700" x-text="err.name"></span></label>
               <label class="block text-[14px] font-semibold">Shop / company name<input x-model="f.company" autocomplete="organization" class="mt-1 h-12 w-full rounded-lg border border-ink/20 px-3 text-base font-normal" placeholder="Shown on your invoice"></label>
+              <label class="block text-[14px] font-semibold sm:col-span-2">SSM Reg. No. / LHDN TIN <span class="font-normal text-ink/60">(for Malaysia e-Invoice)</span><input x-model="f.taxTin" maxlength="60" class="mt-1 h-12 w-full rounded-lg border border-ink/20 px-3 text-base font-normal" placeholder="Optional — e.g. 202401012345 / C2584563200"></label>
               <label class="block text-[14px] font-semibold">WhatsApp number *<input x-model="f.phone" type="tel" inputmode="tel" autocomplete="tel" class="mt-1 h-12 w-full rounded-lg border border-ink/20 px-3 text-base font-normal" placeholder="012-345 6789"><span class="text-[14px] font-normal text-red-700" x-text="err.phone"></span></label>
               <label class="block text-[14px] font-semibold">Email<input x-model="f.email" type="email" autocomplete="email" class="mt-1 h-12 w-full rounded-lg border border-ink/20 px-3 text-base font-normal" placeholder="Optional"><span class="text-[14px] font-normal text-red-700" x-text="err.email"></span></label>
             </div>
@@ -138,7 +139,26 @@
             <div class="mt-4 space-y-2 text-[16px]">
               <div class="flex justify-between"><span>Subtotal</span><span class="price" x-text="KK.rm(sum.subtotal)"></span></div>
               <div class="flex justify-between" x-show="sum.addons"><span>Artwork Touch-Up</span><span class="price" x-text="KK.rm(sum.addons)"></span></div>
+              <div class="flex justify-between text-gold" x-show="sum.discount"><span x-text="'Sample Voucher (' + sum.promoCode + ')'"></span><span class="price" x-text="'−' + KK.rm(sum.discount)"></span></div>
               <div class="flex justify-between"><span>Shipping <span class="text-[13px] text-paper/60" x-text="'(' + (sum.grams/1000).toFixed(1) + ' kg, ' + (f.region==='east_my' ? 'East' : 'West') + ' MY)'"></span></span><span class="price" x-text="sum.shipping ? KK.rm(sum.shipping) : (sum.grams ? 'Free' : '—')"></span></div>
+            </div>
+            <!-- SAMPLE19 / TL19-XXXX Voucher Box -->
+            <div class="mt-3 rounded-xl bg-white/10 p-3 text-[13px]" x-show="$store.cart.count">
+              <div class="flex items-center gap-2" x-show="!sum.discount">
+                <input type="text" x-model="f.promoInput" placeholder="SAMPLE19" class="h-10 min-w-0 flex-1 rounded-lg border border-white/25 bg-white/10 px-3 text-[14px] uppercase text-paper placeholder:text-paper/45 outline-none focus:border-gold">
+                <button type="button" class="h-10 shrink-0 rounded-full bg-cream px-4 text-[13px] font-bold text-navy hover:bg-gold" @click="applyPromo(f.promoInput)">Apply</button>
+              </div>
+              <div class="flex items-center justify-between gap-2" x-show="sum.discount">
+                <span class="font-semibold text-gold" x-text="sum.promoCode + ' applied (−' + KK.rm(sum.discount) + ')'"></span>
+                <button type="button" class="text-[12px] underline text-paper/75 hover:text-paper" @click="clearPromo()">Remove</button>
+              </div>
+              <button type="button" x-show="!sum.discount && sum.subtotal >= 15000" class="mt-2 inline-flex rounded-full border border-gold/60 px-3 py-1 text-[12px] font-semibold text-gold hover:bg-white/10" @click="applyPromo(savedVouchers[0] || 'SAMPLE19')" x-text="'Tap to apply: ' + (savedVouchers[0] || 'SAMPLE19')"></button>
+              <p class="mt-1.5 text-[12px]" :class="promoErr ? 'text-red-300' : 'text-gold'" x-show="promoMsg" x-text="promoMsg"></p>
+            </div>
+            <!-- Plastic Eliminated Eco Impact -->
+            <div class="mt-3 rounded-xl bg-leaf/25 p-3 text-[13px] text-paper" x-show="$store.cart.count">
+              <p class="font-semibold text-cream" x-text="'Plastic eliminated: ~' + impact.plasticText + ' single-use plastic avoided'"></p>
+              <p class="text-[12px] text-paper/75" x-text="impact.units + ' plastic-free units · recyclable in Malaysia blue bins'"></p>
             </div>
             <div class="mt-3 rounded-xl bg-paper/10 p-3 text-[14px]" x-show="f.region==='west_my' && sum.subtotal">
               <p x-show="$store.cart.freeLeft>0">Add <b class="price" x-text="KK.rm($store.cart.freeLeft)"></b> for free West Malaysia shipping.</p>
@@ -267,6 +287,17 @@
                 </div>
                 <p class="mt-2 text-[13px] text-paper/60">Opens your browser's print dialog — choose “Save as PDF”.</p>
               </div>
+              <div class="rounded-3xl border border-ink/10 bg-white p-5 shadow-sm" x-show="order.items.some(i => i.sku === 'SP-ECO')">
+                <p class="text-[11px] font-bold uppercase tracking-[.16em] text-stamp">Sample Credit Unlocked</p>
+                <p class="mt-1 font-display text-xl text-navy">RM 19 off your first RM 150+ order</p>
+                <p class="mt-2 text-[14px] text-ink/75">Use personal voucher code <b class="rounded bg-kraftlt px-2 py-0.5 text-ink" x-text="order.issued_voucher || 'SAMPLE19'"></b> (or <b>SAMPLE19</b>) at checkout.</p>
+              </div>
+              <div class="rounded-3xl border border-leaf/30 bg-leaf/10 p-5 text-[#15465b]">
+                <p class="text-[11px] font-bold uppercase tracking-[.16em] text-leaf">Eco Impact Badge</p>
+                <p class="mt-1 font-display text-xl text-navy" x-text="'This order eliminates ~' + orderImpact.plasticText + ' of single-use plastic'"></p>
+                <p class="mt-1 text-[13.5px] text-ink/75">Share your commitment on Shopee, TikTok Shop &amp; Instagram product listings.</p>
+                <button type="button" class="mt-3 min-h-[44px] rounded-full bg-navy px-5 text-[13.5px] font-semibold text-cream hover:bg-leaf" @click="downloadEcoBadge()">Download Plastic-Free Seller Badge (PNG)</button>
+              </div>
               <div x-html="KK.feedbackHTML"></div>
             </div>
           </div>
@@ -280,7 +311,8 @@
           <div class="flex flex-wrap items-start justify-between gap-6 border-b-2 border-ink pb-5">
             <div><p class="font-display text-2xl font-black" x-text="STORE_CONFIG.brand"></p>
               <p class="text-ink/70" x-text="STORE_CONFIG.tagline"></p>
-              <p class="text-ink/70" x-text="'WhatsApp +' + STORE_CONFIG.whatsapp"></p></div>
+              <p class="text-ink/70" x-text="'WhatsApp +' + STORE_CONFIG.whatsapp"></p>
+              <p class="text-[12px] text-ink/60" x-text="'SSM / Reg: ' + STORE_CONFIG.payment.duitnowId"></p></div>
             <div class="text-right"><p class="font-display text-3xl font-black tracking-tight">INVOICE</p>
               <p><span class="text-ink/60">No.</span> <b x-text="order.order_number"></b></p>
               <p><span class="text-ink/60">Date</span> <span x-text="new Date(order.created_at).toLocaleDateString('en-MY',{day:'numeric',month:'short',year:'numeric'})"></span></p>
@@ -290,6 +322,7 @@
             <div><p class="text-[12px] font-semibold uppercase text-ink/60">Bill to</p>
               <p class="font-semibold" x-text="order.company_name || order.customer_name"></p>
               <p x-show="order.company_name" x-text="'Attn: ' + order.customer_name"></p>
+              <p x-show="order.tax_tin" class="text-[13px] font-medium text-ink/80" x-text="'SSM / LHDN TIN: ' + order.tax_tin"></p>
               <p x-show="order.billing_address" class="whitespace-pre-line text-ink/75" x-text="order.billing_address"></p>
               <p x-text="order.customer_phone"></p><p x-text="order.customer_email" x-show="order.customer_email"></p></div>
             <div><p class="text-[12px] font-semibold uppercase text-ink/60">Ship to</p>
@@ -313,6 +346,7 @@
           <div class="ml-auto mt-4 w-full max-w-xs space-y-1">
             <div class="flex justify-between"><span>Subtotal</span><span class="price" x-text="KK.rm(order.subtotal_sen)"></span></div>
             <div class="flex justify-between" x-show="order.addons_sen"><span>Artwork Touch-Up (ADDON-ARTWORK)</span><span class="price" x-text="KK.rm(order.addons_sen)"></span></div>
+            <div class="flex justify-between text-leaf" x-show="order.discount_sen"><span x-text="'Sample Credit (' + (order.promo_code || 'SAMPLE19') + ')'"></span><span class="price" x-text="'−' + KK.rm(order.discount_sen)"></span></div>
             <div class="flex justify-between"><span x-text="'Shipping (' + (order.region==='east_my' ? 'East' : 'West') + ' Malaysia)'"></span><span class="price" x-text="order.shipping_fee_sen ? KK.rm(order.shipping_fee_sen) : 'Free'"></span></div>
             <div class="flex justify-between border-t-2 border-ink pt-2 text-lg font-black"><span>Total (MYR)</span><span class="price" x-text="KK.rm(order.total_sen)"></span></div>
           </div>

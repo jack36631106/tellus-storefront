@@ -882,7 +882,7 @@
   /* ---------- shared chrome injected before Alpine starts ---------- */
   const page = (location.pathname.split("/").pop() || "index.html").replace(/\?.*$/, "") || "index.html";
   const isHome = page === "index.html";
-  const logoMark = `<svg viewBox="0 0 40 40" class="h-9 w-9 shrink-0" aria-hidden="true"><path d="M5 18 L20 26 L20 37 L5 29 Z" fill="#c49a66"/><path d="M20 26 L35 18 L35 29 L20 37 Z" fill="currentColor" opacity=".92"/><path d="M5 18 L20 10 L35 18 L20 26 Z" fill="currentColor" opacity=".68"/><path d="M12.5 14 L27.5 22" stroke="#faf8f4" stroke-width="1.4" stroke-linecap="round" opacity=".8"/><path d="M20 16.5 C20 8.5 27 4 34 4.5 C33.2 11.5 28 17 20 16.5 Z" fill="#2f6b4a"/><path d="M20 16.5 C19.4 10.5 14.8 7 10 7.5 C10.6 12.8 14.5 16.5 20 16.5 Z" fill="#5f6e58"/></svg>`;
+  const logoMark = `<svg viewBox="0 0 40 40" class="h-9 w-9 shrink-0" aria-hidden="true"><path d="M5 18 L20 26 L20 37 L5 29 Z" fill="#c69c6d"/><path d="M20 26 L35 18 L35 29 L20 37 Z" fill="#1e4d38"/><path d="M5 18 L20 10 L35 18 L20 26 Z" fill="currentColor" opacity=".72"/><path d="M12.5 14 L27.5 22" stroke="#faf8f3" stroke-width="1.4" stroke-linecap="round" opacity=".82"/><path d="M20 16.5 C20 8.5 27 4 34 4.5 C33.2 11.5 28 17 20 16.5 Z" fill="#2d6a4f"/><path d="M20 16.5 C19.4 10.5 14.8 7 10 7.5 C10.6 12.8 14.5 16.5 20 16.5 Z" fill="#6a994e"/></svg>`;
   const brandLockup = `<span class="flex items-center gap-2.5">${logoMark}<span class="leading-none"><span class="block font-display text-[21px] tracking-[.02em]">${C.brand}</span><span class="mt-1 block text-[9.5px] font-bold uppercase tracking-[.32em] opacity-70">Eco packaging</span></span></span>`;
   const icon = {
     search: `<svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>`,
@@ -894,35 +894,35 @@
   const GROUPS = window.PRODUCT_GROUPS || [];
   const header = document.getElementById("site-header");
   if (header) header.outerHTML = `
-  <header class="sticky top-0 z-40 border-b border-[#d4e3e6] bg-[#eaf3f4] text-[#15465b] no-print"
+  <header class="sticky top-0 z-40 border-b border-[#d5e0d4] bg-[#edf2eb]/95 text-[#162a22] backdrop-blur-md no-print"
     x-data="{ menu: false, mega: false, mobProducts: false, activeGroup: 'popular', groups: window.PRODUCT_GROUPS || [] }"
     @mouseleave="mega=false" @click.outside="mega=false; menu=false"
     @keydown.escape.window="menu=false; mega=false">
-    <div class="bg-[#0f1d33] px-4 py-1.5 text-[#f5ecdf]">
+    <div class="bg-[#162a22] px-4 py-1.5 text-[#f5efe4]">
       <div class="mx-auto flex max-w-[1320px] items-center justify-end gap-1 text-[12px]">
         <div class="flex items-center gap-1" role="group" aria-label="Language">
           <template x-for="lg in [{c:'en',l:'EN'},{c:'bm',l:'BM'},{c:'zh',l:'中文'}]" :key="lg.c">
-            <button type="button" class="rounded px-2 py-0.5 text-[11px] font-bold transition" :class="$store.lang.code===lg.c ? 'bg-[#f5ecdf] text-[#0f1d33]' : 'text-[#f5ecdf]/70 hover:text-white'" @click="$store.lang.set(lg.c)" x-text="lg.l"></button>
+            <button type="button" class="rounded px-2 py-0.5 text-[11px] font-bold transition" :class="$store.lang.code===lg.c ? 'bg-[#f5efe4] text-[#162a22]' : 'text-[#f5efe4]/75 hover:text-white'" @click="$store.lang.set(lg.c)" x-text="lg.l"></button>
           </template>
         </div>
       </div>
     </div>
     <div class="mx-auto flex max-w-[1320px] items-center justify-between gap-6 px-5 py-3">
-      <a href="index.html" class="shrink-0 text-[#15465b]" aria-label="${C.brand} home">${brandLockup}</a>
-      <nav class="hidden items-center gap-7 text-[15px] font-medium text-[#15465b] lg:flex" aria-label="Main">
-        <a href="index.html" class="py-2 transition-colors hover:text-[#247396] ${isHome ? "font-semibold text-[#247396]" : ""}" x-text="$store.lang.t('home')">Home</a>
-        <a href="about.html" class="py-2 transition-colors hover:text-[#247396] ${page === "about.html" ? "font-semibold text-[#247396]" : ""}" x-text="$store.lang.t('about')">About</a>
-        <button type="button" class="flex items-center gap-1 py-2 transition-colors hover:text-[#247396]" :class="mega || '${page}'==='products.html' ? 'text-[#247396] font-semibold' : ''" :aria-expanded="mega" aria-controls="mega-products" @mouseenter="mega=true" @click="mega=!mega">
+      <a href="index.html" class="shrink-0 text-[#162a22]" aria-label="${C.brand} home">${brandLockup}</a>
+      <nav class="hidden items-center gap-7 text-[15px] font-medium text-[#162a22] lg:flex" aria-label="Main">
+        <a href="index.html" class="py-2 transition-colors hover:text-[#2d6a4f] ${isHome ? "font-semibold text-[#2d6a4f]" : ""}" x-text="$store.lang.t('home')">Home</a>
+        <a href="about.html" class="py-2 transition-colors hover:text-[#2d6a4f] ${page === "about.html" ? "font-semibold text-[#2d6a4f]" : ""}" x-text="$store.lang.t('about')">About</a>
+        <button type="button" class="flex items-center gap-1 py-2 transition-colors hover:text-[#2d6a4f]" :class="mega || '${page}'==='products.html' ? 'text-[#2d6a4f] font-semibold' : ''" :aria-expanded="mega" aria-controls="mega-products" @mouseenter="mega=true" @click="mega=!mega">
           <span x-text="$store.lang.t('products')">Products</span>
           <svg viewBox="0 0 24 24" class="h-3.5 w-3.5 transition-transform" :class="mega && 'rotate-180'" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
         </button>
-        <a href="products.html#price-list" class="py-2 transition-colors hover:text-[#247396]" x-text="$store.lang.t('prices')">Price List</a>
-        <a href="track.html" class="py-2 transition-colors hover:text-[#247396] ${page === "track.html" ? "font-semibold text-[#247396]" : ""}" x-text="$store.lang.t('track')">Track Order</a>
-        <a href="custom.html" class="py-2 transition-colors hover:text-[#247396] ${page === "custom.html" ? "font-semibold text-[#247396]" : ""}" x-text="$store.lang.t('contact')">Contact Us</a>
+        <a href="products.html#price-list" class="py-2 transition-colors hover:text-[#2d6a4f]" x-text="$store.lang.t('prices')">Price List</a>
+        <a href="track.html" class="py-2 transition-colors hover:text-[#2d6a4f] ${page === "track.html" ? "font-semibold text-[#2d6a4f]" : ""}" x-text="$store.lang.t('track')">Track Order</a>
+        <a href="custom.html" class="py-2 transition-colors hover:text-[#2d6a4f] ${page === "custom.html" ? "font-semibold text-[#2d6a4f]" : ""}" x-text="$store.lang.t('contact')">Contact Us</a>
       </nav>
-      <div class="flex items-center gap-1 text-[#15465b]">
-        <button type="button" class="round-btn relative hover:bg-[#15465b]/10" @click="$store.cart.open=true" aria-label="Open cart">${icon.bag}<span x-show="$store.cart.count" x-text="$store.cart.count" class="absolute right-0.5 top-0.5 grid h-[18px] min-w-[18px] place-items-center rounded-full bg-[#15465b] px-1 text-[10.5px] font-bold text-[#eaf3f4]" style="display:none"></span></button>
-        <button type="button" class="round-btn border border-[#15465b]/25 lg:!hidden" @click="menu=!menu" :aria-expanded="menu" aria-controls="mobile-menu" aria-label="Menu">
+      <div class="flex items-center gap-1 text-[#162a22]">
+        <button type="button" class="round-btn relative hover:bg-[#162a22]/10" @click="$store.cart.open=true" aria-label="Open cart">${icon.bag}<span x-show="$store.cart.count" x-text="$store.cart.count" class="absolute right-0.5 top-0.5 grid h-[18px] min-w-[18px] place-items-center rounded-full bg-[#2d6a4f] px-1 text-[10.5px] font-bold text-[#faf8f3]" style="display:none"></span></button>
+        <button type="button" class="round-btn border border-[#162a22]/25 lg:!hidden" @click="menu=!menu" :aria-expanded="menu" aria-controls="mobile-menu" aria-label="Menu">
           <svg x-show="!menu" viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 8h16M4 16h16"/></svg>
           <svg x-show="menu" viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" style="display:none"><path d="M6 6l12 12M18 6L6 18"/></svg>
         </button>
@@ -931,13 +931,13 @@
 
     <!-- Full-width Products dropdown (under header bar) -->
     <div id="mega-products" x-show="mega" x-transition.opacity.duration.120ms style="display:none"
-      class="absolute inset-x-0 top-full z-50 border-b border-black/10 bg-white text-ink shadow-[0_22px_45px_-20px_rgba(15,29,51,.25)]">
-      <div class="border-b border-[#e2e6ec] bg-[#f2f4f7]">
+      class="absolute inset-x-0 top-full z-50 border-b border-[#d5e0d4] bg-[#fcfbf8] text-ink shadow-[0_22px_45px_-20px_rgba(22,42,34,.22)]">
+      <div class="border-b border-[#dce4da] bg-[#f2f5f0]">
         <div class="mx-auto flex max-w-[1320px] items-center justify-between gap-1 overflow-x-auto px-4">
           <template x-for="g in groups" :key="g.id">
             <button type="button"
               class="shrink-0 whitespace-nowrap border-b-2 px-2.5 py-3.5 text-[13px] font-semibold transition-colors"
-              :class="activeGroup===g.id ? 'border-[#1b1f1a] text-[#247396]' : 'border-transparent text-[#1b1f1a] hover:text-[#247396]'"
+              :class="activeGroup===g.id ? 'border-[#1e4d38] text-[#2d6a4f]' : 'border-transparent text-ink hover:text-[#2d6a4f]'"
               @mouseenter="activeGroup=g.id" @click="activeGroup=g.id" x-text="g.label"></button>
           </template>
         </div>
@@ -945,36 +945,36 @@
       <div class="mx-auto max-w-[1320px] px-8 py-7">
         <div class="grid grid-cols-1 gap-x-10 gap-y-3.5 sm:grid-cols-2 md:grid-cols-4">
           <template x-for="it in (groups.find(x => x.id === activeGroup) || groups[0] || { items: [] }).items" :key="it.code + '-' + it.label">
-            <a :href="it.href" @click="mega=false" class="block text-[14.5px] leading-snug text-[#6b7580] transition-colors hover:text-[#15465b]" x-text="it.label"></a>
+            <a :href="it.href" @click="mega=false" class="block text-[14.5px] leading-snug text-ink/70 transition-colors hover:text-[#1e4d38]" x-text="it.label"></a>
           </template>
         </div>
         <div class="mt-6 flex flex-wrap items-center justify-between gap-2 border-t border-ink/10 pt-4 text-[13px]">
           <span class="text-ink/55">100% plastic-free eco packaging · grouped by product type · from 50 pieces</span>
-          <a :href="activeGroup==='popular' ? 'products.html#catalog' : 'products.html#' + activeGroup" @click="mega=false" class="font-semibold text-[#247396] hover:underline">View all products in this category →</a>
+          <a :href="activeGroup==='popular' ? 'products.html#catalog' : 'products.html#' + activeGroup" @click="mega=false" class="font-semibold text-[#2d6a4f] hover:underline">View all products in this category →</a>
         </div>
       </div>
     </div>
 
-    <nav id="mobile-menu" x-show="menu" x-transition.opacity class="max-h-[calc(100dvh-70px)] overflow-y-auto border-t border-[#15465b]/10 bg-[#eaf3f4] px-5 pb-6 pt-3 text-[#15465b] lg:hidden" style="display:none" aria-label="Mobile">
-      <a href="index.html" @click="menu=false" class="flex min-h-[48px] items-center justify-between border-b border-[#15465b]/10 text-[16px] font-medium ${isHome ? "font-semibold text-[#247396]" : ""}" x-text="$store.lang.t('home')">Home</a>
-      <a href="about.html" @click="menu=false" class="flex min-h-[48px] items-center justify-between border-b border-[#15465b]/10 text-[16px] font-medium" x-text="$store.lang.t('about')">About</a>
-      <button type="button" class="flex min-h-[48px] w-full items-center justify-between border-b border-[#15465b]/10 text-[16px] font-semibold" @click="mobProducts=!mobProducts">
+    <nav id="mobile-menu" x-show="menu" x-transition.opacity class="max-h-[calc(100dvh-70px)] overflow-y-auto border-t border-[#162a22]/10 bg-[#edf2eb] px-5 pb-6 pt-3 text-[#162a22] lg:hidden" style="display:none" aria-label="Mobile">
+      <a href="index.html" @click="menu=false" class="flex min-h-[48px] items-center justify-between border-b border-[#162a22]/10 text-[16px] font-medium ${isHome ? "font-semibold text-[#2d6a4f]" : ""}" x-text="$store.lang.t('home')">Home</a>
+      <a href="about.html" @click="menu=false" class="flex min-h-[48px] items-center justify-between border-b border-[#162a22]/10 text-[16px] font-medium" x-text="$store.lang.t('about')">About</a>
+      <button type="button" class="flex min-h-[48px] w-full items-center justify-between border-b border-[#162a22]/10 text-[16px] font-semibold" @click="mobProducts=!mobProducts">
         <span x-text="$store.lang.t('products')">Products</span><span x-text="mobProducts ? '−' : '+'"></span>
       </button>
-      <div x-show="mobProducts" class="space-y-3 border-b border-[#15465b]/10 py-3 pl-2">
+      <div x-show="mobProducts" class="space-y-3 border-b border-[#162a22]/10 py-3 pl-2">
         <template x-for="g in groups.filter(x => x.id !== 'popular')" :key="g.id">
           <div>
-            <a :href="'products.html#' + g.id" @click="menu=false" class="block text-[13px] font-bold text-[#247396]" x-text="g.label"></a>
+            <a :href="'products.html#' + g.id" @click="menu=false" class="block text-[13px] font-bold text-[#2d6a4f]" x-text="g.label"></a>
             <div class="mt-1 grid grid-cols-1 gap-1 pl-2">
               <template x-for="it in g.items" :key="it.code">
-                <a :href="it.href" @click="menu=false" class="py-0.5 text-[13.5px] text-[#4b5c66]" x-text="it.label"></a>
+                <a :href="it.href" @click="menu=false" class="py-0.5 text-[13.5px] text-ink/75" x-text="it.label"></a>
               </template>
             </div>
           </div>
         </template>
       </div>
-      <a href="products.html#price-list" @click="menu=false" class="flex min-h-[48px] items-center justify-between border-b border-[#15465b]/10 text-[16px] font-medium" x-text="$store.lang.t('prices')">Price List</a>
-      <a href="track.html" @click="menu=false" class="flex min-h-[48px] items-center justify-between border-b border-[#15465b]/10 text-[16px] font-medium" x-text="$store.lang.t('track')">Track Order</a>
+      <a href="products.html#price-list" @click="menu=false" class="flex min-h-[48px] items-center justify-between border-b border-[#162a22]/10 text-[16px] font-medium" x-text="$store.lang.t('prices')">Price List</a>
+      <a href="track.html" @click="menu=false" class="flex min-h-[48px] items-center justify-between border-b border-[#162a22]/10 text-[16px] font-medium" x-text="$store.lang.t('track')">Track Order</a>
       <a href="custom.html" @click="menu=false" class="flex min-h-[48px] items-center justify-between text-[16px] font-medium" x-text="$store.lang.t('contact')">Contact Us</a>
     </nav>
   </header>`;
@@ -1025,7 +1025,7 @@
   </a>
   <div x-data x-show="!$store.pdpa.ok" style="display:none" class="pdpa-bar no-print">
     <div class="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-ink/15 bg-white p-4 text-[13.5px] shadow-xl">
-      <p class="flex-1 text-ink/75">We use essential storage to keep your cart, language &amp; order drafts. See our <a href="policies.html#privacy" class="font-semibold text-[#247396] underline">PDPA Privacy Policy</a>.</p>
+      <p class="flex-1 text-ink/75">We use essential storage to keep your cart, language &amp; order drafts. See our <a href="policies.html#privacy" class="font-semibold text-[#2d6a4f] underline">PDPA Privacy Policy</a>.</p>
       <button type="button" class="shrink-0 rounded-full bg-navy px-4 py-2 text-[12.5px] font-bold text-cream" @click="$store.pdpa.accept()">Accept</button>
     </div>
   </div>`;
@@ -1045,7 +1045,7 @@
         <template x-if="$store.cart.freeLeft === 0"><p class="font-semibold">Free West MY shipping unlocked (up to 15 kg)</p></template>
         <div class="mt-2 h-2.5 overflow-hidden rounded-full bg-white"><div class="h-full rounded-full bg-stamp transition-all" :style="'width:'+$store.cart.freePct+'%'"></div></div>
       </div>
-      <div class="border-b border-ink/10 bg-leaf/10 px-5 py-2.5 text-[13px] text-[#15465b]" x-show="$store.cart.count">
+      <div class="border-b border-ink/10 bg-leaf/10 px-5 py-2.5 text-[13px] text-[#162a22]" x-show="$store.cart.count">
         <p class="font-semibold text-leaf" x-text="'Plastic eliminated: ~' + $store.cart.impact.plasticText + ' single-use plastic avoided'"></p>
         <p class="text-[12px] text-ink/65" x-show="$store.cart.subtotal >= 15000">RM 150+ reached — apply code <b>SAMPLE19</b> at checkout for -RM 19 sample credit.</p>
       </div>
@@ -1118,7 +1118,7 @@
   KK.feedbackHTML = `
   <div x-data="feedbackBox" class="rounded-2xl border border-ink/10 bg-white p-5">
     <template x-if="!sent"><div>
-      <h3 class="font-display text-xl font-extrabold">10-second feedback</h3>
+      <h3 class="font-display text-xl font-medium">10-second feedback</h3>
       <p class="text-[15px] text-ink/70">Help us improve our packaging &amp; ordering experience.</p>
       <p class="mt-4 text-[14px] font-semibold">Where do you mainly sell?</p>
       <div class="mt-2 flex flex-wrap gap-2">

@@ -1,3 +1,20 @@
+# Tellus — Design System (Master) · v8 "Botanical Kraft Editorial"
+
+> **v8 supersedes v7 ("Navy editorial") and the older "packing table" direction below** (kept for history). Source of truth for every page.
+
+## v8 at a glance (Impeccable Design Pass)
+| | |
+|---|---|
+| Mood | Tactile, botanical, calm sustainability — unbleached recycled paper, rainforest canopy green, raw E-flute kraft, zero corporate blue or icy hospital cyan |
+| Colour (60-30-10) | **60% Grounds:** `paper #f4f1ea` · `cream #faf8f3` · `mist #e8efe8` · `kraftlt #ede2d0` <br>**30% Canopy & Ink:** `ink #1a241d` (14.6:1 AAA on paper) · `navy / mat #162a22` (13.8:1 AAA w/ cream) · `navy2 #1f3a2f` <br>**10% Botanical & Kraft Accents:** `stamp #1e4d38` (9.3:1 AAA w/ white) · `leaf #2d6a4f` (6.3:1 AA+ w/ white) · `kraft #c69c6d` · `kraftdk #7a5430` (6.5:1 AA on paper) · `gold #d8b78a` (8.8:1 AAA on `#162a22`) |
+| Type | **Fraunces** (soft-serif display, weight `500`, `opsz 72, SOFT 50`; italic second line via `.serif-it` weight `300, SOFT 80`) + **Plus Jakarta Sans** (warm humanist UI/body + CJK fallbacks `"PingFang SC", "Hiragino Sans GB", "Microsoft YaHei"`). No `font-black`/`font-extrabold` clashes on `.font-display`. Body `1.55` leading, `tabular-nums` on prices/metrics |
+| Section label | `<p class="eyebrow" data-n="02"><span class="rule"></span>Text</p>` → `02 ——— TEXT` |
+| Buttons | `.pill.pill-light` (`#f5efe4` on dark canopy), `.pill.pill-navy` (`#162a22` on light paper), `.pill-ghost`; each ends in a round `.chip` arrow · text links `.link-line` / `.link` |
+| Surfaces | `.kraft-field` (warm oat-sand `#ece3d3`) · `.mat-field` (deep rainforest canopy `#162a22` w/ subtle moss + flax radial glow) · `.img-well` (`#eae5dc`) · `.card` (`#faf8f3`, 22px radius, subtle botanical hover border) · `.sheet` (`#fcfbf8`, 26px radius) |
+| Anti-patterns fixed | Replaced cold navy `#0f1d33` & icy cyan `#eaf3f4`/`#247396`/`#15465b` · replaced cool slate `#eef1f4`/`#f2f4f7` & dead gray `#6b7580` · removed `.font-display { font-weight: 400 !important }` & clashing `font-black`/`font-extrabold` · replaced misleading hero video play icon with 3D cube · unified `credits.html` chrome with header/footer |
+
+---
+
 # Tellus — Design System (Master) · v7 "Navy editorial"
 
 > **v7 supersedes the "packing table" direction below** (kept for history). Source of truth for every page.

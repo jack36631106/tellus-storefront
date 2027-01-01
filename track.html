@@ -6,7 +6,7 @@
 <title>Track Order — Tellus</title>
 <meta name="description" content="Check live production, artwork proof, and courier tracking status for your Tellus packaging order.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Manrope:wght@400..800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Plus+Jakarta+Sans:wght@400..800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/tailwind.css">
 <link rel="stylesheet" href="assets/site.css">
 <link rel="icon" href="assets/favicon.svg">
@@ -27,7 +27,7 @@
         </label>
         <button type="submit" class="min-h-[48px] rounded-full bg-navy px-7 font-semibold text-cream disabled:opacity-50" :disabled="busy" x-text="busy ? 'Checking…' : 'Track order'"></button>
       </form>
-      <p class="mt-3 text-[14px] text-ink/65" x-show="hint">Your recent order on this device: <button type="button" class="font-semibold text-[#247396] underline" @click="no=hint; check()" x-text="hint"></button></p>
+      <p class="mt-3 text-[14px] text-ink/65" x-show="hint">Your recent order on this device: <button type="button" class="font-semibold text-leaf underline" @click="no=hint; check()" x-text="hint"></button></p>
       <p class="mt-3 text-[14px] text-red-700" x-show="err" x-text="err"></p>
 
       <template x-if="status">
@@ -51,7 +51,7 @@
             </template>
           </ol>
 
-          <div class="mt-6 rounded-2xl bg-[#eaf3f4] p-4 text-[14px] text-[#15465b]" x-show="status.tracking_number">
+          <div class="mt-6 rounded-2xl bg-mist p-4 text-[14px] text-navy" x-show="status.tracking_number">
             <b>Courier Tracking Number:</b> <span class="price font-semibold" x-text="status.tracking_number"></span>
           </div>
 
@@ -75,7 +75,7 @@
       <div class="card p-5">
         <h3 class="font-display text-xl">Need to amend artwork or address?</h3>
         <p class="mt-2 text-[14px] text-ink/70">Changes are accepted before written proof approval or dispatch. Reach our support team Mon–Fri, 9am–6pm MYT with your order number.</p>
-        <a :href="KK.waLink('Hi! I need to update details on my Tellus order.')" class="mt-3 inline-block text-[14px] font-semibold text-[#247396] underline">Message on WhatsApp →</a>
+        <a :href="KK.waLink('Hi! I need to update details on my Tellus order.')" class="mt-3 inline-block text-[14px] font-semibold text-leaf underline">Message on WhatsApp →</a>
       </div>
     </section>
   </div>

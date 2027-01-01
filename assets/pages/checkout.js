@@ -215,14 +215,14 @@
         const ctx = c.getContext("2d");
         ctx.fillStyle = "#f7f4ee";
         ctx.fillRect(0, 0, 600, 600);
-        // Outer navy ring
-        ctx.fillStyle = "#0f1d33";
+        // Outer canopy green ring
+        ctx.fillStyle = "#162a22";
         ctx.beginPath(); ctx.arc(300, 300, 272, 0, Math.PI * 2); ctx.fill();
-        ctx.strokeStyle = "#c49a66";
+        ctx.strokeStyle = "#c69c6d";
         ctx.lineWidth = 8;
         ctx.beginPath(); ctx.arc(300, 300, 248, 0, Math.PI * 2); ctx.stroke();
         // Inner forest badge circle
-        ctx.fillStyle = "#2f6b4a";
+        ctx.fillStyle = "#2d6a4f";
         ctx.beginPath(); ctx.arc(300, 300, 212, 0, Math.PI * 2); ctx.fill();
         // Leaf emblem
         ctx.fillStyle = "#f7f4ee";

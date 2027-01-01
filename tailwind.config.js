@@ -3,10 +3,27 @@ module.exports = {
   content: ["./*.html", "./assets/app.js", "./assets/pages/*.js"],
   theme: {
     extend: {
-      colors: { ink: "#14202f", paper: "#f3efe8", cream: "#fbf8f3", mist: "#e7ecf1", navy: "#0f1d33", navy2: "#1a2c4a", kraft: "#c8a27c", kraftlt: "#efe4d6", kraftdk: "#7d5a40", gold: "#d9b98f", mat: "#0f1d33", sage: "#0f1d33", sagelt: "#e7ecf1", taupe: "#c8a27c", leaf: "#3f6b52", stamp: "#0f1d33" },
+      colors: {
+        ink: "#1a241d",
+        paper: "#f4f1ea",
+        cream: "#faf8f3",
+        mist: "#e8efe8",
+        navy: "#162a22",
+        navy2: "#1f3a2f",
+        kraft: "#c69c6d",
+        kraftlt: "#ede2d0",
+        kraftdk: "#7a5430",
+        gold: "#d8b78a",
+        mat: "#162a22",
+        sage: "#1e4d38",
+        sagelt: "#e8efe8",
+        taupe: "#c69c6d",
+        leaf: "#2d6a4f",
+        stamp: "#1e4d38"
+      },
       fontFamily: {
-        display: ["Fraunces", "Georgia", "serif"],
-        sans: ["Manrope", "system-ui", "sans-serif"]
+        display: ["Fraunces", "Georgia", '"Noto Serif SC"', "serif"],
+        sans: ['"Plus Jakarta Sans"', '"PingFang SC"', '"Hiragino Sans GB"', '"Microsoft YaHei"', "system-ui", "sans-serif"]
       }
     }
   }

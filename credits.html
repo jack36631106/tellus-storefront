@@ -5,25 +5,35 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Photograph credits — Tellus</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Manrope:wght@400..800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Plus+Jakarta+Sans:wght@400..800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/tailwind.css">
 <link rel="stylesheet" href="assets/site.css">
 <link rel="icon" href="assets/favicon.svg">
 </head>
 <body class="bg-paper font-sans text-ink antialiased">
-<main class="mx-auto min-h-screen max-w-3xl px-4 py-10">
+<div id="site-header"></div>
+
+<main class="mx-auto min-h-[60vh] max-w-3xl px-5 py-12 md:py-16">
   <p><a class="link" href="index.html">← Back to Tellus</a></p>
-  <section class="credits-list mt-6" id="credits" aria-labelledby="credits-h">
-    <h1 class="font-display text-3xl font-extrabold" id="credits-h">Photograph credits</h1>
-    <ul class="mt-4 space-y-2 text-[15px]">
-      <li><a href="https://commons.wikimedia.org/wiki/File:Box_being_filled_with_wood_wool_for_shipping_fragile_items.jpg">Meanwell Packaging</a>, <a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a> (home page hero, resized and cropped)</li>
-      <li><a href="https://commons.wikimedia.org/wiki/File:Tissue_paper_and_scissors_on_wood_table_(18675025092).jpg">Personal Creations</a>, <a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a></li>
-      <li><a href="https://commons.wikimedia.org/wiki/File:Brown_Bag_(with_staple).jpg">Jeffrey Beall</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0">CC BY-SA 2.0</a></li>
-      <li><a href="https://commons.wikimedia.org/wiki/File:Valentine%27s_Day_gift_(Unsplash).jpg">Mira Bozhko miroslava</a>, <a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en">CC0</a></li>
-      <li><a href="https://commons.wikimedia.org/wiki/File:Moving-boxes.jpg">MoveON moving</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></li>
+  <section class="sheet mt-6 p-6 md:p-8" id="credits" aria-labelledby="credits-h">
+    <h1 class="font-display text-3xl" id="credits-h">Photograph credits</h1>
+    <ul class="mt-4 space-y-2.5 text-[15px] leading-relaxed text-ink/80">
+      <li><a class="link" href="https://commons.wikimedia.org/wiki/File:Box_being_filled_with_wood_wool_for_shipping_fragile_items.jpg">Meanwell Packaging</a>, <a class="link" href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a> (home page hero, resized and cropped)</li>
+      <li><a class="link" href="https://commons.wikimedia.org/wiki/File:Tissue_paper_and_scissors_on_wood_table_(18675025092).jpg">Personal Creations</a>, <a class="link" href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a></li>
+      <li><a class="link" href="https://commons.wikimedia.org/wiki/File:Brown_Bag_(with_staple).jpg">Jeffrey Beall</a>, <a class="link" href="https://creativecommons.org/licenses/by-sa/2.0">CC BY-SA 2.0</a></li>
+      <li><a class="link" href="https://commons.wikimedia.org/wiki/File:Valentine%27s_Day_gift_(Unsplash).jpg">Mira Bozhko miroslava</a>, <a class="link" href="http://creativecommons.org/publicdomain/zero/1.0/deed.en">CC0</a></li>
+      <li><a class="link" href="https://commons.wikimedia.org/wiki/File:Moving-boxes.jpg">MoveON moving</a>, <a class="link" href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></li>
     </ul>
   </section>
 </main>
+
+<div id="site-footer"></div>
+<div id="cart-drawer"></div>
+<script src="assets/config.js"></script>
+<script src="assets/data.js"></script>
+<script src="assets/renders/manifest.js"></script>
+<script src="assets/app.js"></script>
 <script src="assets/i18n.js"></script>
+<script src="assets/vendor/alpine.min.js"></script>
 </body>
 </html>

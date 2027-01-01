@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Shop &amp; 3D Studio — Tellus</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Manrope:wght@400..800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Plus+Jakarta+Sans:wght@400..800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/tailwind.css">
 <link rel="stylesheet" href="assets/site.css">
 <link rel="icon" href="assets/favicon.svg">
@@ -26,7 +26,7 @@
       </div>
       <div class="flex shrink-0 items-center gap-2 text-[12.5px] font-semibold">
         <button type="button" class="rounded-full border border-ink/20 bg-kraftlt px-3 py-1.5 text-ink hover:border-navy" @click="showFinder = true; scrollTo('catalog-finder')">Size Finder</button>
-        <a href="#price-list" @click.prevent="scrollTo('price-list')" class="rounded-full px-2.5 py-1.5 text-[#247396] hover:underline">Price List ↓</a>
+        <a href="#price-list" @click.prevent="scrollTo('price-list')" class="rounded-full px-2.5 py-1.5 text-leaf hover:underline">Price List ↓</a>
       </div>
     </div>
   </div>
@@ -52,23 +52,23 @@
           </div>
           <div x-show="view==='3d' && canUnfold" class="mb-3 flex items-center gap-3 rounded-xl bg-ink/[.04] px-4 py-2 text-[13px] font-semibold">
             <span class="shrink-0">Fold</span>
-            <input type="range" min="0" max="1" step="0.01" x-model.number="unfold" class="w-full accent-[#15465b]" aria-label="Unfold packaging">
+            <input type="range" min="0" max="1" step="0.01" x-model.number="unfold" class="w-full accent-[#1e4d38]" aria-label="Unfold packaging">
             <span class="shrink-0">Unfold</span>
             <span class="w-10 text-right tabular-nums text-ink/65" x-text="Math.round(unfold * 100) + '%'"></span>
           </div>
           <div x-show="view==='3d'" class="relative aspect-[4/3] w-full touch-none overflow-hidden rounded-2xl bg-[#f5f3ee]">
             <div id="viewer3d" class="absolute inset-0 cursor-pointer"></div>
             <p class="pointer-events-none absolute bottom-2 left-3 rounded-full bg-white/90 px-3 py-1 text-[12px] text-ink/75 shadow-sm" x-show="!selectedPart">Click any part for explanation · drag to rotate · scroll to zoom</p>
-            <div x-show="partDetail" x-transition.opacity class="absolute inset-x-3 bottom-3 z-20 rounded-2xl border border-[#15465b]/20 bg-white/95 p-4 text-ink shadow-lg backdrop-blur" style="display:none" data-no-i18n>
+            <div x-show="partDetail" x-transition.opacity class="absolute inset-x-3 bottom-3 z-20 rounded-2xl border border-[#162a22]/20 bg-white/95 p-4 text-ink shadow-lg backdrop-blur" style="display:none" data-no-i18n>
               <div class="flex items-start justify-between gap-3">
                 <div>
-                  <p class="text-[11px] font-bold uppercase tracking-[.14em] text-[#247396]" x-text="partDetail && partDetail.dimText"></p>
+                  <p class="text-[11px] font-bold uppercase tracking-[.14em] text-leaf" x-text="partDetail && partDetail.dimText"></p>
                   <h3 class="font-display text-[18px] leading-tight text-navy" x-text="partDetail && partDetail.name"></h3>
                 </div>
                 <button type="button" class="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-ink/5 text-sm font-bold hover:bg-ink/15" @click="clearPart()" aria-label="Close">×</button>
               </div>
               <p class="mt-1.5 text-[13.5px] leading-snug text-ink/80" x-text="partDetail && partDetail.desc"></p>
-              <p class="mt-1.5 rounded-lg bg-[#eaf3f4] px-2.5 py-1.5 text-[12.5px] font-medium text-[#15465b]" x-text="partDetail && ('💡 ' + partDetail.tip)"></p>
+              <p class="mt-1.5 rounded-lg bg-mist px-2.5 py-1.5 text-[12.5px] font-medium text-navy" x-text="partDetail && ('💡 ' + partDetail.tip)"></p>
             </div>
           </div>
           <div class="stage" x-show="view==='2d'" :class="ink==='white' && !kraftFace ? 'bg-ink/80' : ''">
@@ -84,16 +84,16 @@
             <template x-if="printed && mode==='template'">
               <div class="art text-center leading-none" :class="KK.inkTextClass(ink)" :style="artStyle + ';font-size:' + (safe.w*scale/100*0.15).toFixed(2) + 'cqw'">
                 <div x-show="tpl==='center'">
-                  <div class="font-display font-black uppercase tracking-[.08em]" style="font-size:1em" x-text="brand || 'Your Brand'"></div>
+                  <div class="font-display font-semibold uppercase tracking-[.08em]" style="font-size:1em" x-text="brand || 'Your Brand'"></div>
                   <div class="mt-[.35em] italic" style="font-size:.38em" x-text="tagline" x-show="tagline"></div>
                   <div class="mt-[.4em] font-semibold" style="font-size:.32em" x-text="handle ? '@' + handle.replace(/^@/,'') : ''"></div>
                 </div>
                 <div x-show="tpl==='stamp'" class="mx-auto grid aspect-square w-full max-w-[5.5em] place-items-center rounded-full border-[.09em] border-current p-[.4em]">
-                  <div><div class="font-display font-black uppercase leading-[1.05]" style="font-size:.85em" x-text="brand || 'Your Brand'"></div>
+                  <div><div class="font-display font-semibold uppercase leading-[1.05]" style="font-size:.85em" x-text="brand || 'Your Brand'"></div>
                   <div class="mt-[.35em]" style="font-size:.3em;letter-spacing:.18em" x-text="(tagline || 'Handmade in Malaysia').toUpperCase()"></div></div>
                 </div>
                 <div x-show="tpl==='corner'" class="inline-block border-[.06em] border-current px-[.4em] py-[.3em] text-left">
-                  <div class="font-display font-black" style="font-size:.7em" x-text="brand || 'Your Brand'"></div>
+                  <div class="font-display font-semibold" style="font-size:.7em" x-text="brand || 'Your Brand'"></div>
                   <div class="mt-[.25em] font-semibold" style="font-size:.3em" x-text="handle ? '@' + handle.replace(/^@/,'') : '@yourshop'"></div>
                 </div>
               </div>
@@ -149,7 +149,7 @@
                 <p class="mt-1.5 text-[12px] text-ink/75" x-show="pf && pf.status!=='pass'">Low-res Canva PNG or screenshot? Tick <b>Artwork Touch-Up (+RM 15)</b> at checkout and we'll vectorize it before your WhatsApp proof.</p>
               </div>
               <details class="rounded-xl border border-ink/10 bg-white p-3.5 text-[13.5px]">
-                <summary class="cursor-pointer font-semibold text-[#15465b]">Artwork Guidelines &amp; File Prep FAQ</summary>
+                <summary class="cursor-pointer font-semibold text-navy">Artwork Guidelines &amp; File Prep FAQ</summary>
                 <ul class="mt-2.5 list-disc space-y-1 pl-5 text-ink/75">
                   <li><b>Best formats:</b> Vector PDF, AI, or SVG with outlined fonts.</li>
                   <li><b>Raster images:</b> Transparent PNG at <b>300 DPI</b> or higher at actual print width.</li>
@@ -208,7 +208,7 @@
             <span class="rounded-full bg-kraftlt px-2.5 py-0.5 text-[11px] text-ink" x-text="'MOQ ' + p.moq"></span>
             <span class="text-ink/60" x-text="p.sku"></span>
           </div>
-          <h1 class="mt-2 font-display text-[clamp(28px,3.8vw,40px)] font-black leading-[1.06]" x-text="p && p.title"></h1>
+          <h1 class="mt-2 font-display text-[clamp(28px,3.8vw,40px)] leading-[1.06]" x-text="p && p.title"></h1>
           <p class="mt-1 text-[14px] text-ink/65">
             <template x-if="p && $store.social.stats(p.sku).count"><button type="button" class="underline-offset-2 hover:underline" @click="tab='reviews'; $nextTick(() => document.getElementById('spec-tabs').scrollIntoView({behavior:'smooth', block:'center'}))"><span x-html="KK.stars($store.social.stats(p.sku).avg, 16)"></span> <b x-text="$store.social.stats(p.sku).avg.toFixed(1)"></b> · <span x-text="$store.social.stats(p.sku).count + ' seller review' + ($store.social.stats(p.sku).count > 1 ? 's' : '')"></span></button></template>
             <template x-if="p && !$store.social.stats(p.sku).count"><span>Order-verified &amp; pilot reviews · 100% plastic-free eco packaging</span></template>
@@ -313,7 +313,7 @@
           <!-- total -->
           <div class="mt-4 flex flex-wrap items-end justify-between gap-2 border-t border-ink/15 pt-4">
             <div><p class="text-[14px] text-ink/60">Total for <span x-text="qty"></span> pcs</p>
-              <p class="price font-display text-[clamp(34px,5vw,46px)] font-black leading-none" x-text="KK.rm(total)"></p></div>
+              <p class="price font-display text-[clamp(34px,5vw,46px)] leading-none" x-text="KK.rm(total)"></p></div>
             <p class="price text-[16px]"><b x-text="KK.rm(unit)"></b> / pc</p>
           </div>
           <p class="mt-2 text-[14px] text-stamp" x-show="nextTier" x-text="nextTier"></p>
@@ -342,10 +342,10 @@
           <p class="mt-2 text-[13px] text-ink/60" x-show="printed">Printed orders: we WhatsApp you a final proof for written approval before anything is printed.</p>
 
           <!-- 1-CLICK PACKING ADD-ONS (BOOST AOV WHEN BUYING BOXES / BAGS / CARTONS) -->
-          <div class="mt-5 rounded-2xl border border-[#d4e3e6] bg-[#f4f8f9] p-4" x-show="p && p.category !== 'accessory'">
+          <div class="mt-5 rounded-2xl border border-[#cfe0d2] bg-[#f1f6f1] p-4" x-show="p && p.category !== 'accessory'">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <p class="text-[11px] font-bold uppercase tracking-[.16em] text-[#247396]">1-Click Packing Essentials</p>
+                <p class="text-[11px] font-bold uppercase tracking-[.16em] text-leaf">1-Click Packing Essentials</p>
                 <p class="text-[13.5px] font-semibold text-ink">Add ready-stock tape, filler paper, stickers &amp; thank-you cards to your shipment</p>
               </div>
             </div>
@@ -354,7 +354,7 @@
                 <div class="flex items-center gap-2.5 rounded-xl border border-ink/10 bg-white p-2">
                   <button type="button" class="img-well h-12 w-14 shrink-0 overflow-hidden rounded-lg" @click="select(acc.sku)" :aria-label="'View ' + acc.title" x-html="KK.productPic(acc, null)"></button>
                   <div class="min-w-0 flex-1">
-                    <button type="button" class="block w-full truncate text-left text-[12.5px] font-bold hover:text-[#247396]" @click="select(acc.sku)" x-text="acc.title"></button>
+                    <button type="button" class="block w-full truncate text-left text-[12.5px] font-bold hover:text-leaf" @click="select(acc.sku)" x-text="acc.title"></button>
                     <p class="price text-[11.5px] text-ink/60" x-text="acc.moq + ' × ' + KK.rm(acc.pricing_tiers[0].unit_price_sen) + ' (' + KK.rm(acc.moq * acc.pricing_tiers[0].unit_price_sen) + ')'"></p>
                   </div>
                   <button type="button" class="shrink-0 rounded-full px-3 py-1.5 text-[12px] font-bold transition"
@@ -386,8 +386,8 @@
             </div>
             <div x-show="tab==='size'" class="mt-3">
               <div class="grid grid-cols-2 gap-3">
-                <div class="rounded-xl bg-white p-3"><p class="text-[13px] text-ink/60">Internal (usable space)</p><p class="font-display text-[15px] font-extrabold sm:text-lg" x-text="fmtDims(p && p.inner_dimensions_mm)"></p></div>
-                <div class="rounded-xl bg-white p-3"><p class="text-[13px] text-ink/60">External (courier size)</p><p class="font-display text-[15px] font-extrabold sm:text-lg" x-text="fmtDims(p && p.outer_dimensions_mm)"></p></div>
+                <div class="rounded-xl bg-white p-3"><p class="text-[13px] text-ink/60">Internal (usable space)</p><p class="font-display text-[15px] sm:text-lg" x-text="fmtDims(p && p.inner_dimensions_mm)"></p></div>
+                <div class="rounded-xl bg-white p-3"><p class="text-[13px] text-ink/60">External (courier size)</p><p class="font-display text-[15px] sm:text-lg" x-text="fmtDims(p && p.outer_dimensions_mm)"></p></div>
               </div>
               <dl class="mt-3 grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-1.5 text-[15px]">
                 <dt class="text-ink/60">What fits</dt><dd x-text="p && p.fits_guide"></dd>
@@ -409,7 +409,7 @@
                         <span class="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-leaf px-3 py-1 text-[13px] font-semibold text-white"><svg viewBox="0 0 20 20" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span x-text="b.type"></span></span>
                         <span class="text-[14px]"><span x-text="b.doc"></span><br><span class="text-ink/55" x-text="'Ref: ' + b.ref"></span></span>
                       </div>
-                      <a x-show="b.url" :href="b.url" download class="shrink-0 rounded-full border border-ink/15 px-3 py-1 text-[12px] font-semibold text-[#247396] hover:bg-navy hover:text-cream">Spec PDF</a>
+                      <a x-show="b.url" :href="b.url" download class="shrink-0 rounded-full border border-ink/15 px-3 py-1 text-[12px] font-semibold text-leaf hover:bg-navy hover:text-cream">Spec PDF</a>
                     </li>
                   </template>
                 </ul>
@@ -435,7 +435,7 @@
 
       <!-- pairs well with -->
       <div class="mt-8" x-show="related.length">
-        <h2 class="font-display text-2xl font-extrabold text-paper">Pairs well with</h2>
+        <h2 class="font-display text-2xl text-paper">Pairs well with</h2>
         <div class="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-3">
           <template x-for="r in related" :key="r.sku">
             <button type="button" class="card lift flex items-center gap-3 bg-paper p-3 text-left" @click="select(r.sku)">
@@ -460,32 +460,32 @@
   <!-- ============ CATALOG ============ -->
   <section id="catalog" class="mx-auto max-w-6xl px-4 py-10">
     <!-- Collapsible Size Finder with 1-click presets -->
-    <div id="catalog-finder" class="mb-6 rounded-2xl border border-[#d4e3e6] bg-[#eaf3f4] p-4 text-[#15465b]">
+    <div id="catalog-finder" class="mb-6 rounded-2xl border border-[#cfe0d2] bg-mist p-4 text-navy">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <p class="text-[11px] font-bold uppercase tracking-[.16em] text-[#247396]">Size Finder</p>
+          <p class="text-[11px] font-bold uppercase tracking-[.16em] text-leaf">Size Finder</p>
           <p class="text-[14.5px] font-semibold">Not sure which box or bag fits your item?</p>
         </div>
         <button type="button" class="rounded-full bg-navy px-4 py-2 text-[13px] font-semibold text-cream" @click="showFinder = !showFinder" x-text="showFinder ? 'Hide Size Finder' : 'Will my product fit? Open Size Finder'"></button>
       </div>
-      <div x-show="showFinder" x-transition.opacity class="mt-4 space-y-3 border-t border-[#15465b]/10 pt-4" style="display:none">
+      <div x-show="showFinder" x-transition.opacity class="mt-4 space-y-3 border-t border-navy/10 pt-4" style="display:none">
         <div class="flex flex-wrap items-center gap-1.5">
-          <span class="mr-1 text-[12px] font-bold uppercase tracking-[.12em] text-[#15465b]/70">Quick presets:</span>
+          <span class="mr-1 text-[12px] font-bold uppercase tracking-[.12em] text-navy/70">Quick presets:</span>
           <template x-for="pr in presets" :key="pr.id">
-            <button type="button" class="rounded-full border border-[#15465b]/20 bg-white px-3 py-1 text-[12.5px] font-semibold text-[#15465b] hover:bg-navy hover:text-cream" @click="applyPreset(pr)" x-text="pr.label"></button>
+            <button type="button" class="rounded-full border border-navy/20 bg-white px-3 py-1 text-[12.5px] font-semibold text-navy hover:bg-navy hover:text-cream" @click="applyPreset(pr)" x-text="pr.label"></button>
           </template>
         </div>
         <div class="grid grid-cols-3 gap-2 sm:max-w-lg">
-          <label class="text-[12px] font-bold">Length (mm)<input type="number" min="1" x-model="sz.l" @input="sz.soft=false" placeholder="180" class="mt-1 h-11 w-full rounded-xl border border-[#15465b]/20 bg-white px-3 text-[15px] text-ink"></label>
-          <label class="text-[12px] font-bold">Width (mm)<input type="number" min="1" x-model="sz.w" @input="sz.soft=false" placeholder="120" class="mt-1 h-11 w-full rounded-xl border border-[#15465b]/20 bg-white px-3 text-[15px] text-ink"></label>
-          <label class="text-[12px] font-bold">Height (mm)<input type="number" min="0" x-model="sz.h" @input="sz.soft=false" placeholder="55" class="mt-1 h-11 w-full rounded-xl border border-[#15465b]/20 bg-white px-3 text-[15px] text-ink"></label>
+          <label class="text-[12px] font-bold">Length (mm)<input type="number" min="1" x-model="sz.l" @input="sz.soft=false" placeholder="180" class="mt-1 h-11 w-full rounded-xl border border-navy/20 bg-white px-3 text-[15px] text-ink"></label>
+          <label class="text-[12px] font-bold">Width (mm)<input type="number" min="1" x-model="sz.w" @input="sz.soft=false" placeholder="120" class="mt-1 h-11 w-full rounded-xl border border-navy/20 bg-white px-3 text-[15px] text-ink"></label>
+          <label class="text-[12px] font-bold">Height (mm)<input type="number" min="0" x-model="sz.h" @input="sz.soft=false" placeholder="55" class="mt-1 h-11 w-full rounded-xl border border-navy/20 bg-white px-3 text-[15px] text-ink"></label>
         </div>
         <template x-if="sizeMatch">
           <div class="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-white p-3.5 text-[14px] text-ink shadow-sm">
             <div class="min-w-0 flex-1">
               <p class="font-bold" x-text="sizeMatch.p ? 'Best match: ' + sizeMatch.p.title + ' (' + sizeMatch.p.inner_dimensions_mm.replace(/x/g,' × ') + ')' : 'Custom size recommended'"></p>
               <p class="text-[13px] text-ink/65" x-text="sizeMatch.note"></p>
-              <p class="mt-1 text-[12.5px] font-semibold text-[#15465b]" x-show="sizeMatch.volNote" x-text="sizeMatch.volNote"></p>
+              <p class="mt-1 text-[12.5px] font-semibold text-leaf" x-show="sizeMatch.volNote" x-text="sizeMatch.volNote"></p>
             </div>
             <button type="button" x-show="sizeMatch.sku" @click="select(sizeMatch.sku)" class="shrink-0 rounded-full bg-navy px-4 py-2 text-[12.5px] font-bold text-cream">Open in 3D Studio →</button>
             <a x-show="!sizeMatch.sku" href="custom.html" class="shrink-0 rounded-full bg-navy px-4 py-2 text-[12.5px] font-bold text-cream">Request Quote →</a>
@@ -496,23 +496,23 @@
 
     <div class="flex flex-wrap items-end justify-between gap-3">
       <div>
-        <h2 class="font-display text-[clamp(28px,4vw,40px)] font-extrabold leading-tight">Products by Type</h2>
+        <h2 class="font-display text-[clamp(28px,4vw,40px)] leading-tight">Products by Type</h2>
         <p class="text-[14px] text-ink/60">Corrugated mailer boxes, rain-safe paper mailer bags, FSC folding cartons, packing essentials, sample packs &amp; seller bundles</p>
       </div>
       <p class="text-[15px] text-ink/60"><span x-text="list.length"></span> products</p>
     </div>
 
     <!-- Image 1-style Product Type Bar + 4-Column Directory -->
-    <div class="mt-5 overflow-hidden rounded-2xl border border-[#e2e6ec] bg-white shadow-sm">
-      <div class="flex items-center gap-1 overflow-x-auto border-b border-[#e2e6ec] bg-[#f2f4f7] px-3" role="tablist" aria-label="Product Types">
+    <div class="mt-5 overflow-hidden rounded-2xl border border-[#d8e2d7] bg-[#fcfbf8] shadow-sm">
+      <div class="flex items-center gap-1 overflow-x-auto border-b border-[#d8e2d7] bg-[#eff3ee] px-3" role="tablist" aria-label="Product Types">
         <button type="button" role="tab" :aria-selected="group==='all'"
           class="whitespace-nowrap border-b-2 px-4 py-3 text-[14px] font-semibold transition-colors"
-          :class="group==='all' ? 'border-[#1b1f1a] text-[#247396]' : 'border-transparent text-[#1b1f1a] hover:text-[#247396]'"
+          :class="group==='all' ? 'border-stamp text-leaf' : 'border-transparent text-ink hover:text-leaf'"
           @click="group='all'">All Types</button>
         <template x-for="g in typeGroups" :key="g.id">
           <button type="button" role="tab" :aria-selected="group===g.id"
             class="whitespace-nowrap border-b-2 px-4 py-3 text-[14px] font-semibold transition-colors"
-            :class="group===g.id ? 'border-[#1b1f1a] text-[#247396]' : 'border-transparent text-[#1b1f1a] hover:text-[#247396]'"
+            :class="group===g.id ? 'border-stamp text-leaf' : 'border-transparent text-ink hover:text-leaf'"
             @click="group=g.id" x-text="g.label"></button>
         </template>
       </div>
@@ -521,7 +521,7 @@
           <template x-for="it in directoryItems" :key="it.code + '-' + it.label">
             <a :href="it.href"
               @click="if (!it.href.startsWith('custom.html')) { $event.preventDefault(); select(it.code); }"
-              class="block text-[14px] leading-snug text-[#6b7580] transition-colors hover:text-[#15465b]" x-text="it.label"></a>
+              class="block text-[14px] leading-snug text-ink/70 transition-colors hover:text-leaf" x-text="it.label"></a>
           </template>
         </div>
       </div>
@@ -555,7 +555,7 @@
             <span x-text="KK.typeLabel(it) + ' · ' + it.sku"></span>
             <span class="rounded bg-kraftlt px-2 py-0.5 text-[11px] text-ink" x-text="it.printed_only ? ('Custom CMYK · MOQ ' + it.moq) : it.supports_custom ? 'Plain + Logo Upgrade' : 'Ready Stock'"></span>
           </p>
-          <h3 class="mt-0.5 font-display text-xl font-extrabold leading-tight" x-text="it.title"></h3>
+          <h3 class="mt-0.5 font-display text-xl leading-tight" x-text="it.title"></h3>
           <p class="mt-0.5 text-[13px] text-ink/60">
             <template x-if="$store.social.stats(it.sku).count"><span><span x-html="KK.stars($store.social.stats(it.sku).avg, 14)"></span> <span x-text="$store.social.stats(it.sku).avg.toFixed(1) + ' (' + $store.social.stats(it.sku).count + ')'"></span></span></template>
             <template x-if="!$store.social.stats(it.sku).count"><span x-text="it.printed_only ? 'Full-color CMYK on FSC board' : it.supports_custom ? 'Plain stock default · optional logo' : 'Ready-sourced stock essential'"></span></template>
@@ -577,15 +577,15 @@
   <section id="price-list" class="mx-auto max-w-6xl px-4 pb-14 pt-6">
     <div class="flex flex-wrap items-end justify-between gap-4">
       <div>
-        <h2 class="font-display text-[clamp(26px,3.8vw,38px)] font-extrabold leading-tight">Boxes &amp; Packaging Price List</h2>
+        <h2 class="font-display text-[clamp(26px,3.8vw,38px)] leading-tight">Boxes &amp; Packaging Price List</h2>
         <p class="text-[14px] text-ink/60">Transparent RM pricing per unit by product type — click any row to open it in the 3D Studio.</p>
       </div>
-      <a href="custom.html" class="link-line text-[#15465b]">Need custom dimensions? →</a>
+      <a href="custom.html" class="link-line text-navy">Need custom dimensions? →</a>
     </div>
-    <div class="mt-5 overflow-x-auto rounded-2xl border border-ink/10 bg-white shadow-sm">
+    <div class="mt-5 overflow-x-auto rounded-2xl border border-[#d8e2d7] bg-[#fcfbf8] shadow-sm">
       <table class="w-full min-w-[780px] text-left text-[14px]">
         <thead>
-          <tr class="border-b border-ink/10 bg-[#f2f4f7] text-[12px] font-bold uppercase tracking-wider text-ink/65">
+          <tr class="border-b border-ink/10 bg-[#eff3ee] text-[12px] font-bold uppercase tracking-wider text-ink/65">
             <th class="px-4 py-3">Product</th>
             <th class="px-4 py-3">Type</th>
             <th class="px-4 py-3">Size / Spec</th>

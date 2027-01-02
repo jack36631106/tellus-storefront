@@ -697,9 +697,14 @@
       "Tellus membantu penjual dalam talian, jenama penjagaan kulit indie, kedai pakaian & makanan menaik taraf daripada beg plastik nipis kepada pembungkusan kraft 100% boleh dikitar semula — bermula dari hanya 50 keping.",
       "Tellus 助力电商品牌、独立美妆、服饰店铺与食品商家摆脱廉价塑料快递袋，升级为耐用且 100% 可回收的牛皮纸环保包装 — 仅需 50 件起订。"
     ],
-    "We work directly with audited local converting, offset, and corrugated facilities across Melaka, Shah Alam, and the Klang Valley to deliver consistent board strength, food-grade inks, and dependable dispatch timelines across West and East Malaysia.": [
-      "Kami bekerjasama terus dengan kilang kotak beralun, ofset & penukaran kertas tempatan yang diaudit di Melaka, Shah Alam dan Lembah Klang bagi memastikan ketahanan papan konsisten, dakwat selamat makanan & masa penghantaran terjamin ke Semenanjung serta Sabah/Sarawak.",
-      "我们与马六甲、莎阿南及巴生谷经过审核的本地瓦楞纸箱、胶印与纸袋工厂直接合作，确保纸板强度稳定、油墨安全环保，并覆盖全马可靠发货。"
+    "Headquartered in Ipoh, Perak, we work directly with audited local converting, offset, and corrugated facilities across Menglembu, Tasek, and Jelapang (alongside Northern & Klang Valley partner presses) to deliver consistent board strength, food-grade inks, and dependable dispatch timelines across West and East Malaysia.": [
+      "Beribu pejabat di Ipoh, Perak, kami bekerjasama terus dengan kilang kotak beralun, ofset & penukaran kertas tempatan yang diaudit di Menglembu, Tasek dan Jelapang (serta rakan cetakan Utara & Lembah Klang) bagi memastikan ketahanan papan konsisten, dakwat selamat makanan & penghantaran terjamin ke seluruh Malaysia.",
+      "我们总部位于霹雳州怡保（Ipoh），与万里望（Menglembu）、打昔（Tasek）及九洞（Jelapang）经审核的本地瓦楞纸箱、胶印与纸袋工厂（及北马/巴生谷合作印厂）直接协作，确保纸板抗压稳定、油墨环保安全，并覆盖全马可靠发货。"
+    ],
+    "Local Fulfilment:": ["Pemenuhan Tempatan:", "本地履约网络："],
+    "Headquartered in Ipoh, Perak — audited corrugated, paper bag, and FSC offset facilities across Menglembu, Tasek & Jelapang with nationwide MY delivery.": [
+      "Beribu pejabat di Ipoh, Perak — kilang kotak beralun, beg kertas & ofset FSC diaudit di Menglembu, Tasek & Jelapang dengan penghantaran ke seluruh Malaysia.",
+      "总部设于霹雳州怡保 — 联合万里望、打昔与九洞经审核的瓦楞箱、防雨纸袋及 FSC 胶印工厂，支持全马发货。"
     ],
     "Standard Dispatch:": ["Penghantaran Standard:", "标准发货："],
     "2 working days for plain ready stock, 7 working days for custom printed orders.": [
@@ -776,9 +781,9 @@
       "支持分批入仓交付、长期复购阶梯价及专属 WhatsApp 顾问对接。"
     ],
     "Audited Local Production": ["Pengeluaran Tempatan Diaudit", "本地审核工厂生产"],
-    "Produced across certified corrugated, paper bag, and FSC offset facilities in Melaka & Selangor.": [
-      "Dihasilkan di kilang kotak beralun, beg kertas & ofset FSC bertauliah di Melaka & Selangor.",
-      "由马六甲与雪兰莪经认证的瓦楞箱、纸袋及 FSC 胶印工厂生产。"
+    "Produced across certified corrugated, paper bag, and FSC offset facilities in Ipoh, Perak (Menglembu, Tasek & Jelapang) and partner mills.": [
+      "Dihasilkan di kilang kotak beralun, beg kertas & ofset FSC bertauliah di Ipoh, Perak (Menglembu, Tasek & Jelapang) serta kilang rakan kerjasama.",
+      "由霹雳州怡保（万里望、打昔、九洞）及合作产线经认证的瓦楞箱、纸袋与 FSC 胶印工厂生产。"
     ],
     "Response Time": ["Masa Respons", "回复时效"],
     "Quotes issued within 1 working day · Mon–Fri, 9:00 AM – 6:00 PM MYT.": [

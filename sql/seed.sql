@@ -117,10 +117,10 @@ WHERE id NOT IN ('P-YFP', 'P-BAG', 'P-FSC', 'P-SUP');
 
 INSERT INTO print_partners (id, name, region, materials_json, max_sheets, active, contact)
 VALUES
-  ('P-YFP', 'YF Corrugated Packaging Sdn Bhd — Melaka', 'west_my', '["eflute-kraft-250","bflute-kraft-300"]', 500, 1, 'Melaka · Standard E-Flute & B-Flute natural kraft mailer boxes + optional logo print'),
-  ('P-BAG', 'Klang Valley Eco Mailer Bag Mill — Selangor', 'west_my', '["kraft-waterproof-160","kraft-waterproof-180","kraft-waterproof-200"]', 500, 1, 'Selangor · Thickened kraft & recycled paper apparel mailer bags with eco water-resistant coating'),
-  ('P-FSC', 'Selangor FSC Offset & Folding Carton Press — Shah Alam', 'west_my', '["fsc-carton-350","fsc-foodboard-350"]', 400, 1, 'Shah Alam · Full-color CMYK FSC paperboard folding cartons for cosmetics, supplements & food'),
-  ('P-SUP', 'Ready-Stock Seller Essentials Wholesale — Petaling Jaya', 'west_my', '["tape-kraft-48","honeycomb-kraft-80","label-kraft-90","card-fsc-300"]', 400, 1, 'PJ · Ready-sourced paper packing tape, honeycomb filler paper, eco seal stickers & thank-you cards')
+  ('P-YFP', 'Menglembu Corrugated & Digital Box Mill — Ipoh, Perak', 'west_my', '["eflute-kraft-250","bflute-kraft-300"]', 500, 1, 'Menglembu, Ipoh · Standard E-Flute & B-Flute natural kraft mailer boxes + optional logo print'),
+  ('P-BAG', 'Jelapang Eco Kraft Mailer Bag Converter — Ipoh, Perak', 'west_my', '["kraft-waterproof-160","kraft-waterproof-180","kraft-waterproof-200"]', 500, 1, 'Jelapang, Ipoh · Thickened kraft & recycled paper apparel mailer bags with eco water-resistant coating'),
+  ('P-FSC', 'Tasek FSC Offset & Folding Carton Press — Ipoh, Perak', 'west_my', '["fsc-carton-350","fsc-foodboard-350"]', 400, 1, 'Tasek Industrial Estate, Ipoh · Full-color CMYK FSC paperboard folding cartons for cosmetics, supplements & food'),
+  ('P-SUP', 'Kinta Seller Essentials Fulfilment Hub — Pengkalan, Ipoh', 'west_my', '["tape-kraft-48","honeycomb-kraft-80","label-kraft-90","card-fsc-300"]', 400, 1, 'Pengkalan, Ipoh · Ready-sourced paper packing tape, honeycomb filler paper, eco seal stickers & thank-you cards')
 ON CONFLICT(id) DO UPDATE SET
   name = excluded.name,
   region = excluded.region,
@@ -205,9 +205,9 @@ VALUES
   ('applied_addon', 'ADDON-ARTWORK', 'addon', 'Applied Platform Add-on: Lightweight Artwork Touch-Up & Vector Conversion'),
   ('applied_addon', 'ADDON-SETUP', 'addon', 'Applied Platform Add-on: Low-MOQ Print Setup & Digital Proof Fee (waived at 250+ pcs)'),
   ('applied_addon', 'ADDON-EXPRESS', 'addon', 'Applied Platform Add-on: Express Production Turnaround (2–3 Working Days)'),
-  ('applied_partner', 'P-YFP', 'supply_chain', 'Applied Malaysian Partner: YF Corrugated Packaging Sdn Bhd — Melaka'),
-  ('applied_partner', 'P-BAG', 'supply_chain', 'Applied Malaysian Partner: Klang Valley Eco Mailer Bag Mill — Selangor'),
-  ('applied_partner', 'P-FSC', 'supply_chain', 'Applied Malaysian Partner: Selangor FSC Offset & Folding Carton Press — Shah Alam'),
-  ('applied_partner', 'P-SUP', 'supply_chain', 'Applied Malaysian Partner: Ready-Stock Seller Essentials Wholesale — Petaling Jaya');
+  ('applied_partner', 'P-YFP', 'supply_chain', 'Applied Malaysian Partner: Menglembu Corrugated & Digital Box Mill — Ipoh, Perak'),
+  ('applied_partner', 'P-BAG', 'supply_chain', 'Applied Malaysian Partner: Jelapang Eco Kraft Mailer Bag Converter — Ipoh, Perak'),
+  ('applied_partner', 'P-FSC', 'supply_chain', 'Applied Malaysian Partner: Tasek FSC Offset & Folding Carton Press — Ipoh, Perak'),
+  ('applied_partner', 'P-SUP', 'supply_chain', 'Applied Malaysian Partner: Kinta Seller Essentials Fulfilment Hub — Pengkalan, Ipoh');
 
 COMMIT;

@@ -53,10 +53,10 @@ window.STORE_CONFIG = {
   demoPartners: [
     {
       id: "P-YFP",
-      name: "YF Corrugated Packaging Sdn Bhd — Melaka",
+      name: "Menglembu Corrugated & Digital Box Mill — Ipoh, Perak",
       region: "west_my",
       max_sheets: 500,
-      contact: "Melaka · Standard E-Flute & B-Flute natural kraft mailer boxes + optional logo print",
+      contact: "Menglembu, Ipoh · Standard E-Flute & B-Flute natural kraft mailer boxes + optional logo print",
       materials: [
         "eflute-kraft-250",
         "bflute-kraft-300"
@@ -64,10 +64,10 @@ window.STORE_CONFIG = {
     },
     {
       id: "P-BAG",
-      name: "Klang Valley Eco Mailer Bag Mill — Selangor",
+      name: "Jelapang Eco Kraft Mailer Bag Converter — Ipoh, Perak",
       region: "west_my",
       max_sheets: 500,
-      contact: "Selangor · Thickened kraft & recycled paper apparel mailer bags with eco water-resistant coating",
+      contact: "Jelapang, Ipoh · Thickened kraft & recycled paper apparel mailer bags with eco water-resistant coating",
       materials: [
         "kraft-waterproof-160",
         "kraft-waterproof-180",
@@ -76,10 +76,10 @@ window.STORE_CONFIG = {
     },
     {
       id: "P-FSC",
-      name: "Selangor FSC Offset & Folding Carton Press — Shah Alam",
+      name: "Tasek FSC Offset & Folding Carton Press — Ipoh, Perak",
       region: "west_my",
       max_sheets: 400,
-      contact: "Shah Alam · Full-color CMYK FSC paperboard folding cartons for cosmetics, supplements & food",
+      contact: "Tasek Industrial Estate, Ipoh · Full-color CMYK FSC paperboard folding cartons for cosmetics, supplements & food",
       materials: [
         "fsc-carton-350",
         "fsc-foodboard-350"
@@ -87,10 +87,10 @@ window.STORE_CONFIG = {
     },
     {
       id: "P-SUP",
-      name: "Ready-Stock Seller Essentials Wholesale — Petaling Jaya",
+      name: "Kinta Seller Essentials Fulfilment Hub — Pengkalan, Ipoh",
       region: "west_my",
       max_sheets: 400,
-      contact: "PJ · Ready-sourced paper packing tape, honeycomb filler paper, eco seal stickers & thank-you cards",
+      contact: "Pengkalan, Ipoh · Ready-sourced paper packing tape, honeycomb filler paper, eco seal stickers & thank-you cards",
       materials: [
         "tape-kraft-48",
         "honeycomb-kraft-80",

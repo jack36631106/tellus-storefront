@@ -4,7 +4,7 @@
 3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >> endobj
 4 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> endobj
 5 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >> endobj
-6 0 obj << /Length 2662 >> stream
+6 0 obj << /Length 2672 >> stream
 0.059 0.114 0.200 rg 0 740 595 102 re f
 0.78 0.64 0.49 rg BT /F2 10 Tf 1 0 0 1 48 804 Tm (TELLUS) Tj ET
 0.97 0.95 0.92 rg BT /F2 20 Tf 1 0 0 1 48 776 Tm (Eco Water-Resistant Barrier Specification) Tj ET
@@ -25,7 +25,7 @@
 0.12 0.14 0.16 rg BT /F1 10.5 Tf 1 0 0 1 48 490 Tm (- Best used within 12 months of receipt for optimal peel-and-seal strip adhesion.) Tj ET
 0.88 0.86 0.82 rg 48 472 499 0.8 re f
 0.14 0.45 0.59 rg BT /F2 9.5 Tf 1 0 0 1 48 454 Tm (4. PARTNER MILL & VERIFICATION SCOPE) Tj ET
-0.12 0.14 0.16 rg BT /F1 10.5 Tf 1 0 0 1 48 436 Tm (- Audited MY Partner Facility: Klang Valley Eco Mailer Bag Mill \(Selangor\).) Tj ET
+0.12 0.14 0.16 rg BT /F1 10.5 Tf 1 0 0 1 48 436 Tm (- Audited MY Partner Facility: Jelapang Eco Kraft Mailer Bag Converter \(Ipoh, Perak\).) Tj ET
 0.12 0.14 0.16 rg BT /F1 10.5 Tf 1 0 0 1 48 420 Tm (- Batch moisture-barrier & repulpability specification records are supplied on commercial orders.) Tj ET
 0.88 0.86 0.82 rg 48 58 499 0.8 re f
 0.45 0.47 0.50 rg BT /F1 8.5 Tf 1 0 0 1 48 42 Tm (Partner Mill Specification Summary \(FEIC 2026 Prototype\) - Full batch certificates issued with commercial orders.) Tj ET
@@ -42,5 +42,5 @@ xref
 0000000396 00000 n 
 trailer << /Size 7 /Root 1 0 R >>
 startxref
-3110
+3120
 %%EOF

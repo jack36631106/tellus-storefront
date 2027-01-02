@@ -102,7 +102,7 @@ const docs = [
       {
         heading: "4. Partner Mill & Verification Scope",
         lines: [
-          "- Audited MY Partner Facilities: YF Corrugated Packaging (Melaka) & Selangor FSC Offset Press (Shah Alam).",
+          "- Audited MY Partner Facilities: Menglembu Corrugated & Digital Box Mill & Tasek FSC Offset Press (Ipoh, Perak).",
           "- Batch FSC Chain-of-Custody (CoC) mill certificates are supplied on commercial tax invoices."
         ]
       }
@@ -139,7 +139,7 @@ const docs = [
       {
         heading: "4. Partner Mill & Verification Scope",
         lines: [
-          "- Audited MY Partner Facility: Klang Valley Eco Mailer Bag Mill (Selangor).",
+          "- Audited MY Partner Facility: Jelapang Eco Kraft Mailer Bag Converter (Ipoh, Perak).",
           "- Batch moisture-barrier & repulpability specification records are supplied on commercial orders."
         ]
       }
@@ -176,7 +176,7 @@ const docs = [
       {
         heading: "4. Partner Mill & Verification Scope",
         lines: [
-          "- Audited MY Partner Facility: Selangor FSC Offset & Folding Carton Press (Shah Alam).",
+          "- Audited MY Partner Facility: Tasek FSC Offset & Folding Carton Press (Ipoh, Perak).",
           "- Virgin fibre & low-migration ink compliance declarations are supplied on commercial orders."
         ]
       }

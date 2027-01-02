@@ -19,7 +19,7 @@ window.STORE_CONFIG = {
     bank: "Maybank",
     accountName: "TELLUS",
     accountNo: "5123 4567 8901",
-    duitnowId: "202601234567 (SSM)",
+    duitnowId: "Pending incorporation (FEIC 2026 Prototype)",
     qrImage: ""                           // optional: path to your real DuitNow QR PNG, e.g. "assets/duitnow-qr.png"
   },
 
